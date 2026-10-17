@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;600&family=Inter:wght@400;500&display=swap');
+
 :root {
     --sn-cream: #FAF6EE;
     --sn-beige: #F3EBDD;
@@ -41,6 +43,10 @@
     --sn-shadow-md: 0 2px 4px rgb(var(--sn-shadow-rgb) / 0.06), 0 4px 12px rgb(var(--sn-shadow-rgb) / 0.08);
     --sn-shadow-lg: 0 8px 24px rgb(var(--sn-shadow-rgb) / 0.14), 0 2px 6px rgb(var(--sn-shadow-rgb) / 0.08);
     --sn-focus-ring: 0 0 0 0.2rem rgb(var(--sn-primary-rgb) / 0.22);
+
+    --sn-font-body: 'Inter', system-ui, sans-serif;
+    --sn-font-heading: 'Roboto Slab', Georgia, serif;
+    --bs-body-font-family: var(--sn-font-body);
 }
     :root[data-theme="dark"] {
         color-scheme: dark;
