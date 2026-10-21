@@ -1,4 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@500;600&family=Inter:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lalezar&family=Cairo:wght@400;500;600&display=swap');
+
 
 :root {
     --sn-cream: #FAF6EE;
@@ -90,4 +92,10 @@
         --sn-shadow-sm: 0 1px 2px rgb(var(--sn-shadow-rgb) / 0.4);
         --sn-shadow-md: 0 2px 8px rgb(var(--sn-shadow-rgb) / 0.45);
         --sn-shadow-lg: 0 8px 24px rgb(var(--sn-shadow-rgb) / 0.55);
+    }
+
+    :root[lang="ar"] {
+        --sn-font-heading: 'Lalezar', 'Cairo', sans-serif;
+        --sn-font-body: 'Cairo', system-ui, sans-serif;
+        --sn-font-family: var(--sn-font-body);
     }
