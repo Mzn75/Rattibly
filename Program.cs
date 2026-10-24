@@ -22,7 +22,7 @@ builder.Services.AddControllersWithViews()
 
 var app = builder.Build();
 
-var supportedCultures = new[] { "en-US", "ar-EG" };
+var supportedCultures = new[] { "en", "ar" };
 var localizationOptions = new RequestLocalizationOptions()
     .SetDefaultCulture(supportedCultures[0])
     .AddSupportedCultures(supportedCultures)
