@@ -28,9 +28,6 @@ var localizationOptions = new RequestLocalizationOptions()
     .AddSupportedCultures(supportedCultures)
     .AddSupportedUICultures(supportedCultures);
 
-// Clear the default request culture providers to avoid using Accept-Language header
-localizationOptions.RequestCultureProviders.Clear();
-
 app.UseRequestLocalization(localizationOptions);
 
 // Configure the HTTP request pipeline.
