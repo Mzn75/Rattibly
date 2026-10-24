@@ -129,6 +129,9 @@
   <data name="Grades" xml:space="preserve">
     <value>الدرجات</value>
   </data>
+  <data name="More" xml:space="preserve">
+    <value>المزيد</value>
+  </data>
   <data name="Profile" xml:space="preserve">
     <value>الحساب الشخصي</value>
   </data>
