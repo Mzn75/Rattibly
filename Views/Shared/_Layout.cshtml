@@ -116,19 +116,44 @@
     </nav>  
 
     <!-- Slide-in "More" Drawer for Mobile -->
-    <div class="offcanvas offcanvas-bottom rounded-top-4 p-3" tabindex="-1" id="moreMenuDrawer" aria-labelledby="moreMenuLabel" style="background-color: var(--sn-beige); color: var(--sn-text);">
+    <div class="offcanvas offcanvas-bottom rounded-top-4 p-3 more" tabindex="-1" id="moreMenuDrawer" aria-labelledby="moreMenuLabel">
         <div class="offcanvas-header border-bottom border-secondary border-opacity-10 pb-2">
-            <h5 class="offcanvas-title fw-bold" id="moreMenuLabel">@SharedLocalizer["MoreMenu"]</h5>
+            <h5 class="offcanvas-title fw-bold" id="moreMenuLabel">@SharedLocalizer["More"]</h5>
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
         </div>
         <div class="offcanvas-body">
-            <ul class="nav flex-column gap-3">
-                <li><a href="/Projects" class="text-decoration-none text-reset d-flex align-items-center gap-3 fs-6 py-2"><i class="fa-solid fa-folder fs-5 text-primary"></i> @SharedLocalizer["Projects"]</a></li>
-                <li><a href="/StudyPlan" class="text-decoration-none text-reset d-flex align-items-center gap-3 fs-6 py-2"><i class="fa-solid fa-calendar fs-5 text-primary"></i> @SharedLocalizer["Study Plan"]</a></li>
-                <li><a href="/Grades" class="text-decoration-none text-reset d-flex align-items-center gap-3 fs-6 py-2"><i class="fa-solid fa-award fs-5 text-primary"></i> @SharedLocalizer["Grades"]</a></li>
-                <li><a href="/Profile" class="text-decoration-none text-reset d-flex align-items-center gap-3 fs-6 py-2"><i class="fa-solid fa-circle-user fs-5 text-primary"></i> @SharedLocalizer["Profile"]</a></li>
-                <li><a href="/Settings" class="text-decoration-none text-reset d-flex align-items-center gap-3 fs-6 py-2"><i class="fa-solid fa-gear fs-5 text-primary"></i> @SharedLocalizer["Settings"]</a></li>
-            </ul>
+            <div class="row row-cols-3 g-4 pt-2">
+                <div class="col">
+                    <a href="/Projects" class="text-decoration-none text-reset d-flex flex-column align-items-center text-center">
+                        <i class="fa-solid fa-folder fs-1 mb-2"></i>
+                        <span class="small">@SharedLocalizer["Projects"]</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="/StudyPlan" class="text-decoration-none text-reset d-flex flex-column align-items-center text-center">
+                        <i class="fa-solid fa-calendar fs-1 mb-2"></i>
+                        <span class="small">@SharedLocalizer["Study Plan"]</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="/Grades" class="text-decoration-none text-reset d-flex flex-column align-items-center text-center">
+                        <i class="fa-solid fa-award fs-1 mb-2"></i>
+                        <span class="small">@SharedLocalizer["Grades"]</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="/Profile" class="text-decoration-none text-reset d-flex flex-column align-items-center text-center">
+                        <i class="fa-solid fa-circle-user fs-1 mb-2"></i>
+                        <span class="small">@SharedLocalizer["Profile"]</span>
+                    </a>
+                </div>
+                <div class="col">
+                    <a href="/Settings" class="text-decoration-none text-reset d-flex flex-column align-items-center text-center">
+                        <i class="fa-solid fa-gear fs-1 mb-2"></i>
+                        <span class="small">@SharedLocalizer["Settings"]</span>
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 

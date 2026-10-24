@@ -64,6 +64,21 @@
         color: var(--sn-on-primary) !important;
     }
 
+.more {
+    background-color: var(--sn-beige);
+    color: var(--sn-muted);
+    height: 35vh;
+}
+    .more i {
+        color: var(--sn-muted); /* Change this to your desired color */
+        transition: color 0.2s ease;
+    }
+
+    /* Optional: Add a hover effect when the user taps the link */
+    .more a:hover i {
+        color: var(--sn-text);
+    }
+
 /* Desktop Override: Side Navigation */ 
 @media (min-width: 768px) {
 
