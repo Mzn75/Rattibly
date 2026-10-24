@@ -52,7 +52,7 @@
 }
     :root[data-theme="dark"] {
         color-scheme: dark;
-        --sn-cream: #11161E;
+        --sn-cream: #121110;
         --sn-beige: #1A212C;
         --sn-border: #2C3646;
         --sn-field: #151B24;
@@ -91,7 +91,9 @@
 
         --sn-shadow-sm: 0 1px 2px rgb(var(--sn-shadow-rgb) / 0.4);
         --sn-shadow-md: 0 2px 8px rgb(var(--sn-shadow-rgb) / 0.45);
-        --sn-shadow-lg: 0 8px 24px rgb(var(--sn-shadow-rgb) / 0.55);
+        --sn-shadow-lg: 0 8px 24px rgb(var(--sn-shadow-rgb) / 0.55);   
+        
+        --bs-border-color: var(--sn-border) !important;
     }
 
     :root[lang="ar"] {
