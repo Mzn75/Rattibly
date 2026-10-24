@@ -126,11 +126,20 @@
   <data name="Dashboard" xml:space="preserve">
     <value>لوحة التحكم</value>
   </data>
-  <data name="Rattibly" xml:space="preserve">
-    <value>رتّبلي</value>
+  <data name="Grades" xml:space="preserve">
+    <value>الدرجات</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>الحساب الشخصي</value>
   </data>
   <data name="Projects" xml:space="preserve">
     <value>المشاريع</value>
+  </data>
+  <data name="Rattibly" xml:space="preserve">
+    <value>رتّبلي</value>
+  </data>
+  <data name="Settings" xml:space="preserve">
+    <value>الإعدادات</value>
   </data>
   <data name="Study Plan" xml:space="preserve">
     <value>الخطة الدراسية</value>
