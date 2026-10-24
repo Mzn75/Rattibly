@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Rattibly;
 using Rattibly.Data;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -17,8 +18,11 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
 
 builder.Services.AddControllersWithViews()
-    .AddViewLocalization(Microsoft.AspNetCore.Mvc.Razor.LanguageViewLocationExpanderFormat.Suffix)
-    .AddDataAnnotationsLocalization();
+       .AddViewLocalization()
+       .AddDataAnnotationsLocalization(options => {
+           options.DataAnnotationLocalizerProvider = (type, factory) =>
+               factory.Create(typeof(SharedResource));
+       });
 
 var app = builder.Build();
 
