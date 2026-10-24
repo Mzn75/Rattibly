@@ -1,4 +1,22 @@
-﻿// Please see documentation at https://learn.microsoft.com/aspnet/core/client-side/bundling-and-minification
-// for details on configuring this project to bundle and minify static web assets.
+﻿// Set the theme and save it in the local memory
+document.addEventListener("DOMContentLoaded", function () {
+    const themeSwitch = document.getElementById('themeSwitch');
+    const rootElement = document.documentElement;
 
-// Write your JavaScript code.
+    // Check storage and apply saved theme on load
+    if (localStorage.getItem('theme') === 'dark') {
+        rootElement.setAttribute('data-theme', 'dark');
+        themeSwitch.checked = true;
+    }
+
+    // Toggle theme on switch click
+    themeSwitch.addEventListener('change', function () {
+        if (this.checked) {
+            rootElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('theme', 'dark');
+        } else {
+            rootElement.removeAttribute('data-theme');
+            localStorage.setItem('theme', 'light');
+        }
+    });
+});
