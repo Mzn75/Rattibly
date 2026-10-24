@@ -1,7 +1,14 @@
-﻿.app-body {
-    background-color: var(--sn-cream);
+﻿.bodyBg {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--sn-cream) !important;
+}
+
+.app-body {
+    background-color: var(--sn-cream) !important;
     color: var(--sn-text);
     font-family: var(--sn-font-body);
+    min-height: 100vh;
     padding-bottom: calc(80px + env(safe-area-inset-bottom));
 }
 
@@ -111,7 +118,7 @@
 } 
 
 .top-navbar {
-    background-color: var(--sn-cream);
+    background-color: var(--sn-beige);
     border-color: var(--sn-border) !important;
 }
 
