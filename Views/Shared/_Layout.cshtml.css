@@ -2,13 +2,42 @@
     background-color: var(--sn-cream);
     color: var(--sn-text);
     font-family: var(--sn-font-body);
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
 }
 
+/* Mobile First: Bottom Navigation */
 .sidebar {
-    width: 260px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 65px;
     background-color: var(--sn-beige);
-    border-color: var(--sn-border) !important;
+    border-top: 1px solid var(--sn-border);
+    z-index: 9999;
+    padding-bottom: env(safe-area-inset-bottom);
 }
+
+.mobile-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    white-space: nowrap;
+    padding: 5px;
+    color: var(--sn-muted);
+    text-decoration: none;
+}
+
+    .mobile-nav-item i {
+        font-size: 1.25rem;
+        margin-bottom: 2px;
+    }
+
+    .mobile-nav-item:hover, .mobile-nav-item.active {
+        color: var(--sn-primary);
+    }
 
 .brand-link {
     color: var(--sn-text);
@@ -34,6 +63,37 @@
         background-color: var(--sn-primary) !important;
         color: var(--sn-on-primary) !important;
     }
+
+/* Desktop Override: Side Navigation */ 
+@media (min-width: 768px) {
+
+    .app-body {
+        padding-bottom: 0;
+    }
+
+
+
+    .sidebar {
+        position: static;
+        width: 260px;
+        height: 100vh;
+        border-top: none;
+        /* Automatically applies right border in LTR, left border in RTL */
+
+        border-inline-end: 1px solid var(--sn-border);
+        padding-bottom: 0;
+    }
+
+
+
+    .sidebar-link {
+        font-size: 1rem;
+        padding: 0.75rem 1rem;
+        /* Automatically aligns left in LTR, right in RTL */
+
+        text-align: start;
+    }
+} 
 
 .top-navbar {
     background-color: var(--sn-cream);
@@ -93,6 +153,7 @@
     background-color: var(--sn-border);
     transition: .4s;
     border-radius: var(--sn-radius);
+    padding-bottom: calc(15px + env(safe-area-inset-bottom));
 }
 
     .slider:before {

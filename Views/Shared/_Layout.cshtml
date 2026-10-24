@@ -13,7 +13,7 @@
 <html lang="@lang" dir="@(isRTL ? "rtl" : "ltr")">
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>@ViewData["Title"] - @SharedLocalizer["Rattibly"]</title>
 
     <script type="importmap"></script>
@@ -34,6 +34,32 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
 </head>
 <body class="d-flex min-vh-100 app-body">
+
+    <!-- Mobile Bottom Navigation Bar (Visible only on small screens) -->
+    <nav class="sidebar d-flex d-md-none justify-content-around align-items-center px-2">
+        <a href="/Dashboard" class="mobile-nav-item @(Context.Request.Path == "/Dashboard" ? "active" : "")">
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>@SharedLocalizer["Dashboard"]</span>
+        </a>
+        <a href="/Courses" class="mobile-nav-item @(Context.Request.Path == "/Courses" ? "active" : "")">
+            <i class="fa-solid fa-book"></i>
+            <span>@SharedLocalizer["Courses"]</span>
+        </a>
+        <a href="/Assignments" class="mobile-nav-item @(Context.Request.Path == "/Assignments" ? "active" : "")">
+            <i class="fa-regular fa-clipboard"></i>
+            <span>@SharedLocalizer["Assignments"]</span>
+        </a>
+        <a href="/ToDo" class="mobile-nav-item @(Context.Request.Path == "/ToDo" ? "active" : "")">
+            <i class="fa-solid fa-list-check"></i>
+            <span>@SharedLocalizer["To Do"]</span>
+        </a>
+        <!-- More Button triggers the slide-in drawer -->
+        <button class="mobile-nav-item border-0 bg-transparent" type="button" data-bs-toggle="offcanvas" data-bs-target="#moreMenuDrawer">
+            <i class="fa-solid fa-bars"></i>
+            <span>@SharedLocalizer["More"]</span>
+        </button>
+    </nav>
+
     <!-- Sidebar -->
     <nav class="d-none d-md-flex flex-column p-3 border-end sidebar">
         <a href="/" class="d-flex align-items-center mb-4 text-decoration-none brand-link">
@@ -42,37 +68,69 @@
 
         <ul class="nav nav-pills flex-column mb-auto gap-2">
             <li class="nav-item">
-                <a href="/Dashboard" class="nav-link active d-flex align-items-center sidebar-link">
-                    @SharedLocalizer["Dashboard"]
+                <a href="/Dashboard" class="nav-link active d-flex align-items-center gap-3 sidebar-link">
+                    <i class="fa-solid fa-gauge-high fa-fw"></i><span>@SharedLocalizer["Dashboard"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/ToDo" class="nav-link d-flex align-items-center sidebar-link">
-                    @SharedLocalizer["To Do"]
+                <a href="/ToDo" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                    <i class="fa-solid fa-list-check fa-fw"></i><span>@SharedLocalizer["To Do"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/Courses" class="nav-link d-flex align-items-center sidebar-link">
-                    @SharedLocalizer["Courses"]
+                <a href="/Courses" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                    <i class="fa-solid fa-book fa-fw"></i><span>@SharedLocalizer["Courses"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/Assignments" class="nav-link d-flex align-items-center sidebar-link">
-                    @SharedLocalizer["Assignments"]
+                <a href="/Assignments" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                    <i class="fa-regular fa-clipboard fa-fw"></i><span>@SharedLocalizer["Assignments"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/StudyPlan" class="nav-link d-flex align-items-center sidebar-link">
-                    @SharedLocalizer["Study Plan"]
+                <a href="/Projects" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                    <i class="fa-solid fa-folder fa-fw"></i><span>@SharedLocalizer["Projects"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/Projects" class="nav-link d-flex align-items-center sidebar-link">
-                    @SharedLocalizer["Projects"]
+                <a href="/StudyPlan" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                    <i class="fa-solid fa-calendar fa-fw"></i><span>@SharedLocalizer["Study Plan"]</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/Grades" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                    <i class="fa-solid fa-award fa-fw"></i><span>@SharedLocalizer["Grades"]</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/Profile" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                    <i class="fa-solid fa-circle-user fa-fw"></i><span>@SharedLocalizer["Profile"]</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/Settings" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                    <i class="fa-solid fa-gear fa-fw"></i><span>@SharedLocalizer["Settings"]</span>
                 </a>
             </li>
         </ul>
-    </nav>
+    </nav>  
+
+    <!-- Slide-in "More" Drawer for Mobile -->
+    <div class="offcanvas offcanvas-bottom rounded-top-4 p-3" tabindex="-1" id="moreMenuDrawer" aria-labelledby="moreMenuLabel" style="background-color: var(--sn-beige); color: var(--sn-text);">
+        <div class="offcanvas-header border-bottom border-secondary border-opacity-10 pb-2">
+            <h5 class="offcanvas-title fw-bold" id="moreMenuLabel">@SharedLocalizer["MoreMenu"]</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="nav flex-column gap-3">
+                <li><a href="/Projects" class="text-decoration-none text-reset d-flex align-items-center gap-3 fs-6 py-2"><i class="fa-solid fa-folder fs-5 text-primary"></i> @SharedLocalizer["Projects"]</a></li>
+                <li><a href="/StudyPlan" class="text-decoration-none text-reset d-flex align-items-center gap-3 fs-6 py-2"><i class="fa-solid fa-calendar fs-5 text-primary"></i> @SharedLocalizer["Study Plan"]</a></li>
+                <li><a href="/Grades" class="text-decoration-none text-reset d-flex align-items-center gap-3 fs-6 py-2"><i class="fa-solid fa-award fs-5 text-primary"></i> @SharedLocalizer["Grades"]</a></li>
+                <li><a href="/Profile" class="text-decoration-none text-reset d-flex align-items-center gap-3 fs-6 py-2"><i class="fa-solid fa-circle-user fs-5 text-primary"></i> @SharedLocalizer["Profile"]</a></li>
+                <li><a href="/Settings" class="text-decoration-none text-reset d-flex align-items-center gap-3 fs-6 py-2"><i class="fa-solid fa-gear fs-5 text-primary"></i> @SharedLocalizer["Settings"]</a></li>
+            </ul>
+        </div>
+    </div>
 
     <div class="d-flex flex-column flex-grow-1">
 
