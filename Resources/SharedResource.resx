@@ -126,11 +126,11 @@
   <data name="Dashboard" xml:space="preserve">
     <value>Dashboard</value>
   </data>
-  <data name="Logo" xml:space="preserve">
-    <value>Rattibly</value>
-  </data>
   <data name="Projects" xml:space="preserve">
     <value>Projects</value>
+  </data>
+  <data name="Rattibly" xml:space="preserve">
+    <value>Rattibly</value>
   </data>
   <data name="Study Plan" xml:space="preserve">
     <value>Study Plan</value>

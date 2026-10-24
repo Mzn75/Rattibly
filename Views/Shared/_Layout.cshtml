@@ -1,13 +1,12 @@
 ﻿@using System.Globalization
 @using Rattibly
 @using Microsoft.Extensions.Localization
-@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 @inject IStringLocalizer<SharedResource> SharedLocalizer
 @{
     var isRTL = CultureInfo.CurrentCulture.TextInfo.IsRightToLeft;
     var lang = CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
     var targetCulture = lang == "ar" ? "en" : "ar";
-    var buttonText = lang == "ar" ? "English" : "العربية";
+    var buttonText = lang == "ar" ? "العربية" : "English";
 }
 
 <!DOCTYPE html>
@@ -15,7 +14,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - @Localizer["Rattibly"]</title>
+    <title>@ViewData["Title"] - @SharedLocalizer["Rattibly"]</title>
 
     <script type="importmap"></script>
     <script type="module" src="~/js/site.js" asp-append-version="true"></script>
@@ -38,38 +37,38 @@
     <!-- Sidebar -->
     <nav class="d-none d-md-flex flex-column p-3 border-end sidebar">
         <a href="/" class="d-flex align-items-center mb-4 text-decoration-none brand-link">
-            <span class="fs-4 fw-bold brand-text">@Localizer["Rattibly"]</span>
+            <span class="fs-4 fw-bold brand-text">@SharedLocalizer["Rattibly"]</span>
         </a>
 
         <ul class="nav nav-pills flex-column mb-auto gap-2">
             <li class="nav-item">
                 <a href="/Dashboard" class="nav-link active d-flex align-items-center sidebar-link">
-                    @Localizer["Dashboard"]
+                    @SharedLocalizer["Dashboard"]
                 </a>
             </li>
             <li class="nav-item">
                 <a href="/ToDo" class="nav-link d-flex align-items-center sidebar-link">
-                    @Localizer["To Do"]
+                    @SharedLocalizer["To Do"]
                 </a>
             </li>
             <li class="nav-item">
                 <a href="/Courses" class="nav-link d-flex align-items-center sidebar-link">
-                    @Localizer["Courses"]
+                    @SharedLocalizer["Courses"]
                 </a>
             </li>
             <li class="nav-item">
                 <a href="/Assignments" class="nav-link d-flex align-items-center sidebar-link">
-                    @Localizer["Assignments"]
+                    @SharedLocalizer["Assignments"]
                 </a>
             </li>
             <li class="nav-item">
                 <a href="/StudyPlan" class="nav-link d-flex align-items-center sidebar-link">
-                    @Localizer["Study plan"]
+                    @SharedLocalizer["Study Plan"]
                 </a>
             </li>
             <li class="nav-item">
                 <a href="/Projects" class="nav-link d-flex align-items-center sidebar-link">
-                    @Localizer["Projects"]
+                    @SharedLocalizer["Projects"]
                 </a>
             </li>
         </ul>
