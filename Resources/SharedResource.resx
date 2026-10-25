@@ -129,6 +129,9 @@
   <data name="Grades" xml:space="preserve">
     <value>Grades</value>
   </data>
+  <data name="Home Page" xml:space="preserve">
+    <value>Home Page</value>
+  </data>
   <data name="More" xml:space="preserve">
     <value>More</value>
   </data>
