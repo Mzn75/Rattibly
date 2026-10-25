@@ -101,3 +101,61 @@
         --sn-font-body: 'Cairo', system-ui, sans-serif;
         --sn-font-family: var(--sn-font-body);
     }
+
+.sn-btn {
+    --_bg: var(--sn-beige);
+    --_fg: var(--sn-text);
+    --_bd: var(--sn-border);
+    --_bg-hover: color-mix(in srgb, var(--sn-primary) 8%, var(--sn-beige));
+    --_bd-hover: color-mix(in srgb, var(--sn-primary) 35%, var(--sn-border));
+    --_bg-active: color-mix(in srgb, var(--sn-primary) 14%, var(--sn-beige));
+    --_shadow: none;
+    --_shadow-hover: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 1rem;
+    font: inherit;
+    font-weight: 500;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--_fg);
+    background-color: var(--_bg);
+    border: 1px solid var(--_bd);
+    border-radius: 8px;
+    box-shadow: var(--_shadow);
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+    .sn-btn:hover {
+        background-color: var(--_bg-hover);
+        border-color: var(--_bd-hover);
+        box-shadow: var(--_shadow-hover);
+        color: var(--_fg);
+        text-decoration: none;
+    }
+
+    .sn-btn:active {
+        background-color: var(--_bg-active);
+        box-shadow: none;
+        transform: translateY(1px);
+    }
+
+    .sn-btn:focus-visible {
+        outline: none;
+        box-shadow: var(--sn-focus-ring);
+    }
+
+    .sn-btn .icon,
+    .sn-btn svg {
+        width: 1.1em;
+        height: 1.1em;
+        fill: currentColor;
+        flex-shrink: 0;
+    }
