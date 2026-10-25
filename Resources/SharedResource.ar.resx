@@ -132,6 +132,9 @@
   <data name="Home Page" xml:space="preserve">
     <value>الصفحة الرئيسية</value>
   </data>
+  <data name="Sign In" xml:space="preserve">
+    <value>دخول</value>
+  </data>
   <data name="More" xml:space="preserve">
     <value>المزيد</value>
   </data>
@@ -147,10 +150,16 @@
   <data name="Settings" xml:space="preserve">
     <value>الإعدادات</value>
   </data>
+  <data name="Sign Up" xml:space="preserve">
+    <value>تسجيل</value>
+  </data>
   <data name="Study Plan" xml:space="preserve">
     <value>الخطة الدراسية</value>
   </data>
   <data name="To Do" xml:space="preserve">
     <value>المهمات</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>مرحبًا</value>
   </data>
 </root>

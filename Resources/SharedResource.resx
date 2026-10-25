@@ -132,6 +132,9 @@
   <data name="Home Page" xml:space="preserve">
     <value>Home Page</value>
   </data>
+  <data name="Sign In" xml:space="preserve">
+    <value>Sign in</value>
+  </data>
   <data name="More" xml:space="preserve">
     <value>More</value>
   </data>
@@ -147,10 +150,16 @@
   <data name="Settings" xml:space="preserve">
     <value>Settings</value>
   </data>
+  <data name="Sign Up" xml:space="preserve">
+    <value>Sign Up</value>
+  </data>
   <data name="Study Plan" xml:space="preserve">
     <value>Study Plan</value>
   </data>
   <data name="To Do" xml:space="preserve">
     <value>To Do</value>
+  </data>
+  <data name="Welcome" xml:space="preserve">
+    <value>Welcome</value>
   </data>
 </root>
