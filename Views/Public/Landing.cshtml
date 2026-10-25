@@ -1,3 +1,8 @@
-﻿@{
+﻿@using Rattibly
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
+@{
     Layout = "_PublicLayout";
+    ViewData["Title"] = @SharedLocalizer["Welcome"];
 }

@@ -1,0 +1,150 @@
+.bodyBg {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--sn-cream) !important;
+}
+
+.app-body {
+    background-color: var(--sn-cream) !important;
+    color: var(--sn-text);
+    font-family: var(--sn-font-body);
+    min-height: 100vh;
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+}
+
+.brand-link {
+    color: var(--sn-text);
+}
+
+.brand-text {
+    font-family: var(--sn-font-heading);
+}
+
+
+.top-navbar {
+    background-color: var(--sn-beige);
+    border-color: var(--sn-border) !important;
+}
+
+.top-btn {
+    background-color: transparent;
+    color: var(--sn-muted);
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius);
+    transition: all 0.2s ease;
+}
+
+    .top-btn:hover {
+        background-color: var(--sn-beige);
+        color: var(--sn-text);
+    }
+
+/* Custom Themes Switch */
+.switch {
+    font-size: 17px;
+    position: relative;
+    display: inline-block;
+    width: 64px;
+    height: 34px;
+}
+
+    .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--sn-border);
+    transition: .4s;
+    border-radius: var(--sn-radius);
+    padding-bottom: calc(15px + env(safe-area-inset-bottom));
+}
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 30px;
+        width: 30px;
+        border-radius: var(--sn-radius);
+        left: 2px;
+        bottom: 2px;
+        z-index: 2;
+        background-color: var(--sn-cream);
+        box-shadow: var(--sn-shadow-sm);
+        transition: .4s;
+    }
+
+.sun svg {
+    position: absolute;
+    top: 6px;
+    left: 36px;
+    z-index: 1;
+    width: 24px;
+    height: 24px;
+    fill: #ffe700;
+}
+
+.moon svg {
+    fill: var(--sn-cream);
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    z-index: 1;
+    width: 24px;
+    height: 24px;
+}
+
+.switch:hover .sun svg {
+    animation: rotate 15s linear infinite;
+}
+
+.switch:hover .moon svg {
+    animation: tilt 5s linear infinite;
+}
+
+@keyframes tilt {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-10deg);
+    }
+
+    75% {
+        transform: rotate(10deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+@keyframes rotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+input:checked + .slider {
+    background-color: var(--sn-primary);
+}
+
+input:focus + .slider {
+    box-shadow: var(--sn-focus-ring);
+}
+
+input:checked + .slider:before {
+    transform: translateX(30px);
+}
