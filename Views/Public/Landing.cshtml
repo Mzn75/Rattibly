@@ -7,179 +7,152 @@
     ViewData["Title"] = SharedLocalizer["Welcome"];
 }
 
-<div class="lp" style="background-color: var(--sn-cream); color: var(--sn-text);">
-
-    <!-- ================================================================
-       HERO
-       ================================================================ -->
-    <section class="lp-hero position-relative">
+<div class="lp pt-3" style="background-color: var(--sn-cream); color: var(--sn-text); font-family: var(--sn-font-body);">
+    <!-- Hero -->
+    <section class="lp-hero position-relative pt-3 mt-4">
         <div class="lp-hero__grid-bg" aria-hidden="true"></div>
-        <div class="lp-container lp-hero__inner">
+        <div class="lp-container lp-hero__inner d-flex flex-column align-items-center text-center">
 
-            <div class="lp-hero__copy">
-                <span class="lp-pill border shadow-sm" style="background-color: var(--sn-beige); border-color: var(--sn-border) !important; color: var(--sn-text);">
-                    <i class="fa-solid fa-graduation-cap text-primary me-2"></i>
-                    @SharedLocalizer["Engineered For Students"]
+            <div class="lp-hero__copy d-flex flex-column align-items-center mb-5" style="max-width: 700px;">
+                <span class="lp-pill border shadow-sm mb-4 px-3 py-2 rounded-pill fw-medium" style="background-color: var(--sn-field); border-color: var(--sn-border) !important; color: var(--sn-text);">
+                    <i class="fa-solid fa-graduation-cap me-2" style="color: var(--sn-primary);"></i>
+                    Built exclusively for university students
                 </span>
 
-                <h1 class="lp-title fw-bold" style="color: var(--sn-text);">
-                    @SharedLocalizer["Stop Guessing GPA"]
-                    <span class="lp-title__accent text-primary">@SharedLocalizer["Start Owning Semester"]</span>
+                <h1 class="lp-title display-4 fw-bold mb-3" style="color: var(--sn-text); letter-spacing: -1px; font-family: var(--sn-font-heading);">
+                    Stop Guessing Your GPA.
+                    <span class="lp-title__accent" style="color: var(--sn-primary);">Start Owning Your Semester.</span>
                 </h1>
 
-                <p class="lp-lead opacity-75">@SharedLocalizer["Landing Subtitle"]</p>
+                <p class="lp-lead fs-5 mb-4" style="color: var(--sn-muted);">
+                    The only student planner that actually understands how messy university life gets. Track assignments, balance overlapping courses, and hit your target grades without the 11:59 PM panic.
+                </p>
 
-                <div class="lp-actions">
-                    <a href="/Account/Register" class="sn-btn">
-                        @SharedLocalizer["Sign Up"]
+                <div class="lp-actions d-flex gap-3 justify-content-center">
+                    <a href="/Account/Register" class="sn-btn px-5 py-3 fs-5 shadow-sm" style="--_bg: var(--sn-primary); --_fg: var(--sn-on-primary); --_bd: var(--sn-primary); --_bg-hover: var(--sn-primary-hover); --_bd-hover: var(--sn-primary-hover);">
+                        Get Started for Free
                         <i class="fa-solid fa-arrow-right ms-2"></i>
-                    </a>
-                    <a href="#how" class="btn btn-outline-secondary px-4 py-2 rounded-pill" style="border-color: var(--sn-border); color: var(--sn-text);">
-                        <i class="fa-solid fa-circle-play me-2 text-primary"></i>
-                        @SharedLocalizer["See How It Works"]
                     </a>
                 </div>
 
-                <ul class="lp-micro list-unstyled d-flex gap-3 mt-4 opacity-75 small">
-                    <li><i class="fa-solid fa-check text-success me-2"></i>@SharedLocalizer["Free For Students"]</li>
-                    <li><i class="fa-solid fa-check text-success me-2"></i>@SharedLocalizer["No Credit Card"]</li>
-                    <li><i class="fa-solid fa-check text-success me-2"></i>@SharedLocalizer["Five Minute Setup"]</li>
+                <ul class="lp-micro list-unstyled d-flex gap-4 mt-4 small justify-content-center" style="color: var(--sn-muted);">
+                    <li><i class="fa-solid fa-check me-2" style="color: var(--sn-success);"></i>Free forever</li>
+                    <li><i class="fa-solid fa-check me-2" style="color: var(--sn-success);"></i>No credit card</li>
+                    <li><i class="fa-solid fa-check me-2" style="color: var(--sn-success);"></i>Setup in 60 seconds</li>
                 </ul>
             </div>
 
             <!-- ---------- Product mockup ---------- -->
-            <div class="lp-stage position-relative z-2">
+            <div class="lp-stage position-relative z-2 w-100" style="max-width: 750px; margin: 0 auto;">
                 <div class="lp-stage__glow" aria-hidden="true"></div>
 
-                <div class="lp-app shadow-lg rounded-4 overflow-hidden border" role="img" aria-label="@SharedLocalizer["Preview Alt Text"]" style="background-color: var(--sn-beige); border-color: var(--sn-border) !important;">
+                <div class="lp-app shadow-lg rounded-4 overflow-hidden border" role="img" style="background-color: var(--sn-beige); border-color: var(--sn-border) !important; box-shadow: var(--sn-shadow-lg) !important;">
                     <div class="lp-app__bar border-bottom px-3 py-2 d-flex align-items-center gap-2" style="border-color: var(--sn-border) !important; background-color: var(--sn-beige);">
                         <span class="lp-dots d-flex gap-1" aria-hidden="true">
-                            <i class="fa-solid fa-circle text-danger" style="font-size: 10px;"></i>
-                            <i class="fa-solid fa-circle text-warning" style="font-size: 10px;"></i>
-                            <i class="fa-solid fa-circle text-success" style="font-size: 10px;"></i>
+                            <i class="fa-solid fa-circle" style="color: var(--sn-danger); font-size: 10px;"></i>
+                            <i class="fa-solid fa-circle" style="color: var(--sn-warning); font-size: 10px;"></i>
+                            <i class="fa-solid fa-circle" style="color: var(--sn-success); font-size: 10px;"></i>
                         </span>
-                        <span class="lp-app__url mx-auto small opacity-50">app.rattibly.com/board</span>
                     </div>
 
-                    <div class="lp-app__body d-flex p-3 gap-3" style="background-color: var(--sn-cream);">
-                        <div class="lp-board d-flex gap-3 w-100" aria-hidden="true">
+                    <div class="lp-app__body d-flex p-3 gap-3 flex-column flex-md-row" style="background-color: var(--sn-cream);">
 
-                            <div class="lp-col flex-fill p-2 rounded-3 border" style="background-color: var(--sn-beige); border-color: var(--sn-border) !important;">
-                                <div class="lp-col__head d-flex justify-content-between mb-2 fw-bold small"><span>@SharedLocalizer["To Do"]</span></div>
-                                <div class="lp-task p-2 rounded mb-2 border border-start-0 border-end-0 border-bottom-0 border-top-3" style="background-color: var(--sn-cream); border-top-color: #5B5BF7 !important;">
-                                    <span class="badge bg-primary bg-opacity-10 text-primary mb-1">CS-301</span>
-                                    <p class="small mb-1">@SharedLocalizer["Read Chapters 4 And 5"]</p>
-                                </div>
-                                <div class="lp-task p-2 rounded border border-start-0 border-end-0 border-bottom-0 border-top-3" style="background-color: var(--sn-cream); border-top-color: #10B8A0 !important;">
-                                    <span class="badge bg-success bg-opacity-10 text-success mb-1">MATH-204</span>
-                                    <p class="small mb-1">@SharedLocalizer["Problem Set 6"]</p>
-                                </div>
+                        <!-- To Do Column -->
+                        <div class="lp-col flex-fill p-2 rounded-3 border" style="background-color: var(--sn-field); border-color: var(--sn-border) !important;">
+                            <div class="lp-col__head d-flex justify-content-between mb-2 fw-bold small text-start"><span>To Do</span></div>
+
+                            <!-- Task 1 -->
+                            <div class="lp-task p-2 rounded mb-2 border border-start-0 border-end-0 border-bottom-0 border-top-3 text-start shadow-sm" style="background-color: var(--sn-cream); border-top-color: var(--sn-course-lavender) !important;">
+                                <span class="badge mb-1" style="background-color: var(--sn-primary-tint); color: var(--sn-primary-active);">CS-301</span>
+                                <p class="small mb-1 fw-medium">Read Chapters 4 And 5</p>
                             </div>
 
-                            <div class="lp-col flex-fill p-2 rounded-3 border" style="background-color: var(--sn-beige); border-color: var(--sn-border) !important;">
-                                <div class="lp-col__head d-flex justify-content-between mb-2 fw-bold small"><span>@SharedLocalizer["In Progress"]</span></div>
-                                <div class="lp-task p-2 rounded mb-2 border border-danger border-opacity-50 shadow-sm" style="background-color: var(--sn-cream); border-top-width: 3px !important; border-top-color: #F4506B !important;">
-                                    <span class="badge bg-danger bg-opacity-10 text-danger mb-1">CS-301</span>
-                                    <p class="small mb-1 fw-bold">@SharedLocalizer["Final Project Submission"]</p>
-                                    <span class="badge bg-danger text-white">@SharedLocalizer["Tomorrow"]</span>
-                                </div>
+                            <!-- Task 2 -->
+                            <div class="lp-task p-2 rounded border border-start-0 border-end-0 border-bottom-0 border-top-3 text-start shadow-sm" style="background-color: var(--sn-cream); border-top-color: var(--sn-course-teal) !important;">
+                                <span class="badge mb-1" style="background-color: var(--sn-success-tint); color: var(--sn-success-text);">MATH-204</span>
+                                <p class="small mb-1 fw-medium">Problem Set 6</p>
                             </div>
-
                         </div>
-                    </div>
-                </div>
 
-                <!-- floating GPA widget -->
-                <div class="lp-float lp-float--gpa position-absolute shadow border p-3 rounded-4 d-flex align-items-center gap-3" style="background-color: var(--sn-beige); border-color: var(--sn-border) !important; bottom: -20px; left: -20px;">
-                    <div class="lp-float__txt">
-                        <strong class="d-block text-success fs-4">3.62</strong>
-                        <small class="opacity-75">@SharedLocalizer["Target 3.75 On Track"]</small>
+                        <!-- In Progress Column -->
+                        <div class="lp-col flex-fill p-2 rounded-3 border" style="background-color: var(--sn-field); border-color: var(--sn-border) !important;">
+                            <div class="lp-col__head d-flex justify-content-between mb-2 fw-bold small text-start"><span>In Progress</span></div>
+
+                            <!-- Task 3 (Danger / Urgent) -->
+                            <div class="lp-task p-2 rounded mb-2 border border-opacity-50 shadow-sm text-start" style="background-color: var(--sn-cream); border-color: var(--sn-danger) !important; border-top-width: 3px !important; border-top-color: var(--sn-danger) !important;">
+                                <span class="badge mb-1" style="background-color: var(--sn-primary-tint); color: var(--sn-primary-active);">CS-301</span>
+                                <p class="small mb-1 fw-bold">Final Project Submission</p>
+                                <span class="badge mt-1" style="background-color: var(--sn-danger); color: white;">Due Tomorrow</span>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ================================================================
-       VALUE PROPS
-       ================================================================ -->
-    <section class="lp-section py-5">
+    <!-- Values Section -->
+    <section class="lp-section py-5 mt-5">
         <div class="lp-container container">
             <header class="text-center mb-5">
-                <span class="text-primary fw-bold">@SharedLocalizer["Why Rattibly"]</span>
-                <h2 class="display-6 fw-bold mt-2">@SharedLocalizer["Semester Is A System Not A To Do List"]</h2>
+                <span class="fw-bold px-3 py-1 rounded-pill" style="color: var(--sn-primary-active); background-color: var(--sn-primary-tint);">How It Helps</span>
+                <h2 class="display-6 fw-bold mt-3" style="font-family: var(--sn-font-heading);">Because college is hard enough already.</h2>
             </header>
 
-            <div class="row g-4">
+            <div class="row g-4 text-start">
                 <article class="col-md-4 lp-reveal">
-                    <div class="p-4 rounded-4 h-100 border" style="background-color: var(--sn-beige); border-color: var(--sn-border) !important;">
-                        <i class="fa-solid fa-layer-group fs-2 text-primary mb-3"></i>
-                        <h3 class="h5 fw-bold">@SharedLocalizer["One Home For Every Course"]</h3>
-                        <p class="opacity-75">@SharedLocalizer["One Home Body"]</p>
+                    <div class="p-4 rounded-4 h-100 border shadow-sm transition-hover" style="background-color: var(--sn-field); border-color: var(--sn-border) !important;">
+                        <i class="fa-solid fa-layer-group fs-2 mb-3" style="color: var(--sn-primary);"></i>
+                        <h3 class="h5 fw-bold font-heading" style="font-family: var(--sn-font-heading);">Everything in One Place</h3>
+                        <p style="color: var(--sn-muted);">Stop digging through chaotic group chats and buried folders. Every syllabus, assignment, and lecture note lives exactly where it belongs.</p>
                     </div>
                 </article>
 
                 <article class="col-md-4 lp-reveal">
-                    <div class="p-4 rounded-4 h-100 border" style="background-color: var(--sn-beige); border-color: var(--sn-border) !important;">
-                        <i class="fa-solid fa-table-columns fs-2 text-success mb-3"></i>
-                        <h3 class="h5 fw-bold">@SharedLocalizer["A Board That Matches Reality"]</h3>
-                        <p class="opacity-75">@SharedLocalizer["Board Reality Body"]</p>
+                    <div class="p-4 rounded-4 h-100 border shadow-sm transition-hover" style="background-color: var(--sn-field); border-color: var(--sn-border) !important;">
+                        <i class="fa-solid fa-table-columns fs-2 mb-3" style="color: var(--sn-course-teal);"></i>
+                        <h3 class="h5 fw-bold font-heading" style="font-family: var(--sn-font-heading);">See What's Actually Due</h3>
+                        <p style="color: var(--sn-muted);">A visual board that turns overwhelming semester deadlines into a simple, draggable 'doing' and 'done' list so you never miss a cutoff.</p>
                     </div>
                 </article>
 
                 <article class="col-md-4 lp-reveal">
-                    <div class="p-4 rounded-4 h-100 border" style="background-color: var(--sn-beige); border-color: var(--sn-border) !important;">
-                        <i class="fa-solid fa-bullseye fs-2 text-warning mb-3"></i>
-                        <h3 class="h5 fw-bold">@SharedLocalizer["A GPA You Can Aim At"]</h3>
-                        <p class="opacity-75">@SharedLocalizer["GPA Aim Body"]</p>
+                    <div class="p-4 rounded-4 h-100 border shadow-sm transition-hover" style="background-color: var(--sn-field); border-color: var(--sn-border) !important;">
+                        <i class="fa-solid fa-calculator fs-2 mb-3" style="color: var(--sn-warning);"></i>
+                        <h3 class="h5 fw-bold font-heading" style="font-family: var(--sn-font-heading);">No More GPA Math</h3>
+                        <p style="color: var(--sn-muted);">Set your target grade and Rattibly works backwards, telling you exactly what score you need on the final to secure your GPA.</p>
                     </div>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- ================================================================
-       FAQ
-       ================================================================ -->
-    <section class="lp-section py-5">
-        <div class="container max-w-md mx-auto" style="max-width: 800px;">
-            <header class="text-center mb-5">
-                <h2 class="fw-bold">@SharedLocalizer["Questions Answered"]</h2>
-            </header>
-
-            <div class="lp-faq accordion" id="faqAccordion">
-                <div class="accordion-item border mb-3 rounded-3 overflow-hidden" style="background-color: var(--sn-beige); border-color: var(--sn-border) !important;">
-                    <h2 class="accordion-header">
-                        <button class="accordion-button bg-transparent shadow-none fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" style="color: var(--sn-text);">
-                            @SharedLocalizer["FAQ 1 Q"]
-                        </button>
-                    </h2>
-                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
-                        <div class="accordion-body opacity-75 border-top" style="border-color: var(--sn-border) !important;">
-                            @SharedLocalizer["FAQ 1 A"]
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ================================================================
-       FINAL CTA
-       ================================================================ -->
-    <section class="lp-cta py-5 text-center">
+    <!-- Register Now Section -->
+    <section class="lp-cta py-5 text-center mb-5">
         <div class="container">
-            <div class="p-5 rounded-4 border shadow-sm mx-auto" style="background-color: var(--sn-beige); border-color: var(--sn-border) !important; max-width: 800px;">
-                <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 mb-3">
-                    <i class="fa-solid fa-bolt me-1"></i> @SharedLocalizer["Free For Students"]
-                </span>
-                <h2 class="fw-bold mb-3">@SharedLocalizer["CTA Title"]</h2>
-                <p class="opacity-75 mb-4">@SharedLocalizer["CTA Subtitle"]</p>
-                <div class="d-flex justify-content-center gap-3">
-                    <a href="/Account/Register" class="sn-btn">
-                        @SharedLocalizer["Sign Up"]
-                        <i class="fa-solid fa-arrow-right ms-2"></i>
+            <div class="p-5 rounded-4 border mx-auto" style="background-color: var(--sn-field); border-color: var(--sn-border) !important; box-shadow: var(--sn-shadow-md); max-width: 600px;">
+                <h2 class="fw-bold mb-2 display-6" style="font-family: var(--sn-font-heading);">Ready to get organized?</h2>
+                <p class="mb-4 fs-5" style="color: var(--sn-muted);">Join thousands of students taking control of their degrees today.</p>
+
+                <div class="d-flex flex-column gap-3 align-items-center">
+                    <!-- Google Sign In Button -->
+                    <a href="#" class="sn-btn w-100 py-3 shadow-sm" style="max-width: 350px; --_bg: var(--sn-cream); --_fg: var(--sn-text); --_bd: var(--sn-border);">
+                        <i class="fa-brands fa-google fs-5" style="color: #DB4437;"></i>
+                        <span class="fw-bold">Continue with Google</span>
                     </a>
+
+                    <div class="small my-1" style="color: var(--sn-muted);">or</div>
+
+                    <!-- Email Sign In Button -->
+                    <a href="/Account/Register" class="sn-btn w-100 py-3 shadow-sm" style="max-width: 350px; --_bg: var(--sn-primary); --_fg: var(--sn-on-primary); --_bd: var(--sn-primary); --_bg-hover: var(--sn-primary-hover); --_bd-hover: var(--sn-primary-hover);">
+                        Sign up with Email
+                        <i class="fa-solid fa-envelope ms-2"></i>
+                    </a>
+                </div>
+
+                <div class="mt-4 small" style="color: var(--sn-muted);">
+                    By signing up, you agree to our Terms of Service and Privacy Policy.
                 </div>
             </div>
         </div>
@@ -193,7 +166,6 @@
             "use strict";
             var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-            /* ---- Scroll reveal ---- */
             var revealables = document.querySelectorAll(".lp-reveal");
             if (reduce || !("IntersectionObserver" in window)) {
                 revealables.forEach(function (el) { el.classList.add("is-in"); });
@@ -209,4 +181,4 @@
             }
         })();
     </script>
-}
+}   
