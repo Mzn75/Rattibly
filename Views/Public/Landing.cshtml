@@ -7,9 +7,10 @@
     ViewData["Title"] = SharedLocalizer["Welcome"];
 }
 
-<div class="lp pt-3" style="background-color: var(--sn-cream); color: var(--sn-text); font-family: var(--sn-font-body);">
+<div class="lp" style="background-color: var(--sn-cream); color: var(--sn-text); font-family: var(--sn-font-body);">
+
     <!-- Hero -->
-    <section class="lp-hero position-relative pt-3 mt-4">
+    <section class="lp-hero position-relative pt-4">
         <div class="lp-hero__grid-bg" aria-hidden="true"></div>
         <div class="lp-container lp-hero__inner d-flex flex-column align-items-center text-center">
 
@@ -34,6 +35,11 @@
                         <i class="fa-solid fa-arrow-right ms-2"></i>
                     </a>
                 </div>
+
+                <p class="small mt-3 mb-0" style="color: var(--sn-muted);">
+                    @SharedLocalizer["Already have an account?"]
+                    <a href="/Account/Login" class="fw-semibold" style="color: var(--sn-primary);">@SharedLocalizer["Sign In"]</a>
+                </p>
 
                 <ul class="lp-micro list-unstyled d-flex gap-4 mt-4 small justify-content-center" style="color: var(--sn-muted);">
                     <li><i class="fa-solid fa-check me-2" style="color: var(--sn-success);"></i>@SharedLocalizer["Free forever"]</li>
@@ -157,7 +163,6 @@
             </div>
         </div>
     </section>
-
 </div>
 
 @section Scripts {
