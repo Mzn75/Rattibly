@@ -162,4 +162,82 @@
   <data name="Welcome" xml:space="preserve">
     <value>Welcome</value>
   </data>
+  <data name="Built exclusively for university students" xml:space="preserve">
+    <value>Built exclusively for university students</value>
+  </data>
+  <data name="Stop Guessing Your GPA." xml:space="preserve">
+    <value>Stop Guessing Your GPA.</value>
+  </data>
+  <data name="Start Owning Your Semester." xml:space="preserve">
+    <value>Start Owning Your Semester.</value>
+  </data>
+  <data name="The only student planner that actually understands how messy university life gets. Track assignments, balance overlapping courses, and hit your target grades without the 11:59 PM panic." xml:space="preserve">
+    <value>The only student planner that actually understands how messy university life gets. Track assignments, balance overlapping courses, and hit your target grades without the 11:59 PM panic.</value>
+  </data>
+  <data name="Get Started for Free" xml:space="preserve">
+    <value>Get Started for Free</value>
+  </data>
+  <data name="Free forever" xml:space="preserve">
+    <value>Free forever</value>
+  </data>
+  <data name="No credit card" xml:space="preserve">
+    <value>No credit card</value>
+  </data>
+  <data name="Setup in 60 seconds" xml:space="preserve">
+    <value>Setup in 60 seconds</value>
+  </data>
+  <data name="Read Chapters 4 And 5" xml:space="preserve">
+    <value>Read Chapters 4 And 5</value>
+  </data>
+  <data name="Problem Set 6" xml:space="preserve">
+    <value>Problem Set 6</value>
+  </data>
+  <data name="In Progress" xml:space="preserve">
+    <value>In Progress</value>
+  </data>
+  <data name="Final Project Submission" xml:space="preserve">
+    <value>Final Project Submission</value>
+  </data>
+  <data name="Due Tomorrow" xml:space="preserve">
+    <value>Due Tomorrow</value>
+  </data>
+  <data name="How It Helps" xml:space="preserve">
+    <value>How It Helps</value>
+  </data>
+  <data name="Because college is hard enough already." xml:space="preserve">
+    <value>Because college is hard enough already.</value>
+  </data>
+  <data name="Control the Course Chaos" xml:space="preserve">
+    <value>Control the Course Chaos</value>
+  </data>
+  <data name="Stop manually checking different courses' files every Sunday. Map out all your midterms, labs, and project milestones perfectly categorized by subject." xml:space="preserve">
+    <value>Stop manually checking different courses' files every Sunday. Map out all your midterms, labs, and project milestones perfectly categorized by subject.</value>
+  </data>
+  <data name="See What's Actually Due" xml:space="preserve">
+    <value>See What's Actually Due</value>
+  </data>
+  <data name="A visual board that turns overwhelming semester deadlines into a simple, draggable 'doing' and 'done' list so you never miss a deadline." xml:space="preserve">
+    <value>A visual board that turns overwhelming semester deadlines into a simple, draggable 'doing' and 'done' list so you never miss a deadline.</value>
+  </data>
+  <data name="No More GPA Math" xml:space="preserve">
+    <value>No More GPA Math</value>
+  </data>
+  <data name="Set your GPA calculating method, target a grade and Rattibly works, telling you exactly what score you need on the final to secure your GPA." xml:space="preserve">
+    <value>Set your GPA calculating method, target a grade and Rattibly works, telling you exactly what score you need on the final to secure your GPA.</value>
+  </data>
+  <data name="Ready to get organized?" xml:space="preserve">
+    <value>Ready to get organized?</value>
+  </data>
+  <data name="Join Rattibly and start organizing today." xml:space="preserve">
+    <value>Join Rattibly and start organizing today.</value>
+  </data>
+  <data name="Continue with Google" xml:space="preserve">
+    <value>Continue with Google</value>
+  </data>
+  <data name="Sign up with Email" xml:space="preserve">
+    <value>Sign up with Email</value>
+  </data>
+  <data name="By signing up, you agree to our Terms of Service and Privacy Policy." xml:space="preserve">
+    <value>By signing up, you agree to our Terms of Service and Privacy Policy.</value>
+  </data>
 </root>

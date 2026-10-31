@@ -162,4 +162,82 @@
   <data name="Welcome" xml:space="preserve">
     <value>مرحبًا</value>
   </data>
+  <data name="Built exclusively for university students" xml:space="preserve">
+    <value>صُمم خصيصًا للطلاب الجامعيين</value>
+  </data>
+  <data name="Stop Guessing Your GPA." xml:space="preserve">
+    <value>لا داعي لتخمين معدلك التراكمي.</value>
+  </data>
+  <data name="Start Owning Your Semester." xml:space="preserve">
+    <value>إبدأ بالتحكم في مسار فصلك الدراسي.</value>
+  </data>
+  <data name="The only student planner that actually understands how messy university life gets. Track assignments, balance overlapping courses, and hit your target grades without the 11:59 PM panic." xml:space="preserve">
+    <value>المنصة الوحيدة التي تدرك حقًا مدى فوضى الحياة الجامعية. تابع واجباتك وحقق التوازن بين مقرراتك وحقق درجاتك دون أن تصاب بضغط الساعة 11:59 مساءً.</value>
+  </data>
+  <data name="Get Started for Free" xml:space="preserve">
+    <value>إبدأ مجانًا</value>
+  </data>
+  <data name="Free forever" xml:space="preserve">
+    <value>مجاني للأبد</value>
+  </data>
+  <data name="No credit card" xml:space="preserve">
+    <value>بدون بطاقة إئتمانية</value>
+  </data>
+  <data name="Setup in 60 seconds" xml:space="preserve">
+    <value>كن مستعدًا في 60 ثانية</value>
+  </data>
+  <data name="Read Chapters 4 And 5" xml:space="preserve">
+    <value>قراءة الفصول 4 و 5</value>
+  </data>
+  <data name="Problem Set 6" xml:space="preserve">
+    <value>مجموعة المسائل رقم 6</value>
+  </data>
+  <data name="In Progress" xml:space="preserve">
+    <value>قيد التنفيذ</value>
+  </data>
+  <data name="Final Project Submission" xml:space="preserve">
+    <value>تسليم المشروع النهائي</value>
+  </data>
+  <data name="Due Tomorrow" xml:space="preserve">
+    <value>التسليم غدًا</value>
+  </data>
+  <data name="How It Helps" xml:space="preserve">
+    <value>كيف يُساعد؟</value>
+  </data>
+  <data name="Because college is hard enough already." xml:space="preserve">
+    <value>لأن الدراسة الجامعية صعبة بما فيه الكفاية.</value>
+  </data>
+  <data name="Control the Course Chaos" xml:space="preserve">
+    <value>السيطرة على فوضى الكورس</value>
+  </data>
+  <data name="Stop manually checking different courses' files every Sunday. Map out all your midterms, labs, and project milestones perfectly categorized by subject." xml:space="preserve">
+    <value>توقف عن مراجعة ملفات الكورسات يدويًا كل يوم أحد وقم بتنظيم جميع الإمتحانات والتدريبات ومراحل المشاريع مرتبة بشكل مثالي حسب المادة.</value>
+  </data>
+  <data name="See What's Actually Due" xml:space="preserve">
+    <value>تعرف على مواعيد التسليم</value>
+  </data>
+  <data name="A visual board that turns overwhelming semester deadlines into a simple, draggable 'doing' and 'done' list so you never miss a deadline." xml:space="preserve">
+    <value>لوحة تحول المواعيد النهائية المربكة إلى قائمة بسيطة قابلة للسحب حسب حالة المهمة حتى لا تفوت أي موعد نهائي أبدًا.</value>
+  </data>
+  <data name="No More GPA Math" xml:space="preserve">
+    <value>لا مزيد من حساب المعدل</value>
+  </data>
+  <data name="Set your GPA calculating method, target a grade and Rattibly works, telling you exactly what score you need on the final to secure your GPA." xml:space="preserve">
+    <value>حدد طريقة حساب المعدل ومعدلك المطلوب وسيقوم رتّبلي بالعمل ليخبرك بالمدرجة المطلوبة في إمتحانك لضمان الحصول على معدلك المطلوب.</value>
+  </data>
+  <data name="Ready to get organized?" xml:space="preserve">
+    <value>هل أنت مستعد لتنظيم دراستك؟</value>
+  </data>
+  <data name="Join Rattibly and start organizing today." xml:space="preserve">
+    <value>إنضم إلى رتًبلي وإبدأ التنظيم اليوم.</value>
+  </data>
+  <data name="Continue with Google" xml:space="preserve">
+    <value>المتابعة بإستخدام حساب جوجل</value>
+  </data>
+  <data name="Sign up with Email" xml:space="preserve">
+    <value>التسجيل بإستخدام الإيميل</value>
+  </data>
+  <data name="By signing up, you agree to our Terms of Service and Privacy Policy." xml:space="preserve">
+    <value>بالتسجيل، فإنك توافق على شروط الخدمة وسياسة الخصوصية الخاصة بنا.</value>
+  </data>
 </root>
