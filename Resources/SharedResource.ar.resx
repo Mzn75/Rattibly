@@ -243,4 +243,7 @@
   <data name="or" xml:space="preserve">
     <value>أو</value>
   </data>
+  <data name="Already have an account?" xml:space="preserve">
+    <value>لديك حساب بالفعل؟</value>
+  </data>
 </root>
