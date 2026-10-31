@@ -240,4 +240,7 @@
   <data name="By signing up, you agree to our Terms of Service and Privacy Policy." xml:space="preserve">
     <value>By signing up, you agree to our Terms of Service and Privacy Policy.</value>
   </data>
+  <data name="or" xml:space="preserve">
+    <value>or</value>
+  </data>
 </root>

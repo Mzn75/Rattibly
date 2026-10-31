@@ -202,7 +202,7 @@
     <value>التسليم غدًا</value>
   </data>
   <data name="How It Helps" xml:space="preserve">
-    <value>كيف يُساعد؟</value>
+    <value>كيف يُساعد رتًبلي؟</value>
   </data>
   <data name="Because college is hard enough already." xml:space="preserve">
     <value>لأن الدراسة الجامعية صعبة بما فيه الكفاية.</value>
@@ -239,5 +239,8 @@
   </data>
   <data name="By signing up, you agree to our Terms of Service and Privacy Policy." xml:space="preserve">
     <value>بالتسجيل، فإنك توافق على شروط الخدمة وسياسة الخصوصية الخاصة بنا.</value>
+  </data>
+  <data name="or" xml:space="preserve">
+    <value>أو</value>
   </data>
 </root>
