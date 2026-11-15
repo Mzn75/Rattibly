@@ -8,5 +8,10 @@ namespace Rattibly.Controllers
         {
             return View();
         }
+
+        public IActionResult SignIn()
+        {
+            return View();
+        }
     }
 }
