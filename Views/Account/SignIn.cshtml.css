@@ -1,0 +1,779 @@
+/* ==========================================================================
+   RATTIBLY — SEMESTER CHECK-IN & ACCESS SCANNER (SIGN IN)
+   ========================================================================== */
+
+.login-shell {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: calc(100vh - 70px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 44%);
+    background-color: var(--sn-cream);
+    color: var(--sn-text);
+    font-family: var(--sn-font-body);
+}
+
+/* --------------------------------------------------------------------------
+   START PANE: SIGN-IN FORM WORKSPACE
+   -------------------------------------------------------------------------- */
+.login-form-pane {
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-form-wrap {
+    width: 100%;
+    max-width: 440px;
+    animation: formFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes formFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-eyebrow {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sn-primary);
+    margin-bottom: 0.45rem;
+}
+
+.login-heading {
+    font-family: var(--sn-font-heading);
+    font-size: clamp(1.7rem, 2.9vw, 2.15rem);
+    font-weight: 600;
+    color: var(--sn-text);
+    margin: 0 0 0.45rem;
+    line-height: 1.2;
+}
+
+.login-sub {
+    color: var(--sn-muted);
+    font-size: 0.94rem;
+    margin-bottom: 1.65rem;
+}
+
+.login-google-btn {
+    width: 100%;
+    min-height: 2.85rem;
+    background-color: var(--sn-field);
+    border-color: var(--sn-border);
+    font-weight: 500;
+    box-shadow: var(--sn-shadow-sm);
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 1.35rem 0;
+    color: var(--sn-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+    .login-divider::before,
+    .login-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background-color: var(--sn-border);
+    }
+
+.login-field-group {
+    margin-bottom: 1.1rem;
+}
+
+.login-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--sn-text);
+    margin-bottom: 0.4rem;
+}
+
+.login-forgot-link {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--sn-primary);
+    text-decoration: none;
+}
+
+    .login-forgot-link:hover {
+        text-decoration: underline;
+    }
+
+.login-input-wrap {
+    position: relative;
+}
+
+.login-input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.9rem;
+    font-family: var(--sn-font-body);
+    font-size: 0.95rem;
+    color: var(--sn-text);
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .login-input::placeholder {
+        color: var(--sn-muted);
+        opacity: 0.7;
+    }
+
+    .login-input:focus {
+        outline: none;
+        border-color: var(--sn-primary);
+        box-shadow: var(--sn-focus-ring);
+    }
+
+.login-input--password {
+    padding-inline-end: 2.75rem;
+}
+
+.login-eye-btn {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 0.65rem;
+    transform: translateY(-50%);
+    background: transparent;
+    border: 0;
+    color: var(--sn-muted);
+    padding: 0.25rem 0.4rem;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+    .login-eye-btn:hover {
+        color: var(--sn-text);
+    }
+
+.login-options-row {
+    margin: 0.25rem 0 1.25rem;
+}
+
+.login-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    cursor: pointer;
+    user-select: none;
+    font-size: 0.86rem;
+    color: var(--sn-muted);
+}
+
+    .login-remember input {
+        position: absolute;
+        opacity: 0;
+        pointer-events: none;
+    }
+
+.login-remember__box {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    display: grid;
+    place-items: center;
+    font-size: 0.68rem;
+    color: transparent;
+    transition: all 0.15s ease;
+}
+
+.login-remember input:checked + .login-remember__box {
+    background-color: var(--sn-primary);
+    border-color: var(--sn-primary);
+    color: var(--sn-on-primary);
+}
+
+.login-submit-btn {
+    width: 100%;
+    min-height: 2.95rem;
+    font-weight: 600;
+    --_bg: var(--sn-primary);
+    --_fg: var(--sn-on-primary);
+    --_bd: var(--sn-primary);
+    --_bg-hover: var(--sn-primary-hover);
+    --_bd-hover: var(--sn-primary-hover);
+    --_bg-active: var(--sn-primary-active);
+    --_shadow: var(--sn-shadow-sm);
+}
+
+[dir="rtl"] .login-submit-btn .fa-arrow-right {
+    transform: rotate(180deg);
+}
+
+.login-footer-link {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sn-border);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--sn-muted);
+}
+
+    .login-footer-link a {
+        color: var(--sn-primary);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .login-footer-link a:hover {
+            text-decoration: underline;
+        }
+
+/* --------------------------------------------------------------------------
+   END RAIL: INTERACTIVE ACCESS PASS SCANNER
+   -------------------------------------------------------------------------- */
+.login-scanner-pane {
+    position: relative;
+    background-color: var(--sn-beige);
+    border-inline-start: 1px solid var(--sn-border);
+    padding: clamp(2rem, 4vw, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    background-image: radial-gradient(rgb(var(--sn-text-rgb) / 0.11) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.scanner-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sn-muted);
+    font-weight: 600;
+}
+
+.scanner-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem;
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    border-radius: 999px;
+    color: var(--sn-text);
+}
+
+.scanner-status-pill__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--sn-muted);
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.scanner-stage[data-state="docked"] ~ .scanner-meta .scanner-status-pill__dot,
+.login-scanner-pane:has([data-state="docked"]) .scanner-status-pill__dot {
+    background-color: var(--sn-warning);
+    box-shadow: 0 0 0 3px var(--sn-warning-tint);
+}
+
+.login-scanner-pane:has([data-state="ready"]) .scanner-status-pill__dot,
+.login-scanner-pane:has([data-state="scanning"]) .scanner-status-pill__dot,
+.login-scanner-pane:has([data-state="granted"]) .scanner-status-pill__dot {
+    background-color: var(--sn-success);
+    box-shadow: 0 0 0 3px var(--sn-success-tint);
+}
+
+/* Scanner Dock & Corner Reticles */
+.scanner-stage {
+    width: 100%;
+    max-width: 390px;
+    margin: 1.5rem auto;
+}
+
+.scanner-dock {
+    position: relative;
+    padding: 1.35rem;
+    border-radius: calc(var(--sn-radius) + 6px);
+    background-color: rgb(var(--sn-text-rgb) / 0.03);
+    border: 1px dashed var(--sn-border);
+    transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.scanner-stage[data-state="ready"] .scanner-dock,
+.scanner-stage[data-state="scanning"] .scanner-dock {
+    border-color: var(--sn-primary);
+    border-style: solid;
+    background-color: var(--sn-primary-tint);
+}
+
+.scanner-stage[data-state="granted"] .scanner-dock {
+    border-color: var(--sn-success);
+    border-style: solid;
+    background-color: var(--sn-success-tint);
+}
+
+.scanner-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border-color: var(--sn-primary);
+    border-style: solid;
+    opacity: 0.45;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.scanner-stage[data-state="ready"] .scanner-corner,
+.scanner-stage[data-state="scanning"] .scanner-corner {
+    opacity: 1;
+}
+
+.scanner-corner--tl {
+    top: -1px;
+    left: -1px;
+    border-width: 2px 0 0 2px;
+    border-top-left-radius: 8px;
+}
+
+.scanner-corner--tr {
+    top: -1px;
+    right: -1px;
+    border-width: 2px 2px 0 0;
+    border-top-right-radius: 8px;
+}
+
+.scanner-corner--bl {
+    bottom: -1px;
+    left: -1px;
+    border-width: 0 0 2px 2px;
+    border-bottom-left-radius: 8px;
+}
+
+.scanner-corner--br {
+    bottom: -1px;
+    right: -1px;
+    border-width: 0 2px 2px 0;
+    border-bottom-right-radius: 8px;
+}
+
+/* Laser Scan Beam */
+.scanner-beam {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    height: 3px;
+    top: 12%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--sn-primary), transparent);
+    box-shadow: 0 0 14px var(--sn-primary);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.scanner-stage[data-state="scanning"] .scanner-beam {
+    opacity: 1;
+    animation: laserSweep 0.55s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes laserSweep {
+    0% {
+        top: 10%;
+        opacity: 0.2;
+    }
+
+    50% {
+        top: 52%;
+        opacity: 1;
+    }
+
+    100% {
+        top: 90%;
+        opacity: 0;
+    }
+}
+
+/* Physical Access Pass Card */
+.access-pass {
+    position: relative;
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius);
+    padding: 1.25rem;
+    box-shadow: var(--sn-shadow-md);
+    /* Idle floating hover posture */
+    transform: translateY(-6px) rotate(-1.75deg);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.3s ease;
+}
+
+/* Docks flat into reader as soon as user interacts */
+.scanner-stage[data-state="docked"] .access-pass,
+.scanner-stage[data-state="ready"] .access-pass,
+.scanner-stage[data-state="scanning"] .access-pass,
+.scanner-stage[data-state="granted"] .access-pass {
+    transform: translateY(0) rotate(0deg);
+}
+
+.scanner-stage[data-state="granted"] .access-pass {
+    border-color: var(--sn-success);
+}
+
+.access-pass__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--sn-primary);
+    padding-bottom: 0.9rem;
+    border-bottom: 1px dashed var(--sn-border);
+}
+
+.access-pass__lock {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: var(--sn-cream);
+    border: 1px solid var(--sn-border);
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    color: var(--sn-muted);
+    transition: all 0.25s ease;
+}
+
+.scanner-stage[data-state="ready"] .access-pass__lock {
+    color: var(--sn-primary);
+    border-color: var(--sn-primary);
+}
+
+.scanner-stage[data-state="granted"] .access-pass__lock {
+    background-color: var(--sn-success);
+    border-color: var(--sn-success);
+    color: var(--sn-on-primary);
+    transform: scale(1.1);
+}
+
+/* Smart Chip + Kinetic Keystroke Wave */
+.access-pass__middle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.15rem 0;
+}
+
+.access-pass__chip {
+    width: 42px;
+    height: 30px;
+    border-radius: 6px;
+    background-color: var(--sn-cream);
+    border: 1px solid var(--sn-border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    padding: 4px;
+}
+
+    .access-pass__chip span {
+        border: 1px solid var(--sn-border);
+        border-radius: 2px;
+    }
+
+.access-pass__wave {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+}
+
+    .access-pass__wave i {
+        display: block;
+        width: 4px;
+        height: 8px;
+        border-radius: 999px;
+        background-color: var(--sn-border);
+        transition: background-color 0.2s ease, height 0.2s ease;
+    }
+
+.scanner-stage[data-state="ready"] .access-pass__wave i {
+    background-color: var(--sn-primary);
+}
+
+.access-pass__wave.is-pulsing i {
+    background-color: var(--sn-primary);
+    animation: keyEqualizer 0.3s ease-in-out;
+}
+
+    .access-pass__wave.is-pulsing i:nth-child(2) {
+        animation-delay: 0.04s;
+    }
+
+    .access-pass__wave.is-pulsing i:nth-child(3) {
+        animation-delay: 0.08s;
+    }
+
+    .access-pass__wave.is-pulsing i:nth-child(4) {
+        animation-delay: 0.12s;
+    }
+
+    .access-pass__wave.is-pulsing i:nth-child(5) {
+        animation-delay: 0.16s;
+    }
+
+@keyframes keyEqualizer {
+    0%, 100% {
+        height: 8px;
+    }
+
+    50% {
+        height: 22px;
+    }
+}
+
+/* Credential Strip */
+.access-pass__bottom {
+    padding: 0.75rem 0.9rem;
+    border-radius: 8px;
+    background-color: var(--sn-cream);
+    border: 1px solid var(--sn-border);
+}
+
+.access-pass__micro {
+    display: block;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sn-muted);
+    margin-bottom: 0.2rem;
+}
+
+.access-pass__email {
+    font-family: var(--sn-font-body);
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--sn-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+    .access-pass__email.has-value {
+        color: var(--sn-text);
+        font-weight: 600;
+    }
+
+/* 3-Step Telemetry Bar */
+.scanner-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-top: 0.85rem;
+}
+
+.scanner-step {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.5rem;
+    border-radius: 8px;
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    font-size: 0.75rem;
+    color: var(--sn-muted);
+    transition: all 0.25s ease;
+}
+
+.scanner-step__num {
+    font-weight: 700;
+    font-size: 0.7rem;
+}
+
+.scanner-step.is-active {
+    border-color: var(--sn-primary);
+    background-color: var(--sn-primary-tint);
+    color: var(--sn-primary);
+    font-weight: 600;
+}
+
+.scanner-foot {
+    font-size: 0.84rem;
+    color: var(--sn-muted);
+    line-height: 1.5;
+    border-top: 1px solid var(--sn-border);
+    padding-top: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   DESKTOP ZERO-SCROLL LOCK (>= 992px & >= 680px tall)
+   -------------------------------------------------------------------------- */
+@media (min-width: 992px) and (min-height: 680px) {
+    .login-shell {
+        height: 100% !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .login-form-pane,
+    .login-scanner-pane {
+        height: 100%;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .scanner-stage {
+        margin: 1rem auto;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE & TABLET STACKING (<= 991.98px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .login-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .login-form-pane {
+        padding: 2.25rem 1.25rem;
+    }
+
+    .login-scanner-pane {
+        border-inline-start: 0;
+        border-top: 1px solid var(--sn-border);
+        padding: 2rem 1.25rem;
+    }
+}
+
+/* Rattibly Logo inside the Access Pass */
+.access-pass__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.access-pass__logo {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+   ERROR STATE (Invalid Credentials / Missing Fields)
+   -------------------------------------------------------------------------- */
+.login-scanner-pane:has([data-state="error"]) .scanner-status-pill__dot {
+    background-color: var(--sn-danger);
+    box-shadow: 0 0 0 3px var(--sn-danger-tint);
+}
+
+.scanner-stage[data-state="error"] .scanner-dock {
+    border-color: var(--sn-danger);
+    border-style: solid;
+    background-color: var(--sn-danger-tint);
+}
+
+.scanner-stage[data-state="error"] .scanner-corner {
+    border-color: var(--sn-danger);
+    opacity: 1;
+}
+
+.scanner-stage[data-state="error"] .access-pass {
+    transform: translateY(0) rotate(0deg);
+    border-color: var(--sn-danger);
+    animation: passRejectShake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.scanner-stage[data-state="error"] .access-pass__lock {
+    background-color: var(--sn-danger);
+    border-color: var(--sn-danger);
+    color: #fff;
+}
+
+.scanner-stage[data-state="error"] .access-pass__wave i {
+    background-color: var(--sn-danger);
+}
+
+.scanner-step.is-error {
+    border-color: var(--sn-danger);
+    background-color: var(--sn-danger-tint);
+    color: var(--sn-danger-text);
+    font-weight: 600;
+}
+
+@keyframes passRejectShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-8px);
+    }
+
+    40% {
+        transform: translateX(8px);
+    }
+
+    60% {
+        transform: translateX(-5px);
+    }
+
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   SUCCESS STATE (Access Granted)
+   -------------------------------------------------------------------------- */
+.scanner-stage[data-state="granted"] .scanner-corner {
+    border-color: var(--sn-success);
+    opacity: 1;
+}
+
+.scanner-stage[data-state="granted"] .access-pass__wave i {
+    background-color: var(--sn-success);
+    height: 16px;
+}
+
+.scanner-stage[data-state="granted"] .scanner-step.is-active {
+    border-color: var(--sn-success);
+    background-color: var(--sn-success-tint);
+    color: var(--sn-success-text);
+}
+
+/* Optional Server Validation Alert Banner */
+.login-alert:not(:empty) {
+    padding: 0.75rem 0.95rem;
+    margin-bottom: 1rem;
+    border-radius: var(--sn-radius);
+    background-color: var(--sn-danger-tint);
+    border: 1px solid var(--sn-danger);
+    color: var(--sn-danger-text);
+    font-size: 0.85rem;
+}
+
+.login-alert ul {
+    margin: 0;
+    padding-inline-start: 1.1rem;
+}

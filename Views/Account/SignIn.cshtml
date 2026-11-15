@@ -1,5 +1,291 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@using Rattibly
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
 @{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = SharedLocalizer["Sign In"];
+}
+<section class="login-shell">
+
+    <!-- ====================================================================
+         START PANE: RETURNING STUDENT SIGN-IN FORM
+         ==================================================================== -->
+    <main class="login-form-pane">
+        <div class="login-form-wrap">
+            <span class="login-eyebrow">@SharedLocalizer["Welcome Back"]</span>
+            <h1 class="login-heading">@SharedLocalizer["Pick Up Where You Left Off"]</h1>
+            <p class="login-sub">@SharedLocalizer["Sign in to check your upcoming deadlines and GPA standing."]</p>
+
+            <a href="/Account/ExternalLogin?provider=Google" class="sn-btn login-google-btn">
+                <i class="fa-brands fa-google" style="color: var(--sn-danger);"></i>
+                <span>@SharedLocalizer["Continue with Google"]</span>
+            </a>
+
+            <div class="login-divider">@SharedLocalizer["Or sign in with email"]</div>
+
+            <form asp-controller="Account" asp-action="Login" method="post" id="loginForm" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div class="login-field-group">
+                    <label class="login-label" for="Email">@SharedLocalizer["Email Address"]</label>
+                    <input type="email"
+                           id="Email"
+                           name="Email"
+                           class="login-input"
+                           placeholder="student@university.edu"
+                           autocomplete="email"
+                           required />
+                </div>
+
+                <div class="login-field-group">
+                    <label class="login-label" for="Password">
+                        <span>@SharedLocalizer["Password"]</span>
+                        <a href="/Account/ForgotPassword" class="login-forgot-link">@SharedLocalizer["Forgot password?"]</a>
+                    </label>
+                    <div class="login-input-wrap">
+                        <input type="password"
+                               id="Password"
+                               name="Password"
+                               class="login-input login-input--password"
+                               placeholder="••••••••"
+                               autocomplete="current-password"
+                               required />
+                        <button type="button" class="login-eye-btn" id="toggleLoginPwdBtn" aria-label="Toggle password visibility">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="login-options-row">
+                    <label class="login-remember" for="RememberMe">
+                        <input type="checkbox" id="RememberMe" name="RememberMe" value="true" />
+                        <span class="login-remember__box" aria-hidden="true">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                        <span>@SharedLocalizer["Keep me signed in on this device"]</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="sn-btn login-submit-btn" id="loginSubmitBtn">
+                    <span>@SharedLocalizer["Enter Workspace"]</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="login-footer-link">
+                @SharedLocalizer["New to Rattibly?"]
+                <a href="/Account/Register">@SharedLocalizer["Create a Student Account"]</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ====================================================================
+         END RAIL: INTERACTIVE ACCESS PASS SCANNER
+         ==================================================================== -->
+    <aside class="login-scanner-pane" aria-hidden="true">
+        <div class="scanner-meta">
+            <span>GATE // RATTIBLY-AUTH</span>
+            <span class="scanner-status-pill" id="scannerPill">
+                <i class="scanner-status-pill__dot"></i>
+                <span id="scannerPillText">@SharedLocalizer["Reader Idle"]</span>
+            </span>
+        </div>
+
+        <!-- Interactive Scanner Stage -->
+        <div class="scanner-stage" id="scannerStage" data-state="idle">
+            <!-- Reader Dock Frame -->
+            <div class="scanner-dock">
+                <span class="scanner-corner scanner-corner--tl"></span>
+                <span class="scanner-corner scanner-corner--tr"></span>
+                <span class="scanner-corner scanner-corner--bl"></span>
+                <span class="scanner-corner scanner-corner--br"></span>
+
+                <!-- Animated Laser Beam -->
+                <div class="scanner-beam"></div>
+
+                <!-- Physical Pass Card -->
+                <div class="access-pass" id="accessPass">
+                    <div class="access-pass__top">
+                        <span class="access-pass__brand">
+                            <img src="~/favicon-32x32.png" alt="" class="access-pass__logo" />
+                            <span>RATTIBLY PASS</span>
+                        </span>
+                        <span class="access-pass__lock" id="passLockIcon">
+                            <i class="fa-solid fa-lock"></i>
+                        </span>
+                    </div>
+
+                    <!-- Contactless Chip + Cryptographic Key Wave -->
+                    <div class="access-pass__middle">
+                        <div class="access-pass__chip">
+                            <span></span><span></span><span></span><span></span>
+                        </div>
+
+                        <div class="access-pass__wave" id="keyWave">
+                            <i></i><i></i><i></i><i></i><i></i>
+                        </div>
+                    </div>
+
+                    <!-- Email Readout Strip (No Guessed Name) -->
+                    <div class="access-pass__bottom">
+                        <span class="access-pass__micro">@SharedLocalizer["Credential"]</span>
+                        <div class="access-pass__email" id="passEmailReadout">
+                            @SharedLocalizer["Awaiting credential input..."]
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live 3-Step Gate Telemetry -->
+            <div class="scanner-steps">
+                <div class="scanner-step" id="stepEmail">
+                    <span class="scanner-step__num">01</span>
+                    <span class="scanner-step__label">@SharedLocalizer["Email"]</span>
+                </div>
+                <div class="scanner-step" id="stepKey">
+                    <span class="scanner-step__num">02</span>
+                    <span class="scanner-step__label">@SharedLocalizer["Passkey"]</span>
+                </div>
+                <div class="scanner-step" id="stepUnlock">
+                    <span class="scanner-step__num">03</span>
+                    <span class="scanner-step__label">@SharedLocalizer["Access"]</span>
+                </div>
+            </div>
+        </div>
+
+        <p class="scanner-foot mb-0">
+            <i class="fa-solid fa-shield-halved me-2" style="color: var(--sn-primary);"></i>
+            @SharedLocalizer["Encrypted session check-in. Your courses, deadlines, and GPA records load immediately upon verification."]
+        </p>
+    </aside>
+
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            "use strict";
+
+            const form = document.getElementById("loginForm");
+            const emailInput = document.getElementById("Email");
+            const pwdInput = document.getElementById("Password");
+
+            const stage = document.getElementById("scannerStage");
+            const pillText = document.getElementById("scannerPillText");
+            const passEmail = document.getElementById("passEmailReadout");
+            const keyWave = document.getElementById("keyWave");
+            const lockIcon = document.getElementById("passLockIcon");
+
+            const stepEmail = document.getElementById("stepEmail");
+            const stepKey = document.getElementById("stepKey");
+            const stepUnlock = document.getElementById("stepUnlock");
+
+            const defaultEmailLabel = passEmail.textContent.trim();
+            const hasServerError = @(ViewData.ModelState.IsValid ? "false" : "true");
+            let waveTimer = null;
+
+            function triggerErrorState(message) {
+                stage.dataset.state = "error";
+                pillText.textContent = message || "Access Denied";
+                lockIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+                stepUnlock.classList.remove("is-active");
+                stepUnlock.classList.add("is-error");
+            }
+
+            function syncScannerState() {
+                const emailVal = emailInput.value.trim();
+                const emailValid = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(emailVal);
+                const hasPwd = pwdInput.value.length > 0;
+
+                // Reset error visuals as soon as the user starts fixing their input
+                stepUnlock.classList.remove("is-error");
+                lockIcon.innerHTML = '<i class="fa-solid fa-lock"></i>';
+
+                passEmail.textContent = emailVal || defaultEmailLabel;
+                passEmail.classList.toggle("has-value", emailVal.length > 0);
+
+                stepEmail.classList.toggle("is-active", emailValid);
+                stepKey.classList.toggle("is-active", hasPwd);
+
+                if (emailValid && hasPwd) {
+                    stage.dataset.state = "ready";
+                    pillText.textContent = "Ready to Scan";
+                } else if (emailVal.length > 0 || hasPwd) {
+                    stage.dataset.state = "docked";
+                    pillText.textContent = "Pass Docked";
+                } else {
+                    stage.dataset.state = "idle";
+                    pillText.textContent = "Reader Idle";
+                }
+            }
+
+            // Trigger Error Animation immediately if ASP.NET returned a failed login attempt
+            if (hasServerError) {
+                if (emailInput.value.trim()) {
+                    passEmail.textContent = emailInput.value.trim();
+                    passEmail.classList.add("has-value");
+                }
+                triggerErrorState("Invalid Credentials");
+            }
+
+            emailInput?.addEventListener("focus", () => {
+                if (stage.dataset.state === "idle") stage.dataset.state = "docked";
+            });
+
+            emailInput?.addEventListener("input", syncScannerState);
+
+            pwdInput?.addEventListener("input", function () {
+                syncScannerState();
+
+                keyWave.classList.remove("is-pulsing");
+                void keyWave.offsetWidth;
+                keyWave.classList.add("is-pulsing");
+
+                clearTimeout(waveTimer);
+                waveTimer = setTimeout(() => keyWave.classList.remove("is-pulsing"), 320);
+            });
+
+            const submitBtn = document.getElementById("loginSubmitBtn");
+
+            form?.addEventListener("submit", function (e) {
+                if (!form.checkValidity()) {
+                    e.preventDefault();
+                    triggerErrorState("Missing Fields");
+                    return;
+                }
+
+                if (!form.dataset.scanned) {
+                    e.preventDefault();
+                    form.dataset.scanned = "true";
+                    if (submitBtn) submitBtn.disabled = true;
+
+                    // Beat 1: Laser sweep (0ms -> 480ms)
+                    stage.dataset.state = "scanning";
+                    pillText.textContent = "Verifying Pass...";
+                    stepUnlock.classList.remove("is-error");
+                    stepUnlock.classList.add("is-active");
+                    lockIcon.innerHTML = '<i class="fa-solid fa-lock-open"></i>';
+
+                    // Beat 2: Switch to green "Access Granted" and hold for 400ms before redirect
+                    setTimeout(() => {
+                        stage.dataset.state = "granted";
+                        pillText.textContent = "Access Granted";
+
+                        setTimeout(() => {
+                            form.submit();
+                        }, 400);
+                    }, 480);
+                }
+            });
+
+            document.getElementById("toggleLoginPwdBtn")?.addEventListener("click", function () {
+                const isPwd = pwdInput.type === "password";
+                pwdInput.type = isPwd ? "text" : "password";
+                this.innerHTML = isPwd
+                    ? '<i class="fa-regular fa-eye-slash"></i>'
+                    : '<i class="fa-regular fa-eye"></i>';
+            });
+        })();
+    </script>
 }
