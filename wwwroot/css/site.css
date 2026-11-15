@@ -159,3 +159,16 @@
         fill: currentColor;
         flex-shrink: 0;
     }
+
+/* Customize the scrollbar */
+::-webkit-scrollbar {
+    width: 8px ;
+}
+::-webkit-scrollbar-track {
+    background: var(--sn-beige);
+    color: var(--sn-text);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--sn-text);
+    border-radius: 6px;
+}
