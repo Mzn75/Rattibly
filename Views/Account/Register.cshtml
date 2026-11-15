@@ -4,20 +4,18 @@
 
 @{
     Layout = "_PublicLayout";
-    ViewData["Title"] = "Sign Up";
+    ViewData["Title"] = SharedLocalizer["Sign Up"];
 }
 
 <section class="reg-shell">
 
-    <!-- ====================================================================
-         LEFT RAIL: LIVE UNIVERSITY ENROLLMENT DOSSIER
-         ==================================================================== -->
+    <!-- Student ID Side -->
     <aside class="reg-dossier-pane" aria-label="@SharedLocalizer["Student Workspace Preview"]">
         <div class="reg-dossier-meta">
             <span>@SharedLocalizer["Academic Workspace"]</span>
             <span class="reg-dossier-code">
                 <i class="reg-dossier-code__dot" aria-hidden="true"></i>
-                TERM // 2026
+                @SharedLocalizer["Fall"] - 2026
             </span>
         </div>
 
@@ -56,15 +54,15 @@
                 <!-- Live Form Completion Checklist -->
                 <ul class="reg-checklist">
                     <li id="chkIdentity">
-                        <span>@SharedLocalizer["01. Student Identity"]</span>
+                        <span>01. @SharedLocalizer["Student Identity"]</span>
                         <span class="reg-check-badge"><i class="fa-regular fa-circle"></i> @SharedLocalizer["Pending"]</span>
                     </li>
                     <li id="chkEmail">
-                        <span>@SharedLocalizer["02. University or Personal Email"]</span>
+                        <span>02. @SharedLocalizer["University or Personal Email"]</span>
                         <span class="reg-check-badge"><i class="fa-regular fa-circle"></i> @SharedLocalizer["Pending"]</span>
                     </li>
                     <li id="chkSecurity">
-                        <span>@SharedLocalizer["03. Workspace Password"]</span>
+                        <span>03. @SharedLocalizer["Workspace Password"]</span>
                         <span class="reg-check-badge"><i class="fa-regular fa-circle"></i> @SharedLocalizer["Pending"]</span>
                     </li>
                 </ul>
@@ -73,17 +71,15 @@
 
         <p class="reg-dossier-foot mb-0">
             <i class="fa-solid fa-compass-drafting me-2" style="color: var(--sn-primary);"></i>
-            @SharedLocalizer["One workspace for your syllabi, Kanban deadlines, and target GPA calculations."]
+            @SharedLocalizer["One workspace for your Syllabi, Deadlines, and target GPA calculations."]
         </p>
     </aside>
 
-    <!-- ====================================================================
-         RIGHT PANE: REGISTRATION FORM
-         ==================================================================== -->
+    <!-- Registration Form -->
     <main class="reg-form-pane">
         <div class="reg-form-wrap">
             <span class="reg-eyebrow">@SharedLocalizer["Create Your Workspace"]</span>
-            <h1 class="reg-heading">@SharedLocalizer["Start Owning Your Semester"]</h1>
+            <h1 class="reg-heading">@SharedLocalizer["Start Owning Your Semester."]</h1>
             <p class="reg-sub">@SharedLocalizer["Set up your Rattibly planner in under a minute."]</p>
 
             <!-- Continue with Google (UI Ready) -->
@@ -92,7 +88,7 @@
                 <span>@SharedLocalizer["Continue with Google"]</span>
             </a>
 
-            <div class="reg-divider">@SharedLocalizer["Or register with email"]</div>
+            <div class="reg-divider">@SharedLocalizer["Or sign up with email"]</div>
 
             <form asp-controller="Account" asp-action="Register" method="post" novalidate>
                 @Html.AntiForgeryToken()
@@ -166,7 +162,7 @@
 
             <div class="reg-footer-link">
                 @SharedLocalizer["Already have an account?"]
-                <a href="/Account/Login">@SharedLocalizer["Log In"]</a>
+                <a href="/Account/Login">@SharedLocalizer["Sign In"]</a>
             </div>
         </div>
     </main>

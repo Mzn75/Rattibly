@@ -246,4 +246,73 @@
   <data name="Already have an account?" xml:space="preserve">
     <value>Already have an account?</value>
   </data>
+  <data name="Student Workspace Preview" xml:space="preserve">
+    <value>Student Workspace Preview</value>
+  </data>
+  <data name="Academic Workspace" xml:space="preserve">
+    <value>Academic Workspace</value>
+  </data>
+  <data name="Fall" xml:space="preserve">
+    <value>Fall</value>
+  </data>
+  <data name="Student Dossier" xml:space="preserve">
+    <value>Student Dossier</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>Draft</value>
+  </data>
+  <data name="Your Full Name" xml:space="preserve">
+    <value>Your Full Name</value>
+  </data>
+  <data name="Computer Science &amp; IT" xml:space="preserve">
+    <value>Computer Science &amp; IT</value>
+  </data>
+  <data name="Ready For Your Courses" xml:space="preserve">
+    <value>Ready For Your Courses</value>
+  </data>
+  <data name="Student Identity" xml:space="preserve">
+    <value>Student Identity</value>
+  </data>
+  <data name="University or Personal Email" xml:space="preserve">
+    <value>University or Personal Email</value>
+  </data>
+  <data name="Workspace Password" xml:space="preserve">
+    <value>Workspace Password</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>Pending</value>
+  </data>
+  <data name="One workspace for your syllabi, Deadlines, and target GPA calculations." xml:space="preserve">
+    <value>One workspace for your syllabi, Deadlines, and target GPA calculations.</value>
+  </data>
+  <data name="Create Your Workspace" xml:space="preserve">
+    <value>Create Your Workspace</value>
+  </data>
+  <data name="Set up your Rattibly planner in under a minute." xml:space="preserve">
+    <value>Set up your Rattibly planner in under a minute.</value>
+  </data>
+  <data name="Or sign up with email" xml:space="preserve">
+    <value>Or sign up with email</value>
+  </data>
+  <data name="Full Name" xml:space="preserve">
+    <value>Full Name</value>
+  </data>
+  <data name="Major" xml:space="preserve">
+    <value>Major</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>Optional</value>
+  </data>
+  <data name="Email Address" xml:space="preserve">
+    <value>Email Address</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Password</value>
+  </data>
+  <data name="Min 8 characters" xml:space="preserve">
+    <value>Min 8 characters</value>
+  </data>
+  <data name="Create Student Account" xml:space="preserve">
+    <value>Create Student Account</value>
+  </data>
 </root>

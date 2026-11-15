@@ -133,7 +133,7 @@
     <value>الصفحة الرئيسية</value>
   </data>
   <data name="Sign In" xml:space="preserve">
-    <value>دخول</value>
+    <value>تسجيل الدخول</value>
   </data>
   <data name="More" xml:space="preserve">
     <value>المزيد</value>
@@ -245,5 +245,74 @@
   </data>
   <data name="Already have an account?" xml:space="preserve">
     <value>لديك حساب بالفعل؟</value>
+  </data>
+  <data name="Student Workspace Preview" xml:space="preserve">
+    <value>معاينة مساحة العمل</value>
+  </data>
+  <data name="Academic Workspace" xml:space="preserve">
+    <value>مساحة العمل الأكاديمية</value>
+  </data>
+  <data name="Fall" xml:space="preserve">
+    <value>خريف</value>
+  </data>
+  <data name="Student Dossier" xml:space="preserve">
+    <value>ملف الطالب</value>
+  </data>
+  <data name="Draft" xml:space="preserve">
+    <value>مسودة</value>
+  </data>
+  <data name="Your Full Name" xml:space="preserve">
+    <value>اسمك بالكامل</value>
+  </data>
+  <data name="Computer Science &amp; IT" xml:space="preserve">
+    <value>علوم الحاسب وتكنولوجيا المعلومات</value>
+  </data>
+  <data name="Ready For Your Courses" xml:space="preserve">
+    <value>جاهز لكورساتك</value>
+  </data>
+  <data name="Student Identity" xml:space="preserve">
+    <value>هوية الطالب</value>
+  </data>
+  <data name="University or Personal Email" xml:space="preserve">
+    <value>الإيميل الشخصي أو الجامعي</value>
+  </data>
+  <data name="Workspace Password" xml:space="preserve">
+    <value>كلمة السر</value>
+  </data>
+  <data name="Pending" xml:space="preserve">
+    <value>قيد الانتظار</value>
+  </data>
+  <data name="One workspace for your syllabi, Deadlines, and target GPA calculations." xml:space="preserve">
+    <value>مساحة عمل واحدة لمناهجك الدراسية ومواعيدك النهائية وحساب معدلك المطلوب</value>
+  </data>
+  <data name="Create Your Workspace" xml:space="preserve">
+    <value>أنشئ مساحة عملك</value>
+  </data>
+  <data name="Set up your Rattibly planner in under a minute." xml:space="preserve">
+    <value>قم بإعداد مخطط رتُبلي الخاص بك الاّن.</value>
+  </data>
+  <data name="Or sign up with email" xml:space="preserve">
+    <value>أو سجل باستخدام البريد الإلكتروني</value>
+  </data>
+  <data name="Full Name" xml:space="preserve">
+    <value>الاسم الكامل</value>
+  </data>
+  <data name="Major" xml:space="preserve">
+    <value>التخصص الدراسي</value>
+  </data>
+  <data name="Optional" xml:space="preserve">
+    <value>إختياري</value>
+  </data>
+  <data name="Email Address" xml:space="preserve">
+    <value>البريد الإلكتروني</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>كلمة السر</value>
+  </data>
+  <data name="Min 8 characters" xml:space="preserve">
+    <value>على الأقل 8 أحرف</value>
+  </data>
+  <data name="Create Student Account" xml:space="preserve">
+    <value>إنشاء حساب طالب</value>
   </data>
 </root>
