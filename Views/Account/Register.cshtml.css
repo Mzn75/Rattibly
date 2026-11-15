@@ -1,0 +1,524 @@
+/* CSS for Register view */
+/* ==========================================================================
+   RATTIBLY — UNIVERSITY ENROLLMENT DOSSIER (REGISTER / AUTH)
+   ========================================================================== */
+
+/* Make the layout wrapper stretch flush from header to viewport bottom */
+.app-body:has(.reg-shell) {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+    width: 100% !important;
+    overflow-x: auto;
+}
+
+.bodyBg:has(.reg-shell) {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.reg-shell {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: calc(100vh - 70px); /* Ensures full-screen fit below the header */
+    display: grid;
+    grid-template-columns: minmax(360px, 44%) minmax(0, 1fr);
+    background-color: var(--sn-cream);
+    color: var(--sn-text);
+    font-family: var(--sn-font-body);
+}
+
+/* --------------------------------------------------------------------------
+   LEFT / START RAIL: LIVE UNIVERSITY ENROLLMENT DOSSIER
+   -------------------------------------------------------------------------- */
+.reg-dossier-pane {
+    position: relative;
+    background-color: var(--sn-beige);
+    border-inline-end: 1px solid var(--sn-border);
+    padding: clamp(4rem, 6vw, 5.5rem);
+    padding-top: 3rem !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+    /* Subtle architectural dot-grid texture */
+    background-image: radial-gradient(rgb(var(--sn-text-rgb) / 0.11) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.reg-dossier-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sn-muted);
+    font-weight: 600;
+}
+
+.reg-dossier-code {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.7rem;
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    border-radius: 999px;
+    color: var(--sn-text);
+}
+
+.reg-dossier-code__dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--sn-success);
+    box-shadow: 0 0 0 3px var(--sn-success-tint);
+}
+
+/* The Live Student Dossier Card */
+.reg-id-card {
+    position: relative;
+    margin: 2.25rem 0;
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius);
+    box-shadow: var(--sn-shadow-md);
+    overflow: hidden;
+    animation: dossierEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes dossierEnter {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.reg-id-card__strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.25rem;
+    background-color: var(--sn-primary-tint);
+    border-bottom: 1px solid var(--sn-border);
+    color: var(--sn-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.reg-id-card__body {
+    padding: 1.5rem 1.25rem;
+}
+
+.reg-id-profile {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px dashed var(--sn-border);
+}
+
+.reg-id-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-color: var(--sn-primary);
+    color: var(--sn-on-primary);
+    font-family: var(--sn-font-heading);
+    font-size: 1.15rem;
+    font-weight: 600;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    letter-spacing: 0.03em;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+    .reg-id-avatar.is-updated {
+        transform: scale(1.06);
+    }
+
+.reg-id-name {
+    font-family: var(--sn-font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--sn-text);
+    margin: 0 0 0.2rem;
+    line-height: 1.25;
+}
+
+.reg-id-track {
+    font-size: 0.85rem;
+    color: var(--sn-muted);
+    margin: 0;
+}
+
+/* Course Palette Preview Row */
+.reg-id-courses {
+    padding: 1.1rem 0;
+    border-bottom: 1px dashed var(--sn-border);
+}
+
+.reg-id-section-label {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--sn-muted);
+    font-weight: 600;
+    margin-bottom: 0.65rem;
+}
+
+.reg-course-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.reg-course-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.32rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    border-radius: 6px;
+    background-color: var(--sn-cream);
+    border: 1px solid var(--sn-border);
+    color: var(--sn-text);
+}
+
+    .reg-course-pill i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+/* Live Readiness Checklist */
+.reg-checklist {
+    list-style: none;
+    padding: 1.1rem 0 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+    .reg-checklist li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.84rem;
+        color: var(--sn-muted);
+        transition: color 0.2s ease;
+    }
+
+        .reg-checklist li.is-complete {
+            color: var(--sn-text);
+            font-weight: 500;
+        }
+
+.reg-check-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    background-color: var(--sn-cream);
+    border: 1px solid var(--sn-border);
+    color: var(--sn-muted);
+    transition: all 0.2s ease;
+}
+
+.reg-checklist li.is-complete .reg-check-badge {
+    background-color: var(--sn-success-tint);
+    border-color: transparent;
+    color: var(--sn-success-text);
+}
+
+.reg-dossier-foot {
+    font-size: 0.85rem;
+    color: var(--sn-muted);
+    line-height: 1.5;
+    border-top: 1px solid var(--sn-border);
+    padding-top: 1rem;
+    margin-top: 9.755rem !important;
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT / END PANE: REGISTRATION FORM WORKSPACE
+   -------------------------------------------------------------------------- */
+.reg-form-pane {
+    padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reg-form-wrap {
+    width: 100%;
+    max-width: 460px;
+    animation: dossierEnter 0.55s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reg-eyebrow {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sn-primary);
+    margin-bottom: 0.5rem;
+}
+
+.reg-heading {
+    font-family: var(--sn-font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 600;
+    color: var(--sn-text);
+    margin: 0 0 0.5rem;
+    line-height: 1.2;
+}
+
+.reg-sub {
+    color: var(--sn-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.75rem;
+}
+
+/* Google OAuth Button */
+.reg-google-btn {
+    width: 100%;
+    min-height: 2.85rem;
+    background-color: var(--sn-field);
+    border-color: var(--sn-border);
+    font-weight: 500;
+    box-shadow: var(--sn-shadow-sm);
+}
+
+.reg-divider {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin: 1.35rem 0;
+    color: var(--sn-muted);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+    .reg-divider::before,
+    .reg-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background-color: var(--sn-border);
+    }
+
+/* Form Fields */
+.reg-field-group {
+    margin-bottom: 1.1rem;
+}
+
+.reg-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--sn-text);
+    margin-bottom: 0.4rem;
+}
+
+    .reg-label span {
+        font-weight: 400;
+        font-size: 0.75rem;
+        color: var(--sn-muted);
+    }
+
+.reg-input-wrap {
+    position: relative;
+}
+
+.reg-input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.55rem 0.9rem;
+    font-family: var(--sn-font-body);
+    font-size: 0.95rem;
+    color: var(--sn-text);
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+    .reg-input::placeholder {
+        color: var(--sn-muted);
+        opacity: 0.7;
+    }
+
+    .reg-input:focus {
+        outline: none;
+        border-color: var(--sn-primary);
+        box-shadow: var(--sn-focus-ring);
+    }
+
+.reg-input--password {
+    padding-inline-end: 2.75rem;
+}
+
+.reg-eye-btn {
+    position: absolute;
+    top: 50%;
+    inset-inline-end: 0.65rem;
+    transform: translateY(-50%);
+    background: transparent;
+    border: 0;
+    color: var(--sn-muted);
+    padding: 0.25rem 0.4rem;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+    .reg-eye-btn:hover {
+        color: var(--sn-text);
+    }
+
+/* Password Strength Bar */
+.reg-strength {
+    display: flex;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+}
+
+    .reg-strength span {
+        height: 4px;
+        flex: 1;
+        border-radius: 999px;
+        background-color: var(--sn-border);
+        transition: background-color 0.25s ease;
+    }
+
+    .reg-strength[data-level="1"] span:nth-child(1) {
+        background-color: var(--sn-danger);
+    }
+
+    .reg-strength[data-level="2"] span:nth-child(-n+2) {
+        background-color: var(--sn-warning);
+    }
+
+    .reg-strength[data-level="3"] span:nth-child(-n+3) {
+        background-color: var(--sn-success);
+    }
+
+/* Primary Submit Override for .sn-btn */
+.reg-submit-btn {
+    width: 100%;
+    min-height: 2.95rem;
+    margin-top: 0.5rem;
+    font-weight: 600;
+    --_bg: var(--sn-primary);
+    --_fg: var(--sn-on-primary);
+    --_bd: var(--sn-primary);
+    --_bg-hover: var(--sn-primary-hover);
+    --_bd-hover: var(--sn-primary-hover);
+    --_bg-active: var(--sn-primary-active);
+    --_shadow: var(--sn-shadow-sm);
+}
+
+[dir="rtl"] .reg-submit-btn .fa-arrow-right {
+    transform: rotate(180deg);
+}
+
+.reg-footer-link {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sn-border);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--sn-muted);
+}
+
+    .reg-footer-link a {
+        color: var(--sn-primary);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .reg-footer-link a:hover {
+            text-decoration: underline;
+        }
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .reg-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .reg-dossier-pane {
+        order: 2;
+        border-inline-end: 0;
+        border-top: 1px solid var(--sn-border);
+        padding: 2rem 1.25rem;
+    }
+
+    .reg-form-pane {
+        order: 1;
+        padding: 2.25rem 1.25rem;
+    }
+
+    .reg-id-card {
+        margin: 1.25rem 0;
+    }
+}
+
+/* ==========================================================================
+   DESKTOP ZERO-SCROLL LOCK (Only when viewport can fit the entire page)
+   ========================================================================== */
+@media (min-width: 992px) and (min-height: 860px) {
+    html:has(.reg-shell),
+    body.app-body:has(.reg-shell) {
+        height: 100dvh !important;
+        min-height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+        padding-bottom: 0 !important;
+    }
+
+    .bodyBg:has(.reg-shell) {
+        flex: 1 1 0% !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .reg-shell {
+        height: 100% !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+
+    .reg-dossier-pane,
+    .reg-form-pane {
+        height: 100%;
+    }
+}

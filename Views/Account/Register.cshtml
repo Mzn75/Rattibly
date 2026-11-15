@@ -1,5 +1,271 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@using Rattibly
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
 @{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = "Sign Up";
+}
+
+<section class="reg-shell">
+
+    <!-- ====================================================================
+         LEFT RAIL: LIVE UNIVERSITY ENROLLMENT DOSSIER
+         ==================================================================== -->
+    <aside class="reg-dossier-pane" aria-label="@SharedLocalizer["Student Workspace Preview"]">
+        <div class="reg-dossier-meta">
+            <span>@SharedLocalizer["Academic Workspace"]</span>
+            <span class="reg-dossier-code">
+                <i class="reg-dossier-code__dot" aria-hidden="true"></i>
+                TERM // 2026
+            </span>
+        </div>
+
+        <div class="reg-id-card">
+            <div class="reg-id-card__strip">
+                <span><i class="fa-solid fa-id-card-clip me-1"></i> @SharedLocalizer["Student Dossier"]</span>
+                <span id="dossierStatus">@SharedLocalizer["Draft"]</span>
+            </div>
+
+            <div class="reg-id-card__body">
+                <!-- Live Avatar + Student Name + Major -->
+                <div class="reg-id-profile">
+                    <div class="reg-id-avatar" id="dossierAvatar">ST</div>
+                    <div>
+                        <h2 class="reg-id-name" id="dossierName">@SharedLocalizer["Your Full Name"]</h2>
+                        <p class="reg-id-track" id="dossierMajor">@SharedLocalizer["Computer Science & IT"]</p>
+                    </div>
+                </div>
+
+                <!-- Rattibly Course Palette Preview -->
+                <div class="reg-id-courses">
+                    <span class="reg-id-section-label">@SharedLocalizer["Ready For Your Courses"]</span>
+                    <div class="reg-course-pills">
+                        <span class="reg-course-pill">
+                            <i style="background-color: var(--sn-course-teal);"></i> Algorithms
+                        </span>
+                        <span class="reg-course-pill">
+                            <i style="background-color: var(--sn-course-lavender);"></i> Operating Systems
+                        </span>
+                        <span class="reg-course-pill">
+                            <i style="background-color: var(--sn-course-tan);"></i> Linear Algebra
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Live Form Completion Checklist -->
+                <ul class="reg-checklist">
+                    <li id="chkIdentity">
+                        <span>@SharedLocalizer["01. Student Identity"]</span>
+                        <span class="reg-check-badge"><i class="fa-regular fa-circle"></i> @SharedLocalizer["Pending"]</span>
+                    </li>
+                    <li id="chkEmail">
+                        <span>@SharedLocalizer["02. University or Personal Email"]</span>
+                        <span class="reg-check-badge"><i class="fa-regular fa-circle"></i> @SharedLocalizer["Pending"]</span>
+                    </li>
+                    <li id="chkSecurity">
+                        <span>@SharedLocalizer["03. Workspace Password"]</span>
+                        <span class="reg-check-badge"><i class="fa-regular fa-circle"></i> @SharedLocalizer["Pending"]</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <p class="reg-dossier-foot mb-0">
+            <i class="fa-solid fa-compass-drafting me-2" style="color: var(--sn-primary);"></i>
+            @SharedLocalizer["One workspace for your syllabi, Kanban deadlines, and target GPA calculations."]
+        </p>
+    </aside>
+
+    <!-- ====================================================================
+         RIGHT PANE: REGISTRATION FORM
+         ==================================================================== -->
+    <main class="reg-form-pane">
+        <div class="reg-form-wrap">
+            <span class="reg-eyebrow">@SharedLocalizer["Create Your Workspace"]</span>
+            <h1 class="reg-heading">@SharedLocalizer["Start Owning Your Semester"]</h1>
+            <p class="reg-sub">@SharedLocalizer["Set up your Rattibly planner in under a minute."]</p>
+
+            <!-- Continue with Google (UI Ready) -->
+            <a href="/Account/ExternalLogin?provider=Google" class="sn-btn reg-google-btn">
+                <i class="fa-brands fa-google" style="color: var(--sn-danger);"></i>
+                <span>@SharedLocalizer["Continue with Google"]</span>
+            </a>
+
+            <div class="reg-divider">@SharedLocalizer["Or register with email"]</div>
+
+            <form asp-controller="Account" asp-action="Register" method="post" novalidate>
+                @Html.AntiForgeryToken()
+
+                <div class="row g-3">
+                    <div class="col-sm-7">
+                        <div class="reg-field-group mb-0">
+                            <label class="reg-label" for="FullName">@SharedLocalizer["Full Name"]</label>
+                            <input type="text"
+                                   id="FullName"
+                                   name="FullName"
+                                   class="reg-input"
+                                   placeholder="e.g. Mohammed Ahmed"
+                                   autocomplete="name"
+                                   required />
+                        </div>
+                    </div>
+
+                    <div class="col-sm-5">
+                        <div class="reg-field-group mb-0">
+                            <label class="reg-label" for="AcademicTrack">
+                                @SharedLocalizer["Major"] <span>(@SharedLocalizer["Optional"])</span>
+                            </label>
+                            <input type="text"
+                                   id="AcademicTrack"
+                                   name="AcademicTrack"
+                                   class="reg-input"
+                                   placeholder="e.g. CS / Engineering" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reg-field-group mt-3">
+                    <label class="reg-label" for="Email">@SharedLocalizer["Email Address"]</label>
+                    <input type="email"
+                           id="Email"
+                           name="Email"
+                           class="reg-input"
+                           placeholder="student@university.edu"
+                           autocomplete="email"
+                           required />
+                </div>
+
+                <div class="reg-field-group">
+                    <label class="reg-label" for="Password">
+                        @SharedLocalizer["Password"]
+                        <span id="strengthText">@SharedLocalizer["Min 8 characters"]</span>
+                    </label>
+                    <div class="reg-input-wrap">
+                        <input type="password"
+                               id="Password"
+                               name="Password"
+                               class="reg-input reg-input--password"
+                               placeholder="••••••••"
+                               autocomplete="new-password"
+                               required />
+                        <button type="button" class="reg-eye-btn" id="togglePwdBtn" aria-label="Toggle password visibility">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="reg-strength" id="pwdStrength" data-level="0" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="sn-btn reg-submit-btn">
+                    <span>@SharedLocalizer["Create Student Account"]</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <div class="reg-footer-link">
+                @SharedLocalizer["Already have an account?"]
+                <a href="/Account/Login">@SharedLocalizer["Log In"]</a>
+            </div>
+        </div>
+    </main>
+</section>
+
+@section Scripts {
+<script>
+(function () {
+    "use strict";
+
+    const nameInput = document.getElementById("FullName");
+    const majorInput = document.getElementById("AcademicTrack");
+    const emailInput = document.getElementById("Email");
+    const pwdInput = document.getElementById("Password");
+
+    const dossierName = document.getElementById("dossierName");
+    const dossierMajor = document.getElementById("dossierMajor");
+    const dossierAvatar = document.getElementById("dossierAvatar");
+    const dossierStatus = document.getElementById("dossierStatus");
+
+    const chkIdentity = document.getElementById("chkIdentity");
+    const chkEmail = document.getElementById("chkEmail");
+    const chkSecurity = document.getElementById("chkSecurity");
+
+    const defaultName = dossierName.textContent;
+    const defaultMajor = dossierMajor.textContent;
+
+    function setCheck(el, done) {
+        if (!el) return;
+        el.classList.toggle("is-complete", done);
+        const badge = el.querySelector(".reg-check-badge");
+        if (badge) {
+            badge.innerHTML = done
+                ? '<i class="fa-solid fa-check"></i> Ready'
+                : '<i class="fa-regular fa-circle"></i> Pending';
+        }
+    }
+
+    function updateStatus() {
+        const allReady = chkIdentity.classList.contains("is-complete")
+            && chkEmail.classList.contains("is-complete")
+            && chkSecurity.classList.contains("is-complete");
+        dossierStatus.textContent = allReady ? "Ready to Enroll" : "Draft";
+    }
+
+    // 1. Live Name & Initials Stamp
+    nameInput?.addEventListener("input", function () {
+        const val = this.value.trim();
+        dossierName.textContent = val || defaultName;
+
+        const parts = val.split(/\s+/).filter(Boolean);
+        let initials = "ST";
+        if (parts.length === 1) initials = parts[0].slice(0, 2).toUpperCase();
+        else if (parts.length > 1) initials = (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+
+        if (dossierAvatar.textContent !== initials) {
+            dossierAvatar.textContent = initials;
+            dossierAvatar.classList.add("is-updated");
+            setTimeout(() => dossierAvatar.classList.remove("is-updated"), 180);
+        }
+
+        setCheck(chkIdentity, val.length >= 2);
+        updateStatus();
+    });
+
+    // 2. Live Major / Academic Track
+    majorInput?.addEventListener("input", function () {
+        dossierMajor.textContent = this.value.trim() || defaultMajor;
+    });
+
+    // 3. Email Validation State
+    emailInput?.addEventListener("input", function () {
+        const valid = /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/.test(this.value.trim());
+        setCheck(chkEmail, valid);
+        updateStatus();
+    });
+
+    // 4. Password Strength Meter
+    const strengthBar = document.getElementById("pwdStrength");
+    pwdInput?.addEventListener("input", function () {
+        const val = this.value;
+        let level = 0;
+        if (val.length >= 8) level++;
+        if (/[A-Z]/.test(val) && /[a-z]/.test(val)) level++;
+        if (/\d/.test(val) || /[^A-Za-z0-9]/.test(val)) level++;
+
+        strengthBar.dataset.level = val.length === 0 ? "0" : String(Math.max(1, level));
+        setCheck(chkSecurity, val.length >= 8);
+        updateStatus();
+    });
+
+    // 5. Password Visibility Toggle
+    document.getElementById("togglePwdBtn")?.addEventListener("click", function () {
+        const isPwd = pwdInput.type === "password";
+        pwdInput.type = isPwd ? "text" : "password";
+        this.innerHTML = isPwd
+            ? '<i class="fa-regular fa-eye-slash"></i>'
+            : '<i class="fa-regular fa-eye"></i>';
+    });
+})();
+</script>
 }
