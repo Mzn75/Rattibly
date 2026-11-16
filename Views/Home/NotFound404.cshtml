@@ -76,36 +76,68 @@
 
             <div class="nf-slip-card__body">
                 <p class="nf-slip-note">
-                    @SharedLocalizer["Where would you like to file your session next?"]
+                    @SharedLocalizer["Where would you like to go next?"]
                 </p>
 
                 <nav class="nf-directory" aria-label="@SharedLocalizer["Quick Destinations"]">
-                    <a href="/" class="nf-dir-link">
-                        <span class="nf-dir-link__dot" style="background-color: var(--sn-course-teal);"></span>
-                        <span class="nf-dir-link__text">
-                            <strong>@SharedLocalizer["Workspace Overview"]</strong>
-                            <small>@SharedLocalizer["Return to the main landing page"]</small>
-                        </span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-controller="Home" asp-action="Index" class="nf-dir-link">
+                            <span class="nf-dir-link__dot" style="background-color: var(--sn-course-teal);"></span>
+                            <span class="nf-dir-link__text">
+                                <strong>@SharedLocalizer["Dashboard"]</strong>
+                                <small>@SharedLocalizer["Return to your dashboard"]</small>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
 
-                    <a href="/Account/Login" class="nf-dir-link">
-                        <span class="nf-dir-link__dot" style="background-color: var(--sn-course-lavender);"></span>
-                        <span class="nf-dir-link__text">
-                            <strong>@SharedLocalizer["Student Sign In"]</strong>
-                            <small>@SharedLocalizer["Access your courses and GPA board"]</small>
-                        </span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
+                        <a asp-controller="ToDo" asp-action="Index" class="nf-dir-link">
+                            <span class="nf-dir-link__dot" style="background-color: var(--sn-course-lavender);"></span>
+                            <span class="nf-dir-link__text">
+                                <strong>@SharedLocalizer["To Do List"]</strong>
+                                <small>@SharedLocalizer["Check your pending tasks and deadlines"]</small>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
 
-                    <a href="/Account/Register" class="nf-dir-link">
-                        <span class="nf-dir-link__dot" style="background-color: var(--sn-course-tan);"></span>
-                        <span class="nf-dir-link__text">
-                            <strong>@SharedLocalizer["Create Semester Workspace"]</strong>
-                            <small>@SharedLocalizer["Set up a new Rattibly student account"]</small>
-                        </span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
+                        <a asp-controller="Courses" asp-action="Index" class="nf-dir-link">
+                            <span class="nf-dir-link__dot" style="background-color: var(--sn-course-tan);"></span>
+                            <span class="nf-dir-link__text">
+                                <strong>@SharedLocalizer["My Courses"]</strong>
+                                <small>@SharedLocalizer["Go to your Courses"]</small>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    }
+                    else
+                    {
+                        <a href="/" class="nf-dir-link">
+                            <span class="nf-dir-link__dot" style="background-color: var(--sn-course-teal);"></span>
+                            <span class="nf-dir-link__text">
+                                <strong>@SharedLocalizer["Workspace Overview"]</strong>
+                                <small>@SharedLocalizer["Return to the main landing page"]</small>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                        <a asp-controller="Account" asp-action="SignIn" class="nf-dir-link">
+                            <span class="nf-dir-link__dot" style="background-color: var(--sn-course-lavender);"></span>
+                            <span class="nf-dir-link__text">
+                                <strong>@SharedLocalizer["Sign In"]</strong>
+                                <small>@SharedLocalizer["Access your courses and GPA board"]</small>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+
+                        <a asp-controller="Account" asp-action="Register" class="nf-dir-link">
+                            <span class="nf-dir-link__dot" style="background-color: var(--sn-course-tan);"></span>
+                            <span class="nf-dir-link__text">
+                                <strong>@SharedLocalizer["Create Your Workspace"]</strong>
+                                <small>@SharedLocalizer["Set up a new Rattibly student account"]</small>
+                            </span>
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    }
                 </nav>
             </div>
         </div>

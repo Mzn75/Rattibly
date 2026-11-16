@@ -315,4 +315,118 @@
   <data name="Create Student Account" xml:space="preserve">
     <value>إنشاء حساب طالب</value>
   </data>
+  <data name="Welcome Back" xml:space="preserve">
+    <value>مرحبًا بعودتك</value>
+  </data>
+  <data name="Pick Up Where You Left Off" xml:space="preserve">
+    <value>أكمل من حيث توقفت</value>
+  </data>
+  <data name="Sign in to check your upcoming deadlines and GPA standing." xml:space="preserve">
+    <value>سجل الدخول وتحقق من مواعيدك ومعدلك.</value>
+  </data>
+  <data name="Or sign in with email" xml:space="preserve">
+    <value>أو سجل الدخول باستخدام البريد الإلكتروني</value>
+  </data>
+  <data name="Forgot password?" xml:space="preserve">
+    <value>نسيت كلمة السر؟</value>
+  </data>
+  <data name="Remember Me" xml:space="preserve">
+    <value>تذكرني</value>
+  </data>
+  <data name="Enter Workspace" xml:space="preserve">
+    <value>دخول مساحة العمل</value>
+  </data>
+  <data name="New to Rattibly?" xml:space="preserve">
+    <value>جديد على رتًبلي؟</value>
+  </data>
+  <data name="Reader Idle" xml:space="preserve">
+    <value>القارئ قيد الانتظار</value>
+  </data>
+  <data name="Credential" xml:space="preserve">
+    <value>بيانات الإعتماد</value>
+  </data>
+  <data name="Awaiting credential input..." xml:space="preserve">
+    <value>في انتظار بيانات الإعتماد...</value>
+  </data>
+  <data name="Passkey" xml:space="preserve">
+    <value>رمز الدخول</value>
+  </data>
+  <data name="Access" xml:space="preserve">
+    <value>الوصول</value>
+  </data>
+  <data name="Encrypted sign in. Your courses, deadlines, and GPA records load immediately after verification." xml:space="preserve">
+    <value>تسجيل دخول مشفر, كورساتك ومواعيدك وسجلات معدلك سيتم تحميلها فور التحقق.</value>
+  </data>
+  <data name="Ready to Scan" xml:space="preserve">
+    <value>جاهز للمسح</value>
+  </data>
+  <data name="Pass Docked" xml:space="preserve">
+    <value>تم تمرير طلبك</value>
+  </data>
+  <data name="Page Not Found" xml:space="preserve">
+    <value>الصفحة غير موجودة</value>
+  </data>
+  <data name="Unindexed Route" xml:space="preserve">
+    <value>طريق غير مُدرج</value>
+  </data>
+  <data name="This Page Was Removed From the Binder" xml:space="preserve">
+    <value>تمت إزالة هذه الصفحة من المجلد</value>
+  </data>
+  <data name="The link you followed may have been moved, renamed, or never existed in this semester’s archive." xml:space="preserve">
+    <value>ربما تم نقل الرابط الذي تريده, تم تغيير اسمه أو أنه لم يكن موجودًا في أرشيف هذا الفصل الدراسي!</value>
+  </data>
+  <data name="Requested Path" xml:space="preserve">
+    <value>المسار المطلوب</value>
+  </data>
+  <data name="Back to Rattibly Home" xml:space="preserve">
+    <value>العودة لصفحة رتًبلي الرئيسية</value>
+  </data>
+  <data name="Previous Page" xml:space="preserve">
+    <value>الصفحة السابقة</value>
+  </data>
+  <data name="Archive Index Directory" xml:space="preserve">
+    <value>فهرس الأرشيف</value>
+  </data>
+  <data name="Missing Record Slip" xml:space="preserve">
+    <value>إيصال السجل مفقود</value>
+  </data>
+  <data name="NOT FOUND" xml:space="preserve">
+    <value>لم يتم العثور عليه</value>
+  </data>
+  <data name="Where would you like to go next?" xml:space="preserve">
+    <value>أين تود الذهاب بعد ذلك؟</value>
+  </data>
+  <data name="Quick Destinations" xml:space="preserve">
+    <value>وجهات سريعة</value>
+  </data>
+  <data name="Return to your dashboard" xml:space="preserve">
+    <value>العودة إلى لوحة التحكم الخاصة بك</value>
+  </data>
+  <data name="To Do List" xml:space="preserve">
+    <value>قائمة المهمات</value>
+  </data>
+  <data name="Check your pending tasks and deadlines" xml:space="preserve">
+    <value>تحقق من مهماتك الحالية ومواعيدك</value>
+  </data>
+  <data name="My Courses" xml:space="preserve">
+    <value>كورساتي</value>
+  </data>
+  <data name="Go to your Courses" xml:space="preserve">
+    <value>اذهب إلى كورساتك</value>
+  </data>
+  <data name="Workspace Overview" xml:space="preserve">
+    <value>نظرة عامة على مساحة العمل</value>
+  </data>
+  <data name="Return to the main landing page" xml:space="preserve">
+    <value>العودة إلى الصفحة الرئيسية</value>
+  </data>
+  <data name="Access your courses and GPA board" xml:space="preserve">
+    <value>الوصول إلى كورساتك ومعدلك</value>
+  </data>
+  <data name="Set up a new Rattibly student account" xml:space="preserve">
+    <value>قم بإنشاء حساب طالب على رتًبلي</value>
+  </data>
+  <data name="If you typed the URL manually, check the spelling or jump directly using the directory above." xml:space="preserve">
+    <value>إذا قمت بإدخال رابط يدويًا, تأكد من صحته أو انتقل إليه مباشرة من الدليل.</value>
+  </data>
 </root>

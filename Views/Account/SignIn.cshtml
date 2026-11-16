@@ -14,7 +14,7 @@
         <div class="login-form-wrap">
             <span class="login-eyebrow">@SharedLocalizer["Welcome Back"]</span>
             <h1 class="login-heading">@SharedLocalizer["Pick Up Where You Left Off"]</h1>
-            <p class="login-sub">@SharedLocalizer["Sign in to check your upcoming deadlines and GPA standing."]</p>
+            <p class="login-sub">@SharedLocalizer["Sign in to check your upcoming deadlines and GPA."]</p>
             
             <!-- Continue With Google Button -->
             <a href="/Account/ExternalLogin?provider=Google" class="sn-btn login-google-btn">
@@ -66,14 +66,14 @@
                     </div>
                 </div>
 
-                <!-- Keep me signed in Checkbox -->
+                <!-- Remember Me Checkbox -->
                 <div class="login-options-row">
                     <label class="login-remember" for="RememberMe">
                         <input type="checkbox" id="RememberMe" name="RememberMe" value="true" />
                         <span class="login-remember__box" aria-hidden="true">
                             <i class="fa-solid fa-check"></i>
                         </span>
-                        <span>@SharedLocalizer["Keep me signed in"]</span>
+                        <span>@SharedLocalizer["Remember Me"]</span>
                     </label>
                 </div>
 
@@ -87,7 +87,7 @@
             <!-- Sign Up Link -->
             <div class="login-footer-link">
                 @SharedLocalizer["New to Rattibly?"]
-                <a href="/Account/Register">@SharedLocalizer["Create a Student Account"]</a>
+                <a href="/Account/Register">@SharedLocalizer["Create Student Account"]</a>
             </div>
         </div>
     </main>
@@ -166,7 +166,7 @@
 
         <p class="scanner-foot mb-0">
             <i class="fa-solid fa-shield-halved me-2" style="color: var(--sn-primary);"></i>
-            @SharedLocalizer["Encrypted session check-in. Your courses, deadlines, and GPA records load immediately after verification."]
+            @SharedLocalizer["Encrypted sign in. Your courses, deadlines, and GPA records load immediately after verification."]
         </p>
     </aside>
 </section>

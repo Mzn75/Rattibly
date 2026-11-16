@@ -315,4 +315,118 @@
   <data name="Create Student Account" xml:space="preserve">
     <value>Create Student Account</value>
   </data>
+  <data name="Welcome Back" xml:space="preserve">
+    <value>Welcome Back</value>
+  </data>
+  <data name="Pick Up Where You Left Off" xml:space="preserve">
+    <value>Pick Up Where You Left Off</value>
+  </data>
+  <data name="Sign in to check your upcoming deadlines and GPA standing." xml:space="preserve">
+    <value>Sign in to check your upcoming deadlines and GPA standing.</value>
+  </data>
+  <data name="Or sign in with email" xml:space="preserve">
+    <value>Or sign in with email</value>
+  </data>
+  <data name="Forgot password?" xml:space="preserve">
+    <value>Forgot password?</value>
+  </data>
+  <data name="Remember Me" xml:space="preserve">
+    <value>Remember Me</value>
+  </data>
+  <data name="Enter Workspace" xml:space="preserve">
+    <value>Enter Workspace</value>
+  </data>
+  <data name="New to Rattibly?" xml:space="preserve">
+    <value>New to Rattibly?</value>
+  </data>
+  <data name="Reader Idle" xml:space="preserve">
+    <value>Reader Idle</value>
+  </data>
+  <data name="Credential" xml:space="preserve">
+    <value>Credential</value>
+  </data>
+  <data name="Awaiting credential input..." xml:space="preserve">
+    <value>Awaiting credential input...</value>
+  </data>
+  <data name="Passkey" xml:space="preserve">
+    <value>Passkey</value>
+  </data>
+  <data name="Access" xml:space="preserve">
+    <value>Access</value>
+  </data>
+  <data name="Encrypted sign in. Your courses, deadlines, and GPA records load immediately after verification." xml:space="preserve">
+    <value>Encrypted sign in. Your courses, deadlines, and GPA records load immediately after verification.</value>
+  </data>
+  <data name="Ready to Scan" xml:space="preserve">
+    <value>Ready to Scan</value>
+  </data>
+  <data name="Pass Docked" xml:space="preserve">
+    <value>Pass Docked</value>
+  </data>
+  <data name="Page Not Found" xml:space="preserve">
+    <value>Page Not Found</value>
+  </data>
+  <data name="Unindexed Route" xml:space="preserve">
+    <value>Unindexed Route</value>
+  </data>
+  <data name="This Page Was Removed From the Binder" xml:space="preserve">
+    <value>This Page Was Removed From the Binder</value>
+  </data>
+  <data name="The link you followed may have been moved, renamed, or never existed in this semester’s archive." xml:space="preserve">
+    <value>The link you followed may have been moved, renamed, or never existed in this semester’s archive.</value>
+  </data>
+  <data name="Requested Path" xml:space="preserve">
+    <value>Requested Path</value>
+  </data>
+  <data name="Back to Rattibly Home" xml:space="preserve">
+    <value>Back to Rattibly Home</value>
+  </data>
+  <data name="Previous Page" xml:space="preserve">
+    <value>Previous Page</value>
+  </data>
+  <data name="Archive Index Directory" xml:space="preserve">
+    <value>Archive Index Directory</value>
+  </data>
+  <data name="Missing Record Slip" xml:space="preserve">
+    <value>Missing Record Slip</value>
+  </data>
+  <data name="NOT FOUND" xml:space="preserve">
+    <value>NOT FOUND</value>
+  </data>
+  <data name="Where would you like to go next?" xml:space="preserve">
+    <value>Where would you like to go next?</value>
+  </data>
+  <data name="Quick Destinations" xml:space="preserve">
+    <value>Quick Destinations</value>
+  </data>
+  <data name="Return to your dashboard" xml:space="preserve">
+    <value>Return to your dashboard</value>
+  </data>
+  <data name="To Do List" xml:space="preserve">
+    <value>To Do List</value>
+  </data>
+  <data name="Check your pending tasks and deadlines" xml:space="preserve">
+    <value>Check your pending tasks and deadlines</value>
+  </data>
+  <data name="My Courses" xml:space="preserve">
+    <value>My Courses</value>
+  </data>
+  <data name="Go to your Courses" xml:space="preserve">
+    <value>Go to your Courses</value>
+  </data>
+  <data name="Workspace Overview" xml:space="preserve">
+    <value>Workspace Overview</value>
+  </data>
+  <data name="Return to the main landing page" xml:space="preserve">
+    <value>Return to the main landing page</value>
+  </data>
+  <data name="Access your courses and GPA board" xml:space="preserve">
+    <value>Access your courses and GPA board</value>
+  </data>
+  <data name="Set up a new Rattibly student account" xml:space="preserve">
+    <value>Set up a new Rattibly student account</value>
+  </data>
+  <data name="If you typed the URL manually, check the spelling or jump directly using the directory above." xml:space="preserve">
+    <value>If you typed the URL manually, check the spelling or jump directly using the directory above.</value>
+  </data>
 </root>
