@@ -24,7 +24,7 @@
             <div class="login-divider">@SharedLocalizer["Or sign in with email"]</div>
 
             <!-- Sign In Form -->
-            <form asp-controller="Account" asp-action="Login" method="post" id="loginForm" novalidate>
+            <form asp-controller="Account" asp-action="SignIn" method="post" id="loginForm" novalidate>
                 @Html.AntiForgeryToken()
 
                 <!-- Email Field-->
