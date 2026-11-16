@@ -3,7 +3,9 @@
 @inject IStringLocalizer<SharedResource> SharedLocalizer
 
 @{
+    //Set the layout of the page
     Layout = "_PublicLayout";
+    //Set the title of the page
     ViewData["Title"] = SharedLocalizer["Sign Up"];
 }
 
@@ -13,6 +15,7 @@
     <aside class="reg-dossier-pane" aria-label="@SharedLocalizer["Student Workspace Preview"]">
         <div class="reg-dossier-meta">
             <span>@SharedLocalizer["Academic Workspace"]</span>
+            <!-- Semester Code -->
             <span class="reg-dossier-code">
                 <i class="reg-dossier-code__dot" aria-hidden="true"></i>
                 @SharedLocalizer["Fall"] - 2026
@@ -25,6 +28,7 @@
                 <span id="dossierStatus">@SharedLocalizer["Draft"]</span>
             </div>
 
+            <!-- Student ID Shape -->
             <div class="reg-id-card__body">
                 <!-- Live Avatar + Student Name + Major -->
                 <div class="reg-id-profile">
@@ -35,7 +39,7 @@
                     </div>
                 </div>
 
-                <!-- Rattibly Course Palette Preview -->
+                <!-- Course Palette Preview -->
                 <div class="reg-id-courses">
                     <span class="reg-id-section-label">@SharedLocalizer["Ready For Your Courses"]</span>
                     <div class="reg-course-pills">
@@ -82,7 +86,7 @@
             <h1 class="reg-heading">@SharedLocalizer["Start Owning Your Semester."]</h1>
             <p class="reg-sub">@SharedLocalizer["Set up your Rattibly planner in under a minute."]</p>
 
-            <!-- Continue with Google (UI Ready) -->
+            <!-- Continue with Google Button -->
             <a href="/Account/ExternalLogin?provider=Google" class="sn-btn reg-google-btn">
                 <i class="fa-brands fa-google" style="color: var(--sn-danger);"></i>
                 <span>@SharedLocalizer["Continue with Google"]</span>
@@ -90,10 +94,12 @@
 
             <div class="reg-divider">@SharedLocalizer["Or sign up with email"]</div>
 
+            <!-- Registration Form -->
             <form asp-controller="Account" asp-action="Register" method="post" novalidate>
                 @Html.AntiForgeryToken()
 
                 <div class="row g-3">
+                    <!-- Full Name Field -->
                     <div class="col-sm-7">
                         <div class="reg-field-group mb-0">
                             <label class="reg-label" for="FullName">@SharedLocalizer["Full Name"]</label>
@@ -107,6 +113,7 @@
                         </div>
                     </div>
 
+                    <!-- Major Field -->
                     <div class="col-sm-5">
                         <div class="reg-field-group mb-0">
                             <label class="reg-label" for="AcademicTrack">
@@ -121,6 +128,7 @@
                     </div>
                 </div>
 
+                <!-- Email Field -->
                 <div class="reg-field-group mt-3">
                     <label class="reg-label" for="Email">@SharedLocalizer["Email Address"]</label>
                     <input type="email"
@@ -132,6 +140,7 @@
                            required />
                 </div>
 
+                <!-- Password Field -->
                 <div class="reg-field-group">
                     <label class="reg-label" for="Password">
                         @SharedLocalizer["Password"]
@@ -145,21 +154,27 @@
                                placeholder="••••••••"
                                autocomplete="new-password"
                                required />
+
+                        <!-- Show Password Button -->
                         <button type="button" class="reg-eye-btn" id="togglePwdBtn" aria-label="Toggle password visibility">
                             <i class="fa-regular fa-eye"></i>
                         </button>
                     </div>
+
+                    <!-- Password Strength Indicator -->
                     <div class="reg-strength" id="pwdStrength" data-level="0" aria-hidden="true">
                         <span></span><span></span><span></span>
                     </div>
                 </div>
 
+                <!-- Create Account Button "Submit" -->
                 <button type="submit" class="sn-btn reg-submit-btn">
                     <span>@SharedLocalizer["Create Student Account"]</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
             </form>
 
+            <!-- Sign In Link -->
             <div class="reg-footer-link">
                 @SharedLocalizer["Already have an account?"]
                 <a href="/Account/SignIn">@SharedLocalizer["Sign In"]</a>
@@ -168,11 +183,13 @@
     </main>
 </section>
 
+<!-- Internal Scripts of the page -->
 @section Scripts {
 <script>
 (function () {
     "use strict";
 
+    // Get all the elements needed
     const nameInput = document.getElementById("FullName");
     const majorInput = document.getElementById("AcademicTrack");
     const emailInput = document.getElementById("Email");
@@ -190,6 +207,7 @@
     const defaultName = dossierName.textContent;
     const defaultMajor = dossierMajor.textContent;
 
+    // Function to update the checklist status
     function setCheck(el, done) {
         if (!el) return;
         el.classList.toggle("is-complete", done);
@@ -201,6 +219,7 @@
         }
     }
 
+    // Function to update the overall status
     function updateStatus() {
         const allReady = chkIdentity.classList.contains("is-complete")
             && chkEmail.classList.contains("is-complete")
@@ -208,7 +227,7 @@
         dossierStatus.textContent = allReady ? "Ready to Enroll" : "Draft";
     }
 
-    // 1. Live Name & Initials Stamp
+    // 1. Live Name Avatar Stamp
     nameInput?.addEventListener("input", function () {
         const val = this.value.trim();
         dossierName.textContent = val || defaultName;
@@ -228,7 +247,7 @@
         updateStatus();
     });
 
-    // 2. Live Major / Academic Track
+    // 2. Live Major 
     majorInput?.addEventListener("input", function () {
         dossierMajor.textContent = this.value.trim() || defaultMajor;
     });
@@ -240,7 +259,7 @@
         updateStatus();
     });
 
-    // 4. Password Strength Meter
+    // 4. Password Strength Indicator
     const strengthBar = document.getElementById("pwdStrength");
     pwdInput?.addEventListener("input", function () {
         const val = this.value;
@@ -254,7 +273,7 @@
         updateStatus();
     });
 
-    // 5. Password Visibility Toggle
+    // 5. Show Password Button
     document.getElementById("togglePwdBtn")?.addEventListener("click", function () {
         const isPwd = pwdInput.type === "password";
         pwdInput.type = isPwd ? "text" : "password";

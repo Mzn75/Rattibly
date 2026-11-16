@@ -8,15 +8,14 @@
 }
 <section class="login-shell">
 
-    <!-- ====================================================================
-         START PANE: RETURNING STUDENT SIGN-IN FORM
-         ==================================================================== -->
+    <!-- Sign In Area -->
     <main class="login-form-pane">
         <div class="login-form-wrap">
             <span class="login-eyebrow">@SharedLocalizer["Welcome Back"]</span>
             <h1 class="login-heading">@SharedLocalizer["Pick Up Where You Left Off"]</h1>
             <p class="login-sub">@SharedLocalizer["Sign in to check your upcoming deadlines and GPA standing."]</p>
-
+            
+            <!-- Continue With Google Button -->
             <a href="/Account/ExternalLogin?provider=Google" class="sn-btn login-google-btn">
                 <i class="fa-brands fa-google" style="color: var(--sn-danger);"></i>
                 <span>@SharedLocalizer["Continue with Google"]</span>
@@ -24,9 +23,11 @@
 
             <div class="login-divider">@SharedLocalizer["Or sign in with email"]</div>
 
+            <!-- Sign In Form -->
             <form asp-controller="Account" asp-action="Login" method="post" id="loginForm" novalidate>
                 @Html.AntiForgeryToken()
 
+                <!-- Email Field-->
                 <div class="login-field-group">
                     <label class="login-label" for="Email">@SharedLocalizer["Email Address"]</label>
                     <input type="email"
@@ -38,9 +39,12 @@
                            required />
                 </div>
 
+                <!-- Password Field -->
                 <div class="login-field-group">
                     <label class="login-label" for="Password">
                         <span>@SharedLocalizer["Password"]</span>
+
+                        <!-- Forgot Password Link -->
                         <a href="/Account/ForgotPassword" class="login-forgot-link">@SharedLocalizer["Forgot password?"]</a>
                     </label>
                     <div class="login-input-wrap">
@@ -51,28 +55,33 @@
                                placeholder="••••••••"
                                autocomplete="current-password"
                                required />
+
+                        <!-- Show Password Button -->
                         <button type="button" class="login-eye-btn" id="toggleLoginPwdBtn" aria-label="Toggle password visibility">
                             <i class="fa-regular fa-eye"></i>
                         </button>
                     </div>
                 </div>
 
+                <!-- Keep me signed in Checkbox -->
                 <div class="login-options-row">
                     <label class="login-remember" for="RememberMe">
                         <input type="checkbox" id="RememberMe" name="RememberMe" value="true" />
                         <span class="login-remember__box" aria-hidden="true">
                             <i class="fa-solid fa-check"></i>
                         </span>
-                        <span>@SharedLocalizer["Keep me signed in on this device"]</span>
+                        <span>@SharedLocalizer["Keep me signed in"]</span>
                     </label>
                 </div>
 
+                <!-- Sign In Button "Submit" -->
                 <button type="submit" class="sn-btn login-submit-btn" id="loginSubmitBtn">
                     <span>@SharedLocalizer["Enter Workspace"]</span>
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
             </form>
 
+            <!-- Sign Up Link -->
             <div class="login-footer-link">
                 @SharedLocalizer["New to Rattibly?"]
                 <a href="/Account/Register">@SharedLocalizer["Create a Student Account"]</a>
@@ -80,9 +89,7 @@
         </div>
     </main>
 
-    <!-- ====================================================================
-         END RAIL: INTERACTIVE ACCESS PASS SCANNER
-         ==================================================================== -->
+    <!-- Interactive Scanner -->
     <aside class="login-scanner-pane" aria-hidden="true">
         <div class="scanner-meta">
             <span>GATE // RATTIBLY-AUTH</span>
@@ -101,7 +108,7 @@
                 <span class="scanner-corner scanner-corner--bl"></span>
                 <span class="scanner-corner scanner-corner--br"></span>
 
-                <!-- Animated Laser Beam -->
+                <!-- Animated Laser -->
                 <div class="scanner-beam"></div>
 
                 <!-- Physical Pass Card -->
@@ -116,7 +123,7 @@
                         </span>
                     </div>
 
-                    <!-- Contactless Chip + Cryptographic Key Wave -->
+                    <!-- Contactless Chip -->
                     <div class="access-pass__middle">
                         <div class="access-pass__chip">
                             <span></span><span></span><span></span><span></span>
@@ -127,7 +134,7 @@
                         </div>
                     </div>
 
-                    <!-- Email Readout Strip (No Guessed Name) -->
+                    <!-- Email -->
                     <div class="access-pass__bottom">
                         <span class="access-pass__micro">@SharedLocalizer["Credential"]</span>
                         <div class="access-pass__email" id="passEmailReadout">
@@ -137,7 +144,7 @@
                 </div>
             </div>
 
-            <!-- Live 3-Step Gate Telemetry -->
+            <!-- Live 3-Step Gate -->
             <div class="scanner-steps">
                 <div class="scanner-step" id="stepEmail">
                     <span class="scanner-step__num">01</span>
@@ -156,17 +163,18 @@
 
         <p class="scanner-foot mb-0">
             <i class="fa-solid fa-shield-halved me-2" style="color: var(--sn-primary);"></i>
-            @SharedLocalizer["Encrypted session check-in. Your courses, deadlines, and GPA records load immediately upon verification."]
+            @SharedLocalizer["Encrypted session check-in. Your courses, deadlines, and GPA records load immediately after verification."]
         </p>
     </aside>
-
 </section>
 
+<!-- Internal Scripts of the page -->
 @section Scripts {
     <script>
         (function () {
             "use strict";
 
+            // Get All the Elements needed
             const form = document.getElementById("loginForm");
             const emailInput = document.getElementById("Email");
             const pwdInput = document.getElementById("Password");

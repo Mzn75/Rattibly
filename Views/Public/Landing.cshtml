@@ -3,7 +3,9 @@
 @inject IStringLocalizer<SharedResource> SharedLocalizer
 
 @{
+    //Set the Layout of this page 
     Layout = "_PublicLayout";
+    //Setting the title fo the page
     ViewData["Title"] = SharedLocalizer["Welcome"];
 }
 
@@ -29,6 +31,7 @@
                     @SharedLocalizer["The only student planner that actually understands how messy university life gets. Track assignments, balance overlapping courses, and hit your target grades without the 11:59 PM panic."]
                 </p>
 
+                <!-- Sign Up Button -->
                 <div class="lp-actions d-flex gap-3 justify-content-center">
                     <a href="/Account/Register" class="sn-btn px-5 py-3 fs-5 shadow-sm" style="--_bg: var(--sn-primary); --_fg: var(--sn-on-primary); --_bd: var(--sn-primary); --_bg-hover: var(--sn-primary-hover); --_bd-hover: var(--sn-primary-hover);">
                         @SharedLocalizer["Get Started for Free"]
@@ -36,6 +39,7 @@
                     </a>
                 </div>
 
+                <!-- Sign In Link -->
                 <p class="small mt-3 mb-0" style="color: var(--sn-muted);">
                     @SharedLocalizer["Already have an account?"]
                     <a href="/Account/SignIn" class="fw-semibold" style="color: var(--sn-primary);">@SharedLocalizer["Sign In"]</a>
@@ -48,7 +52,7 @@
                 </ul>
             </div>
 
-            <!-- ---------- Product mockup ---------- -->
+            <!-- Product mockup -->
             <div class="lp-stage position-relative z-2 w-100" style="max-width: 750px; margin: 0 auto;">
                 <div class="lp-stage__glow" aria-hidden="true"></div>
 
@@ -84,7 +88,7 @@
                         <div class="lp-col flex-fill p-2 rounded-3 border" style="background-color: var(--sn-field); border-color: var(--sn-border) !important;">
                             <div class="lp-col__head d-flex justify-content-between mb-2 fw-bold small text-start"><span>@SharedLocalizer["In Progress"]</span></div>
 
-                            <!-- Task 3 (Danger / Urgent) -->
+                            <!-- Task 3 -->
                             <div class="lp-task p-2 rounded mb-2 border border-opacity-50 shadow-sm text-start" style="background-color: var(--sn-cream); border-color: var(--sn-danger) !important; border-top-width: 3px !important; border-top-color: var(--sn-danger) !important;">
                                 <span class="badge mb-1" style="background-color: var(--sn-primary-tint); color: var(--sn-primary-active);">CS-301</span>
                                 <p class="small mb-1 fw-bold">@SharedLocalizer["Final Project Submission"]</p>
@@ -165,6 +169,7 @@
     </section>
 </div>
 
+<!-- Internal Scripts of the page-->
 @section Scripts {
     <script>
         (function () {
