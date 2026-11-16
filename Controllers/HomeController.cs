@@ -7,6 +7,12 @@ namespace Rattibly.Controllers
 {
     public class HomeController : Controller
     {
+        [Route("Home/NotFound")]
+        public IActionResult NotFound()
+        {
+            return View("NotFound");
+        }
+
         public IActionResult Index()
         {
             return View();
