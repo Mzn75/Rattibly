@@ -1,0 +1,119 @@
+﻿@using Rattibly
+@using Microsoft.Extensions.Localization
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewData["Title"] = "404 — " + SharedLocalizer["Page Not Found"];
+    var requestedPath = Context.Request.Path.HasValue ? Context.Request.Path.Value : "/unknown-route";
+}
+
+<section class="nf-shell" aria-labelledby="nfHeading">
+
+    <!-- ====================================================================
+         START PANE: EDITORIAL ERROR STATEMENT & RECOVERY ACTIONS
+         ==================================================================== -->
+    <main class="nf-main-pane">
+        <div class="nf-content-wrap">
+            <div class="nf-code-row">
+                <span class="nf-eyebrow">ARCHIVE // 404</span>
+                <span class="nf-pill">
+                    <i class="nf-pill__dot" aria-hidden="true"></i>
+                    @SharedLocalizer["Unindexed Route"]
+                </span>
+            </div>
+
+            <div class="nf-giant-num" aria-hidden="true">
+                <span>4</span><span class="nf-giant-num__zero">0</span><span>4</span>
+            </div>
+
+            <h1 class="nf-heading" id="nfHeading">@SharedLocalizer["This Page Was Removed From the Binder"]</h1>
+            <p class="nf-sub">
+                @SharedLocalizer["The link you followed may have been moved, renamed, or never existed in this semester’s archive."]
+            </p>
+
+            <!-- Requested Path Ledger Bar -->
+            <div class="nf-path-box" role="status">
+                <span class="nf-path-box__label">@SharedLocalizer["Requested Path"]</span>
+                <code class="nf-path-box__val" dir="ltr">@requestedPath</code>
+            </div>
+
+            <!-- Primary & Secondary Recovery Controls -->
+            <div class="nf-actions">
+                <a href="/" class="sn-btn nf-primary-btn">
+                    <i class="fa-solid fa-compass"></i>
+                    <span>@SharedLocalizer["Back to Rattibly Home"]</span>
+                </a>
+
+                <button type="button" class="sn-btn nf-secondary-btn" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = '/'; }">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>@SharedLocalizer["Previous Page"]</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ====================================================================
+         END RAIL: INTERACTIVE ARCHIVE BINDER SLIP
+         ==================================================================== -->
+    <aside class="nf-rail-pane" aria-label="@SharedLocalizer["Archive Index Directory"]">
+        <div class="nf-rail-meta">
+            <span>@SharedLocalizer["Rattibly Index"]</span>
+            <span>REF // ERR-404</span>
+        </div>
+
+        <!-- Physical Binder Slip Card -->
+        <div class="nf-slip-card">
+            <div class="nf-slip-card__tabs" aria-hidden="true">
+                <span style="background-color: var(--sn-course-teal);"></span>
+                <span style="background-color: var(--sn-course-lavender);"></span>
+                <span style="background-color: var(--sn-course-tan);"></span>
+            </div>
+
+            <div class="nf-slip-card__head">
+                <span><i class="fa-solid fa-folder-open me-1"></i> @SharedLocalizer["Missing Record Slip"]</span>
+                <span class="nf-stamp">@SharedLocalizer["NOT FOUND"]</span>
+            </div>
+
+            <div class="nf-slip-card__body">
+                <p class="nf-slip-note">
+                    @SharedLocalizer["Where would you like to file your session next?"]
+                </p>
+
+                <nav class="nf-directory" aria-label="@SharedLocalizer["Quick Destinations"]">
+                    <a href="/" class="nf-dir-link">
+                        <span class="nf-dir-link__dot" style="background-color: var(--sn-course-teal);"></span>
+                        <span class="nf-dir-link__text">
+                            <strong>@SharedLocalizer["Workspace Overview"]</strong>
+                            <small>@SharedLocalizer["Return to the main landing page"]</small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+
+                    <a href="/Account/Login" class="nf-dir-link">
+                        <span class="nf-dir-link__dot" style="background-color: var(--sn-course-lavender);"></span>
+                        <span class="nf-dir-link__text">
+                            <strong>@SharedLocalizer["Student Sign In"]</strong>
+                            <small>@SharedLocalizer["Access your courses and GPA board"]</small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+
+                    <a href="/Account/Register" class="nf-dir-link">
+                        <span class="nf-dir-link__dot" style="background-color: var(--sn-course-tan);"></span>
+                        <span class="nf-dir-link__text">
+                            <strong>@SharedLocalizer["Create Semester Workspace"]</strong>
+                            <small>@SharedLocalizer["Set up a new Rattibly student account"]</small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <p class="nf-rail-foot mb-0">
+            <i class="fa-solid fa-bookmark me-2" style="color: var(--sn-primary);"></i>
+            @SharedLocalizer["If you typed the URL manually, check the spelling or jump directly using the directory above."]
+        </p>
+    </aside>
+
+</section>

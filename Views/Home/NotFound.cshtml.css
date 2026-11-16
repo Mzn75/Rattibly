@@ -1,0 +1,377 @@
+/* ==========================================================================
+   RATTIBLY — UNFILED SYLLABUS SLIP (404 NOT FOUND)
+   ========================================================================== */
+
+.nf-shell {
+    width: 100%;
+    min-height: calc(100vh - 70px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+    align-items: stretch;
+    background-color: var(--sn-cream);
+    color: var(--sn-text);
+    font-family: var(--sn-font-body);
+}
+
+/* --------------------------------------------------------------------------
+   START PANE: MAIN 404 STATEMENT
+   -------------------------------------------------------------------------- */
+.nf-main-pane {
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nf-content-wrap {
+    width: 100%;
+    max-width: 520px;
+    animation: nfReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes nfReveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nf-code-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.nf-eyebrow {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--sn-primary);
+}
+
+.nf-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background-color: var(--sn-warning-tint);
+    color: var(--sn-text);
+    font-size: 0.73rem;
+    font-weight: 600;
+}
+
+.nf-pill__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--sn-warning);
+}
+
+/* Oversized Editorial 404 Display Numeral */
+.nf-giant-num {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.15rem;
+    font-family: var(--sn-font-heading);
+    font-size: clamp(4.25rem, 8.5vw, 6.75rem);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--sn-text);
+    margin-bottom: 1.1rem;
+    user-select: none;
+}
+
+.nf-giant-num__zero {
+    display: inline-block;
+    color: var(--sn-primary);
+    transform: rotate(-7deg);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nf-content-wrap:hover .nf-giant-num__zero {
+    transform: rotate(0deg) translateY(-3px);
+}
+
+.nf-heading {
+    font-family: var(--sn-font-heading);
+    font-size: clamp(1.55rem, 2.6vw, 2rem);
+    font-weight: 600;
+    color: var(--sn-text);
+    margin: 0 0 0.65rem;
+    line-height: 1.25;
+}
+
+.nf-sub {
+    color: var(--sn-muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+}
+
+/* Requested URL Ledger Strip */
+.nf-path-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.7rem 0.95rem;
+    margin-bottom: 1.75rem;
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius);
+}
+
+.nf-path-box__label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--sn-muted);
+    flex-shrink: 0;
+}
+
+.nf-path-box__val {
+    font-size: 0.84rem;
+    color: var(--sn-danger-text);
+    background-color: var(--sn-danger-tint);
+    padding: 0.18rem 0.55rem;
+    border-radius: 6px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Action Buttons */
+.nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.nf-primary-btn {
+    min-height: 2.85rem;
+    padding-inline: 1.35rem;
+    font-weight: 600;
+    --_bg: var(--sn-primary);
+    --_fg: var(--sn-on-primary);
+    --_bd: var(--sn-primary);
+    --_bg-hover: var(--sn-primary-hover);
+    --_bd-hover: var(--sn-primary-hover);
+    --_bg-active: var(--sn-primary-active);
+    --_shadow: var(--sn-shadow-sm);
+}
+
+.nf-secondary-btn {
+    min-height: 2.85rem;
+    padding-inline: 1.2rem;
+    background-color: var(--sn-field);
+    border-color: var(--sn-border);
+    font-weight: 500;
+}
+
+[dir="rtl"] .nf-secondary-btn .fa-arrow-left {
+    transform: rotate(180deg);
+}
+
+/* --------------------------------------------------------------------------
+   END RAIL: ARCHIVE BINDER DIRECTORY
+   -------------------------------------------------------------------------- */
+.nf-rail-pane {
+    position: relative;
+    background-color: var(--sn-beige);
+    border-inline-start: 1px solid var(--sn-border);
+    padding: clamp(2rem, 4vw, 3.5rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-image: radial-gradient(rgb(var(--sn-text-rgb) / 0.11) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.nf-rail-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sn-muted);
+    font-weight: 600;
+}
+
+/* Binder Slip Card */
+.nf-slip-card {
+    position: relative;
+    margin: 2rem 0;
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius);
+    box-shadow: var(--sn-shadow-md);
+    overflow: hidden;
+    animation: nfReveal 0.55s 0.08s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nf-slip-card__tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height: 5px;
+}
+
+.nf-slip-card__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.75rem 1.2rem;
+    background-color: var(--sn-primary-tint);
+    border-bottom: 1px solid var(--sn-border);
+    color: var(--sn-primary);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.nf-stamp {
+    padding: 0.14rem 0.5rem;
+    border: 1.5px solid var(--sn-danger);
+    border-radius: 4px;
+    color: var(--sn-danger);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    transform: rotate(-2deg);
+}
+
+.nf-slip-card__body {
+    padding: 1.25rem;
+}
+
+.nf-slip-note {
+    font-size: 0.85rem;
+    color: var(--sn-muted);
+    margin: 0 0 1rem;
+}
+
+.nf-directory {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.nf-dir-link {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 0.85rem;
+    border-radius: 8px;
+    background-color: var(--sn-cream);
+    border: 1px solid var(--sn-border);
+    text-decoration: none;
+    color: var(--sn-text);
+    transition: transform 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+}
+
+    .nf-dir-link:hover {
+        border-color: var(--sn-primary);
+        transform: translateX(3px);
+    }
+
+[dir="rtl"] .nf-dir-link:hover {
+    transform: translateX(-3px);
+}
+
+.nf-dir-link__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.nf-dir-link__text {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+    .nf-dir-link__text strong {
+        display: block;
+        font-size: 0.86rem;
+        font-weight: 600;
+        color: var(--sn-text);
+    }
+
+    .nf-dir-link__text small {
+        display: block;
+        font-size: 0.76rem;
+        color: var(--sn-muted);
+    }
+
+.nf-dir-link i {
+    font-size: 0.75rem;
+    color: var(--sn-muted);
+    transition: color 0.16s ease;
+}
+
+.nf-dir-link:hover i {
+    color: var(--sn-primary);
+}
+
+.nf-rail-foot {
+    font-size: 0.84rem;
+    color: var(--sn-muted);
+    line-height: 1.5;
+    border-top: 1px solid var(--sn-border);
+    padding-top: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE & TABLET STACKING (<= 991.98px)
+   -------------------------------------------------------------------------- */
+@media (max-width: 991.98px) {
+    .nf-shell {
+        grid-template-columns: 1fr;
+    }
+
+    .nf-main-pane {
+        padding: 2.5rem 1.25rem;
+    }
+
+    .nf-rail-pane {
+        border-inline-start: 0;
+        border-top: 1px solid var(--sn-border);
+        padding: 2rem 1.25rem;
+    }
+
+    .nf-slip-card {
+        margin: 1.25rem 0;
+    }
+}
+
+.app-body:has(.nf-shell) {
+    padding-bottom: 0 !important;
+}
+
+    /* Make the main dashboard content wrapper next to the sidebar a full-height flex column */
+    .app-body:has(.nf-shell) main,
+    .app-body:has(.nf-shell) .bodyBg {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 1 auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: calc(100vh - 64px) !important;
+    }
+
+.nf-shell {
+    flex: 1 1 auto !important;
+    min-height: calc(100vh - 64px) !important;
+}
