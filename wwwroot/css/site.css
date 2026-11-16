@@ -206,3 +206,7 @@
     .field-validation-valid {
         display: none !important;
     }
+
+a{
+    text-decoration:none;
+}
