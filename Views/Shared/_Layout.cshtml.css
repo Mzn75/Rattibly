@@ -259,3 +259,118 @@ input:focus + .slider {
 input:checked + .slider:before {
     transform: translateX(30px);
 }
+
+/* Profile Avatar DropDown Menu */
+.sn-profile-dropdown .profile-avatar {
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+    .sn-profile-dropdown .profile-avatar:hover {
+        transform: translateY(-1px);
+    }
+
+    /* Replace default browser blue outline on click/keyboard focus */
+    .sn-profile-dropdown .profile-avatar:focus,
+    .sn-profile-dropdown .profile-avatar:focus-visible,
+    .sn-profile-dropdown .profile-avatar.show {
+        outline: none;
+        box-shadow: 0 0 0 3px var(--sn-primary-tint, rgba(30, 58, 95, 0.18));
+    }
+
+/* Override Bootstrap 5 default blue dropdown variables */
+.sn-profile-menu {
+    --bs-dropdown-bg: var(--sn-field);
+    --bs-dropdown-border-color: var(--sn-border);
+    --bs-dropdown-border-radius: var(--sn-radius, 12px);
+    --bs-dropdown-padding-y: 0.4rem;
+    --bs-dropdown-padding-x: 0.4rem;
+    --bs-dropdown-link-color: var(--sn-text);
+    --bs-dropdown-link-hover-color: var(--sn-text);
+    --bs-dropdown-link-hover-bg: var(--sn-beige);
+    --bs-dropdown-link-active-color: var(--sn-primary);
+    --bs-dropdown-link-active-bg: var(--sn-primary-tint);
+    min-width: 225px;
+    margin-top: 0.5rem !important;
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    box-shadow: var(--sn-shadow-md, 0 10px 25px rgba(0, 0, 0, 0.08));
+}
+
+.sn-profile-menu__header {
+    padding: 0.55rem 0.75rem 0.65rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px solid var(--sn-border);
+}
+
+.sn-profile-menu__name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--sn-text);
+    line-height: 1.3;
+}
+
+.sn-profile-menu__track {
+    font-size: 0.76rem;
+    color: var(--sn-muted);
+    margin-top: 0.1rem;
+}
+
+.sn-profile-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--sn-text);
+    transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+    .sn-profile-menu__item i {
+        width: 1rem;
+        text-align: center;
+        color: var(--sn-muted);
+        transition: color 0.14s ease;
+    }
+
+    .sn-profile-menu__item:hover,
+    .sn-profile-menu__item:focus {
+        background-color: var(--sn-beige);
+        color: var(--sn-text);
+    }
+
+        .sn-profile-menu__item:hover i {
+            color: var(--sn-primary);
+        }
+
+    /* Eliminates the bright blue flash on mousedown/click */
+    .sn-profile-menu__item:active {
+        background-color: var(--sn-primary-tint) !important;
+        color: var(--sn-primary) !important;
+    }
+
+.sn-profile-menu__divider {
+    margin: 0.35rem 0.25rem;
+    border-color: var(--sn-border);
+    opacity: 1;
+}
+
+/* Sign Out destructive item */
+.sn-profile-menu__item--danger,
+.sn-profile-menu__item--danger i {
+    color: var(--sn-danger-text, #dc2626);
+}
+
+    .sn-profile-menu__item--danger:hover,
+    .sn-profile-menu__item--danger:focus {
+        background-color: var(--sn-danger-tint, rgba(220, 38, 38, 0.08));
+        color: var(--sn-danger-text, #dc2626);
+    }
+
+    .sn-profile-menu__item--danger:active {
+        background-color: var(--sn-danger-tint, rgba(220, 38, 38, 0.14)) !important;
+        color: var(--sn-danger-text, #dc2626) !important;
+    }

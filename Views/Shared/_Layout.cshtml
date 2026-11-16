@@ -74,7 +74,7 @@
 
     <!-- Mobile Bottom Navigation Bar (Visible only on small screens) -->
     <nav class="sidebar d-flex d-md-none justify-content-around align-items-center px-2">
-        <a href="/Dashboard" class="mobile-nav-item @(Context.Request.Path == "/Dashboard" ? "active" : "")">
+        <a href="Home/Index" class="mobile-nav-item @(Context.Request.Path == "/Dashboard" ? "active" : "")">
             <i class="fa-solid fa-gauge-high"></i>
             <span>@SharedLocalizer["Dashboard"]</span>
         </a>
@@ -219,43 +219,45 @@
                 </label>
 
                 <!-- Profile Avatar -->
-                <div class="dropdown">
-                    <div class="profile-avatar d-flex justify-content-center align-items-center"
-                         role="button"
-                         tabindex="0"
-                         data-bs-toggle="dropdown"
-                         aria-expanded="false"
-                         title="@fullName"
-                         style="cursor: pointer;">
-                        <span class="fw-bold">@initials</span>
-                    </div>
-
-                    <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="background-color: var(--sn-field); border-color: var(--sn-border); min-width: 220px;">
-                        <li class="px-3 py-2 border-bottom" style="border-color: var(--sn-border) !important;">
-                            <div class="fw-semibold" style="color: var(--sn-text); font-size: 0.9rem;">@fullName</div>
-                            <div class="small" style="color: var(--sn-muted);">@academicTrack</div>
-                        </li>
-                        <li>
-                            <a class="dropdown-item py-2" href="/Profile" style="color: var(--sn-text);">
-                                <i class="fa-regular fa-user me-2"></i> Profile
-                            </a>
-                        </li>
-                        <li>
-                            <a class="dropdown-item py-2" href="/Settings" style="color: var(--sn-text);">
-                                <i class="fa-solid fa-gear me-2"></i> Settings
-                            </a>
-                        </li>
-                        <li><hr class="dropdown-divider" style="border-color: var(--sn-border);" /></li>
-                        <li>
-                            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
-                                @Html.AntiForgeryToken()
-                                <button type="submit" class="dropdown-item py-2" style="color: var(--sn-danger-text);">
-                                    <i class="fa-solid fa-arrow-right-from-bracket me-2"></i> Sign Out
-                                </button>
-                            </form>
-                        </li>
-                    </ul>
+            <div class="dropdown sn-profile-dropdown">
+                <div class="profile-avatar d-flex justify-content-center align-items-center"
+                     role="button"
+                     tabindex="0"
+                     data-bs-toggle="dropdown"
+                     aria-expanded="false"
+                     title="@fullName">
+                    <span class="fw-bold">@initials</span>
                 </div>
+
+                <ul class="dropdown-menu dropdown-menu-end sn-profile-menu">
+                    <li class="sn-profile-menu__header">
+                        <div class="sn-profile-menu__name">@fullName</div>
+                        <div class="sn-profile-menu__track">@academicTrack</div>
+                    </li>
+                    <li>
+                        <a class="dropdown-item sn-profile-menu__item" href="/Profile">
+                            <i class="fa-regular fa-user"></i>
+                            <span>Profile</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item sn-profile-menu__item" href="/Settings">
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                    <li><hr class="dropdown-divider sn-profile-menu__divider" /></li>
+                    <li>
+                        <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="dropdown-item sn-profile-menu__item sn-profile-menu__item--danger">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                <span>Sign Out</span>
+                            </button>
+                        </form>
+                    </li>
+                </ul>
+            </div>
             </div>
         </header>
 
