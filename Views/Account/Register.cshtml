@@ -1,5 +1,6 @@
 ﻿@using Rattibly
 @using Microsoft.Extensions.Localization
+@model Rattibly.Models.RegisterViewModel
 @inject IStringLocalizer<SharedResource> SharedLocalizer
 
 @{
@@ -98,6 +99,8 @@
             <form asp-controller="Account" asp-action="Register" method="post" novalidate>
                 @Html.AntiForgeryToken()
 
+                <div asp-validation-summary="ModelOnly" class="auth-summary-error" role="alert"></div>
+
                 <div class="row g-3">
                     <!-- Full Name Field -->
                     <div class="col-sm-7">
@@ -110,6 +113,7 @@
                                    placeholder="e.g. Mohammed Ahmed"
                                    autocomplete="name"
                                    required />
+                            <span asp-validation-for="FullName" class="auth-field-error"></span>
                         </div>
                     </div>
 
@@ -124,6 +128,7 @@
                                    name="AcademicTrack"
                                    class="reg-input"
                                    placeholder="e.g. CS / Engineering" />
+                            <span asp-validation-for="AcademicTrack" class="auth-field-error"></span>
                         </div>
                     </div>
                 </div>
@@ -138,6 +143,7 @@
                            placeholder="student@university.edu"
                            autocomplete="email"
                            required />
+                    <span asp-validation-for="Email" class="auth-field-error"></span>
                 </div>
 
                 <!-- Password Field -->
@@ -160,6 +166,7 @@
                             <i class="fa-regular fa-eye"></i>
                         </button>
                     </div>
+                    <span asp-validation-for="Password" class="auth-field-error"></span>
 
                     <!-- Password Strength Indicator -->
                     <div class="reg-strength" id="pwdStrength" data-level="0" aria-hidden="true">
@@ -185,6 +192,7 @@
 
 <!-- Internal Scripts of the page -->
 @section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
 <script>
 (function () {
     "use strict";

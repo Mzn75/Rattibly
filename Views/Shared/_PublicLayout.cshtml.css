@@ -148,3 +148,8 @@ input:focus + .slider {
 input:checked + .slider:before {
     transform: translateX(30px);
 }
+
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
+}

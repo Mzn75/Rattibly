@@ -1,5 +1,6 @@
 ﻿@using Rattibly
 @using Microsoft.Extensions.Localization
+@model Rattibly.Models.LoginViewModel
 @inject IStringLocalizer<SharedResource> SharedLocalizer
 
 @{
@@ -26,6 +27,8 @@
             <!-- Sign In Form -->
             <form asp-controller="Account" asp-action="SignIn" method="post" id="loginForm" novalidate>
                 @Html.AntiForgeryToken()
+
+                <div asp-validation-summary="ModelOnly" class="auth-field-error" role="alert"></div>
 
                 <!-- Email Field-->
                 <div class="login-field-group">
@@ -170,6 +173,7 @@
 
 <!-- Internal Scripts of the page -->
 @section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
     <script>
         (function () {
             "use strict";
@@ -255,35 +259,93 @@
             });
 
             const submitBtn = document.getElementById("loginSubmitBtn");
+            const summaryBox = document.getElementById("authSummaryError");
 
-            form?.addEventListener("submit", function (e) {
-                if (!form.checkValidity()) {
-                    e.preventDefault();
+            function showServerErrors(message, fieldErrors) {
+                if (summaryBox) {
+                    summaryBox.classList.remove("validation-summary-valid");
+                    summaryBox.classList.add("validation-summary-errors");
+                    summaryBox.innerHTML = `<ul><li>${message}</li></ul>`;
+                }
+
+                if (fieldErrors) {
+                    Object.entries(fieldErrors).forEach(([field, msg]) => {
+                        const input = document.getElementById(field);
+                        const span = document.querySelector(`[data-valmsg-for="${field}"]`);
+                        if (input) input.classList.add("input-validation-error");
+                        if (span) {
+                            span.classList.remove("field-validation-valid");
+                            span.classList.add("field-validation-error");
+                            span.textContent = msg;
+                        }
+                    });
+                }
+            }
+
+            function clearServerErrors() {
+                if (summaryBox) {
+                    summaryBox.classList.remove("validation-summary-errors");
+                    summaryBox.classList.add("validation-summary-valid");
+                    summaryBox.innerHTML = "";
+                }
+            }
+
+            form?.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                clearServerErrors();
+
+                const isClientValid = (typeof $ !== "undefined" && typeof $(form).valid === "function")
+                    ? $(form).valid()
+                    : form.checkValidity();
+
+                if (!isClientValid) {
                     triggerErrorState("Missing Fields");
                     return;
                 }
 
-                if (!form.dataset.scanned) {
-                    e.preventDefault();
-                    form.dataset.scanned = "true";
-                    if (submitBtn) submitBtn.disabled = true;
+                if (submitBtn) submitBtn.disabled = true;
 
-                    // Beat 1: Laser sweep (0ms -> 480ms)
-                    stage.dataset.state = "scanning";
-                    pillText.textContent = "Verifying Pass...";
-                    stepUnlock.classList.remove("is-error");
-                    stepUnlock.classList.add("is-active");
-                    lockIcon.innerHTML = '<i class="fa-solid fa-lock-open"></i>';
+                // Beat 1: Start laser sweep while verifying against ASP.NET Identity
+                stage.dataset.state = "scanning";
+                pillText.textContent = "Verifying Pass...";
+                stepUnlock.classList.remove("is-error", "is-active");
+                lockIcon.innerHTML = '<i class="fa-solid fa-lock"></i>';
 
-                    // Beat 2: Switch to green "Access Granted" and hold for 400ms before redirect
-                    setTimeout(() => {
+                const minScanDelay = new Promise(resolve => setTimeout(resolve, 520));
+
+                try {
+                    const formData = new FormData(form);
+                    const [response] = await Promise.all([
+                        fetch(form.action, {
+                            method: "POST",
+                            body: formData,
+                            headers: { "X-Requested-With": "XMLHttpRequest" }
+                        }),
+                        minScanDelay
+                    ]);
+
+                    const data = await response.json();
+
+                    if (response.ok && data.success) {
+                        // Beat 2A: Real auth succeeded -> Green unlock + redirect
                         stage.dataset.state = "granted";
                         pillText.textContent = "Access Granted";
+                        stepUnlock.classList.add("is-active");
+                        lockIcon.innerHTML = '<i class="fa-solid fa-lock-open"></i>';
 
                         setTimeout(() => {
-                            form.submit();
-                        }, 400);
-                    }, 480);
+                            window.location.href = data.redirectUrl || "/Dashboard";
+                        }, 450);
+                    } else {
+                        // Beat 2B: Real auth failed -> Red shake + show error banner
+                        triggerErrorState("Access Denied");
+                        showServerErrors(data.message || "Invalid email or password.", data.fieldErrors);
+                        if (submitBtn) submitBtn.disabled = false;
+                    }
+                } catch (err) {
+                    triggerErrorState("Connection Error");
+                    showServerErrors("Unable to reach authentication server. Please try again.");
+                    if (submitBtn) submitBtn.disabled = false;
                 }
             });
 

@@ -1,12 +1,40 @@
-﻿@using System.Globalization
+﻿@using Microsoft.AspNetCore.Identity
+@using System.Globalization
 @using Rattibly
 @using Microsoft.Extensions.Localization
 @inject IStringLocalizer<SharedResource> SharedLocalizer
+@inject UserManager<AppUser> UserManager
+
 @{
     var isRTL = CultureInfo.CurrentCulture.TextInfo.IsRightToLeft;
     var lang = CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
     var targetCulture = lang == "ar" ? "en" : "ar";
     var buttonText = lang == "ar" ? "العربية" : "English";
+
+    AppUser? currentUser = null;
+    string fullName = "Student";
+    string initials = "ST";
+    string academicTrack = "Student";
+
+    if (User.Identity?.IsAuthenticated == true)
+    {
+        currentUser = await UserManager.GetUserAsync(User);
+        if (currentUser != null)
+        {
+            fullName = !string.IsNullOrWhiteSpace(currentUser.FullName)
+                ? currentUser.FullName
+                : (currentUser.Email ?? "Student");
+
+            academicTrack = !string.IsNullOrWhiteSpace(currentUser.AcademicTrack)
+                ? currentUser.AcademicTrack
+                : "General Track";
+
+            var parts = fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            initials = parts.Length > 1
+                ? $"{char.ToUpperInvariant(parts[0][0])}{char.ToUpperInvariant(parts[^1][0])}"
+                : fullName[..Math.Min(2, fullName.Length)].ToUpperInvariant();
+        }
+    }
 }
 
 <!DOCTYPE html>
@@ -191,8 +219,42 @@
                 </label>
 
                 <!-- Profile Avatar -->
-                <div class="profile-avatar d-flex justify-content-center align-items-center">
-                    <span class="fw-bold">MT</span>
+                <div class="dropdown">
+                    <div class="profile-avatar d-flex justify-content-center align-items-center"
+                         role="button"
+                         tabindex="0"
+                         data-bs-toggle="dropdown"
+                         aria-expanded="false"
+                         title="@fullName"
+                         style="cursor: pointer;">
+                        <span class="fw-bold">@initials</span>
+                    </div>
+
+                    <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="background-color: var(--sn-field); border-color: var(--sn-border); min-width: 220px;">
+                        <li class="px-3 py-2 border-bottom" style="border-color: var(--sn-border) !important;">
+                            <div class="fw-semibold" style="color: var(--sn-text); font-size: 0.9rem;">@fullName</div>
+                            <div class="small" style="color: var(--sn-muted);">@academicTrack</div>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" href="/Profile" style="color: var(--sn-text);">
+                                <i class="fa-regular fa-user me-2"></i> Profile
+                            </a>
+                        </li>
+                        <li>
+                            <a class="dropdown-item py-2" href="/Settings" style="color: var(--sn-text);">
+                                <i class="fa-solid fa-gear me-2"></i> Settings
+                            </a>
+                        </li>
+                        <li><hr class="dropdown-divider" style="border-color: var(--sn-border);" /></li>
+                        <li>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="dropdown-item py-2" style="color: var(--sn-danger-text);">
+                                    <i class="fa-solid fa-arrow-right-from-bracket me-2"></i> Sign Out
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
                 </div>
             </div>
         </header>

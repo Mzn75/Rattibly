@@ -59,6 +59,23 @@ namespace Rattibly.Controllers
                 ModelState.AddModelError(string.Empty, error.Description);
             }
 
+            foreach (var error in result.Errors)
+            {
+                if (error.Code.Contains("Email", StringComparison.OrdinalIgnoreCase) ||
+                    error.Code.Contains("UserName", StringComparison.OrdinalIgnoreCase))
+                {
+                    ModelState.AddModelError(nameof(model.Email), error.Description);
+                }
+                else if (error.Code.Contains("Password", StringComparison.OrdinalIgnoreCase))
+                {
+                    ModelState.AddModelError(nameof(model.Password), error.Description);
+                }
+                else
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
+            }
+
             return View(model);
         }
 
@@ -79,9 +96,24 @@ namespace Rattibly.Controllers
         public async Task<IActionResult> SignIn(LoginViewModel model, string? returnUrl = null)
         {
             ViewData["ReturnUrl"] = returnUrl;
+            bool isAjax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
             if (!ModelState.IsValid)
-                return View(model);
+            {
+                if (isAjax)
+                {
+                    var fieldErrors = ModelState
+                        .Where(x => x.Value?.Errors.Count > 0)
+                        .ToDictionary(
+                            k => k.Key,
+                            v => v.Value!.Errors.Select(e => e.ErrorMessage).FirstOrDefault() ?? "Invalid value."
+                        );
+
+                    return BadRequest(new { success = false, message = "Please check your credentials.", fieldErrors });
+                }
+
+                return View("SignIn", model);
+            }
 
             var result = await _signInManager.PasswordSignInAsync(
                 model.Email,
@@ -91,14 +123,19 @@ namespace Rattibly.Controllers
 
             if (result.Succeeded)
             {
-                if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
-                    return Redirect(returnUrl);
+                var targetUrl = (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl)) ? returnUrl : Url.Action("Index", "Home") ?? "/Index";
 
-                return RedirectToAction("Index", "Home");
+                if (isAjax)
+                    return Ok(new { success = true, redirectUrl = targetUrl });
+
+                return Redirect(targetUrl);
             }
 
+            if (isAjax)
+                return Unauthorized(new {success = false});
+
             ModelState.AddModelError(string.Empty, "Invalid email or password.");
-            return View(model);
+            return View("SignIn", model);
         }
 
         [HttpPost]
