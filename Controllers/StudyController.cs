@@ -4,12 +4,14 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Rattibly.Data;
 using Rattibly.Models;
+using System.Text.RegularExpressions;
 
 namespace Rattibly.Controllers
 {
     [Authorize]
     public class StudyController : Controller
     {
+        // Database Context & User Manager
         private readonly ApplicationDbContext _context;
         private readonly UserManager<AppUser> _userManager;
 
@@ -19,6 +21,7 @@ namespace Rattibly.Controllers
             _userManager = userManager;
         }
 
+        // ==================== Study Log ====================
         [HttpGet]
         public async Task<IActionResult> StudyLog()
         {
@@ -87,6 +90,8 @@ namespace Rattibly.Controllers
         }
         public record LogSessionRequest(string SubjectName, string? TopicNotes, int DurationMinutes);
 
+
+        // ==================== To Do ====================
         [HttpGet]
         public async Task<IActionResult> ToDo()
         {
@@ -105,7 +110,7 @@ namespace Rattibly.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([FromBody] CreateTodoRequest request)
+        public async Task<IActionResult> CreateTask([FromBody] CreateTodoRequest request)
         {
             if (string.IsNullOrWhiteSpace(request.Title))
                 return BadRequest(new { success = false, message = "Task title is required." });
@@ -144,7 +149,7 @@ namespace Rattibly.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Toggle(int id)
+        public async Task<IActionResult> ToggleTask(int id)
         {
             var userId = _userManager.GetUserId(User);
             var item = await _context.TodoItems
@@ -161,7 +166,7 @@ namespace Rattibly.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Delete(int id)
+        public async Task<IActionResult> DeleteTask(int id)
         {
             var userId = _userManager.GetUserId(User);
             var item = await _context.TodoItems
@@ -200,6 +205,86 @@ namespace Rattibly.Controllers
             string? ColorToken,
             bool IsUrgent,
             DateTime? DueDate
+        );
+
+        // ==================== Courses ====================
+        [HttpGet]
+        public async Task<IActionResult> Courses()
+        {
+            var userId = _userManager.GetUserId(User);
+
+            var courses = await _context.Courses
+                .Where(c => c.UserId == userId)
+                .OrderBy(c => c.Code)
+                .ToListAsync();
+
+            return View(courses);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateCourse([FromBody] CreateCourseRequest request)
+        {
+            if (string.IsNullOrWhiteSpace(request.Code) || string.IsNullOrWhiteSpace(request.Name))
+                return BadRequest(new { success = false, message = "Course code and name are required." });
+
+            var userId = _userManager.GetUserId(User);
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+
+            var cleanHex = (request.ColorHex ?? "#2A7B76").Trim();
+            if (!Regex.IsMatch(cleanHex, "^#([A-Fa-f0-9]{6})$"))
+                cleanHex = "#2A7B76";
+
+            var course = new Course
+            {
+                UserId = userId,
+                Code = request.Code.Trim().ToUpperInvariant(),
+                Name = request.Name.Trim(),
+                CreditHours = Math.Clamp(request.CreditHours, 0, 12),
+                Instructor = string.IsNullOrWhiteSpace(request.Instructor) ? null : request.Instructor.Trim(),
+                ColorHex = cleanHex.ToUpperInvariant(),
+                CreatedAt = DateTime.UtcNow
+            };
+
+            _context.Courses.Add(course);
+            await _context.SaveChangesAsync();
+
+            return Ok(new
+            {
+                success = true,
+                id = course.Id,
+                code = course.Code,
+                name = course.Name,
+                creditHours = course.CreditHours,
+                instructor = course.Instructor ?? "Self-Paced / TBA",
+                colorHex = course.ColorHex
+            });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteCourse(int id)
+        {
+            var userId = _userManager.GetUserId(User);
+            var course = await _context.Courses
+                .FirstOrDefaultAsync(c => c.Id == id && c.UserId == userId);
+
+            if (course == null)
+                return NotFound();
+
+            _context.Courses.Remove(course);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { success = true });
+        }
+
+        public record CreateCourseRequest(
+            string Code,
+            string Name,
+            int CreditHours,
+            string? Instructor,
+            string? ColorHex
         );
     }
 }
