@@ -1,15 +1,21 @@
 ﻿@using Rattibly
 @using Microsoft.Extensions.Localization
+@model Rattibly.Models.DashboardViewModel
 @inject IStringLocalizer<SharedResource> SharedLocalizer
 
 @{
     ViewData["Title"] = SharedLocalizer["Dashboard"];
     var todayLabel = DateTime.Now.ToString("dddd, MMM dd");
+    var completionRate = Model.WeeklyStudyHours <= 0
+        ? 0
+        : Math.Min(100, (int)Math.Round((Model.WeeklyStudyHours / 20.0) * 100));
 }
 
-<link rel="stylesheet" href="~/css/dashboard.css" />
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
 
 <section class="db-shell">
+    @Html.AntiForgeryToken()
+
     <!-- Header -->
     <header class="db-header">
         <div>
@@ -18,11 +24,11 @@
         </div>
 
         <div class="db-header-actions">
-            <a asp-controller="StudyPlan" asp-action="Index" class="sn-btn db-btn-secondary">
+            <a asp-controller="Study" asp-action="StudyLog" class="sn-btn db-btn-secondary">
                 <i class="fa-regular fa-clock"></i>
                 <span>@SharedLocalizer["Start Focus Session"]</span>
             </a>
-            <a asp-controller="Assignments" asp-action="Create" class="sn-btn db-btn-primary">
+            <a asp-controller="Assignments" asp-action="Index" class="sn-btn db-btn-primary">
                 <i class="fa-solid fa-plus"></i>
                 <span>@SharedLocalizer["New Assignment"]</span>
             </a>
@@ -32,40 +38,40 @@
     <!-- Summary Bar -->
     <div class="db-ledger-strip" role="region" aria-label="@SharedLocalizer["Semester Summary"]">
         <div class="db-ledger-cell">
-            <span class="db-ledger-cell__label">@SharedLocalizer["Cumulative GPA"]</span>
+            <span class="db-ledger-cell__label">@SharedLocalizer["Enrolled Load"]</span>
             <div class="db-ledger-cell__val-row">
-                <strong class="db-ledger-cell__val">3.74</strong>
-                <span class="db-badge db-badge--good">+0.12</span>
+                <strong class="db-ledger-cell__val">@Model.EnrolledCourses.Count</strong>
+                <span class="db-badge db-badge--good">@Model.TotalCredits CR</span>
             </div>
-            <small class="db-ledger-cell__sub">@SharedLocalizer["Credit Hours Active"]</small>
+            <small class="db-ledger-cell__sub">@Model.TotalCredits @SharedLocalizer["Credit Hours Active"]</small>
         </div>
 
         <div class="db-ledger-cell">
             <span class="db-ledger-cell__label">@SharedLocalizer["Due Next 7 Days"]</span>
             <div class="db-ledger-cell__val-row">
-                <strong class="db-ledger-cell__val" id="dueCountVal">4</strong>
-                <span class="db-badge db-badge--warn">2 Urgent</span>
+                <strong class="db-ledger-cell__val" id="dueCountVal">@Model.PendingTasksCount</strong>
+                <span class="db-badge db-badge--warn">@Model.UrgentTasksCount @SharedLocalizer["Urgent"]</span>
             </div>
-            <small class="db-ledger-cell__sub">@SharedLocalizer["Assignments"] · @SharedLocalizer["Quiz"]</small>
+            <small class="db-ledger-cell__sub">@Model.PendingTasksCount @SharedLocalizer["Pending Tasks"]</small>
         </div>
 
         <div class="db-ledger-cell">
-            <span class="db-ledger-cell__label">@SharedLocalizer["Semester Progress"]</span>
+            <span class="db-ledger-cell__label">@SharedLocalizer["Weekly Goal Progress"]</span>
             <div class="db-ledger-cell__val-row">
-                <strong class="db-ledger-cell__val">64%</strong>
+                <strong class="db-ledger-cell__val">@completionRate%</strong>
             </div>
             <div class="db-mini-progress" aria-hidden="true">
-                <span style="width: 64%;"></span>
+                <span style="width: @completionRate%;"></span>
             </div>
         </div>
 
         <div class="db-ledger-cell">
             <span class="db-ledger-cell__label">@SharedLocalizer["Weekly Study Log"]</span>
             <div class="db-ledger-cell__val-row">
-                <strong class="db-ledger-cell__val">14.5h</strong>
-                <span class="db-badge db-badge--neutral">/ 20h Goal</span>
+                <strong class="db-ledger-cell__val">@($"{Model.WeeklyStudyHours:0.#}h")</strong>
+                <span class="db-badge db-badge--neutral">/ 20h @SharedLocalizer["Goal"]</span>
             </div>
-            <small class="db-ledger-cell__sub">@SharedLocalizer["Day Active Streak"]</small>
+            <small class="db-ledger-cell__sub">@Model.StudyStreakDays @SharedLocalizer["Day Active Streak"]</small>
         </div>
     </div>
 
@@ -86,61 +92,56 @@
                     </a>
                 </div>
 
-                <ul class="db-task-list" id="priorityTaskList">
-                    <li class="db-task-item" data-course-color="var(--sn-course-teal)">
-                        <label class="db-check">
-                            <input type="checkbox" class="db-task-checkbox" />
-                            <span class="db-check__box"><i class="fa-solid fa-check"></i></span>
-                        </label>
-                        <div class="db-task-item__body">
-                            <div class="db-task-item__title">Operating Systems — CPU Scheduling Lab</div>
-                            <div class="db-task-item__meta">
-                                <span class="db-course-tag">
-                                    <i style="background-color: var(--sn-course-teal);"></i> CS302
-                                </span>
-                                <span>·</span>
-                                <span class="db-due-urgent"><i class="fa-regular fa-clock"></i> @SharedLocalizer["Today"], 11:59 PM</span>
-                            </div>
-                        </div>
-                        <span class="db-weight-pill">10%</span>
-                    </li>
+                @if (!Model.PriorityTasks.Any())
+                {
+                    <div class="py-4 text-center" style="color: var(--sn-muted); font-size: 0.88rem;">
+                        <i class="fa-regular fa-circle-check mb-2 d-block fs-4" style="color: var(--sn-primary);"></i>
+                        <span>@SharedLocalizer["No pending tasks yet. Add tasks from your To-Do ledger."]</span>
+                    </div>
+                }
+                else
+                {
+                    <ul class="db-task-list" id="priorityTaskList">
+                        @foreach (var task in Model.PriorityTasks)
+                        {
+                            var dotColor = task.ColorToken.StartsWith("#")
+                                ? task.ColorToken
+                                : $"var({task.ColorToken})";
 
-                    <li class="db-task-item">
-                        <label class="db-check">
-                            <input type="checkbox" class="db-task-checkbox" />
-                            <span class="db-check__box"><i class="fa-solid fa-check"></i></span>
-                        </label>
-                        <div class="db-task-item__body">
-                            <div class="db-task-item__title">Linear Algebra — Eigenvalues Problem Set 4</div>
-                            <div class="db-task-item__meta">
-                                <span class="db-course-tag">
-                                    <i style="background-color: var(--sn-course-lavender);"></i> MATH204
-                                </span>
-                                <span>·</span>
-                                <span>@SharedLocalizer["Tomorrow"], 4:00 PM</span>
-                            </div>
-                        </div>
-                        <span class="db-weight-pill">5%</span>
-                    </li>
+                            var isDueSoon = task.DueDate.HasValue && task.DueDate.Value.Date <= DateTime.Today;
+                            var dueText = task.DueDate.HasValue
+                                ? (task.DueDate.Value.Date == DateTime.Today
+                                    ? SharedLocalizer["Today"].Value
+                                    : (task.DueDate.Value.Date == DateTime.Today.AddDays(1)
+                                        ? SharedLocalizer["Tomorrow"].Value
+                                        : task.DueDate.Value.ToString("ddd, MMM dd")))
+                                : SharedLocalizer["No due date"].Value;
 
-                    <li class="db-task-item">
-                        <label class="db-check">
-                            <input type="checkbox" class="db-task-checkbox" />
-                            <span class="db-check__box"><i class="fa-solid fa-check"></i></span>
-                        </label>
-                        <div class="db-task-item__body">
-                            <div class="db-task-item__title">Database Systems — ER Diagram &amp; Normalization Quiz</div>
-                            <div class="db-task-item__meta">
-                                <span class="db-course-tag">
-                                    <i style="background-color: var(--sn-course-tan);"></i> CS310
-                                </span>
-                                <span>·</span>
-                                <span>@SharedLocalizer["Thursday"], Nov 19</span>
-                            </div>
-                        </div>
-                        <span class="db-weight-pill">8%</span>
-                    </li>
-                </ul>
+                            <li class="db-task-item" data-id="@task.Id" data-course-color="@dotColor">
+                                <label class="db-check">
+                                    <input type="checkbox" class="db-task-checkbox" @(task.IsCompleted ? "checked" : "") />
+                                    <span class="db-check__box"><i class="fa-solid fa-check"></i></span>
+                                </label>
+                                <div class="db-task-item__body">
+                                    <div class="db-task-item__title">@task.Title</div>
+                                    <div class="db-task-item__meta">
+                                        <span class="db-course-tag">
+                                            <i style="background-color: @dotColor;"></i> @task.CourseCode
+                                        </span>
+                                        <span>·</span>
+                                        <span class="@(task.IsUrgent || isDueSoon ? "db-due-urgent" : "")">
+                                            <i class="fa-regular fa-clock"></i> @dueText
+                                        </span>
+                                    </div>
+                                </div>
+                                @if (task.IsUrgent)
+                                {
+                                    <span class="db-weight-pill">@SharedLocalizer["Urgent"]</span>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
             </div>
 
             <!-- Enrolled Courses Grid -->
@@ -151,49 +152,43 @@
                 </a>
             </div>
 
-            <div class="db-courses-grid">
-                <a asp-controller="Courses" asp-action="Index" class="db-course-card">
-                    <div class="db-course-card__stripe" style="background-color: var(--sn-course-teal);"></div>
-                    <div class="db-course-card__top">
-                        <span class="db-course-card__code">CS302 · 3 CR</span>
-                        <span class="db-course-card__grade">92%</span>
-                    </div>
-                    <h3 class="db-course-card__name">Operating Systems</h3>
-                    <p class="db-course-card__next">@SharedLocalizer["Next"]: CPU Scheduling Lab (@SharedLocalizer["Tonight"])</p>
-                    <div class="db-mini-progress">
-                        <span style="width: 78%; background-color: var(--sn-course-teal);"></span>
-                    </div>
-                </a>
+            @if (!Model.EnrolledCourses.Any())
+            {
+                <div class="db-panel text-center py-4" style="color: var(--sn-muted); font-size: 0.88rem;">
+                    <i class="fa-solid fa-book-open mb-2 d-block fs-4" style="color: var(--sn-primary);"></i>
+                    <span>@SharedLocalizer["No active courses yet. Create your first course binder."]</span>
+                </div>
+            }
+            else
+            {
+                <div class="db-courses-grid">
+                    @foreach (var course in Model.EnrolledCourses)
+                    {
+                        var coursePendingTasks = Model.PriorityTasks.Count(t =>
+                            string.Equals(t.CourseCode, course.Code, StringComparison.OrdinalIgnoreCase));
 
-                <a asp-controller="Courses" asp-action="Index" class="db-course-card">
-                    <div class="db-course-card__stripe" style="background-color: var(--sn-course-lavender);"></div>
-                    <div class="db-course-card__top">
-                        <span class="db-course-card__code">MATH204 · 3 CR</span>
-                        <span class="db-course-card__grade">88%</span>
-                    </div>
-                    <h3 class="db-course-card__name">Linear Algebra</h3>
-                    <p class="db-course-card__next">@SharedLocalizer["Next"]: Problem Set 4 (@SharedLocalizer["Tomorrow"])</p>
-                    <div class="db-mini-progress">
-                        <span style="width: 65%; background-color: var(--sn-course-lavender);"></span>
-                    </div>
-                </a>
-
-                <a asp-controller="Courses" asp-action="Index" class="db-course-card">
-                    <div class="db-course-card__stripe" style="background-color: var(--sn-course-tan);"></div>
-                    <div class="db-course-card__top">
-                        <span class="db-course-card__code">CS310 · 4 CR</span>
-                        <span class="db-course-card__grade">95%</span>
-                    </div>
-                    <h3 class="db-course-card__name">Database Systems</h3>
-                    <p class="db-course-card__next">@SharedLocalizer["Next"]: Normalization Quiz (@SharedLocalizer["Wednesday"])</p>
-                    <div class="db-mini-progress">
-                        <span style="width: 84%; background-color: var(--sn-course-tan);"></span>
-                    </div>
-                </a>
-            </div>
+                        <a asp-controller="Courses" asp-action="Index" class="db-course-card">
+                            <div class="db-course-card__stripe" style="background-color: @course.ColorHex;"></div>
+                            <div class="db-course-card__top">
+                                <span class="db-course-card__code">@course.Code · @course.CreditHours CR</span>
+                                <span class="db-course-card__grade">@coursePendingTasks @SharedLocalizer["Tasks"]</span>
+                            </div>
+                            <h3 class="db-course-card__name">@course.Name</h3>
+                            <p class="db-course-card__next">
+                                @(string.IsNullOrWhiteSpace(course.Instructor)
+                                    ? SharedLocalizer["Active Semester Course"].Value
+                                    : course.Instructor)
+                            </p>
+                            <div class="db-mini-progress">
+                                <span style="width: 100%; background-color: @course.ColorHex;"></span>
+                            </div>
+                        </a>
+                    }
+                </div>
+            }
         </div>
 
-        <!-- Right Side: To Do List & Project Milestone -->
+        <!-- Right Side: Today's Schedule & Project Milestone (Kept Empty/Ready for Future Features) -->
         <aside class="db-side-col">
             <div class="db-panel db-panel--tinted">
                 <div class="db-panel__head">
@@ -205,34 +200,17 @@
                 </div>
 
                 <div class="db-timeline">
-                    <div class="db-slot is-done">
-                        <span class="db-slot__time">09:00</span>
-                        <div class="db-slot__card">
-                            <strong>Operating Systems Lecture</strong>
-                            <small>Hall B-12 · @SharedLocalizer["Completed"]</small>
-                        </div>
-                    </div>
-
-                    <div class="db-slot is-now">
-                        <span class="db-slot__time">11:30</span>
-                        <div class="db-slot__card">
-                            <span class="db-now-tag">@SharedLocalizer["UP NEXT"]</span>
-                            <strong>Database Systems Lab</strong>
-                            <small>Lab 3 · Bring SQL Schema</small>
-                        </div>
-                    </div>
-
                     <div class="db-slot">
-                        <span class="db-slot__time">15:00</span>
+                        <span class="db-slot__time">--:--</span>
                         <div class="db-slot__card">
-                            <strong>Deep Work: OS Scheduler</strong>
-                            <small>90 min Focus Block</small>
+                            <strong>@SharedLocalizer["No sessions scheduled today"]</strong>
+                            <small>@SharedLocalizer["Your Study Plan blocks will appear here once configured."]</small>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Active Project Snapshot -->
+            <!-- Active Project Snapshot (Ready for Projects Module) -->
             <div class="db-panel">
                 <div class="db-panel__head">
                     <h2 class="db-panel__title">@SharedLocalizer["Project Milestone"]</h2>
@@ -240,12 +218,12 @@
                 </div>
                 <div class="db-project-box">
                     <span class="db-course-tag">
-                        <i style="background-color: var(--sn-course-tan);"></i> CS310 Capstone
+                        <i style="background-color: var(--sn-primary);"></i> @SharedLocalizer["PROJECTS"]
                     </span>
-                    <strong class="db-project-box__title">University Library Relational Schema</strong>
-                    <p class="db-project-box__desc">3 of 5 milestones completed · Team review due Sunday</p>
+                    <strong class="db-project-box__title">@SharedLocalizer["No active project pinned"]</strong>
+                    <p class="db-project-box__desc">@SharedLocalizer["Track team milestones and deliverables here once Projects is active."]</p>
                     <div class="db-mini-progress">
-                        <span style="width: 60%;"></span>
+                        <span style="width: 0%;"></span>
                     </div>
                 </div>
             </div>
@@ -256,23 +234,32 @@
 @section Scripts {
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            const form = document.getElementById("quickTaskForm");
-            const input = document.getElementById("quickTaskInput");
+            const TOGGLE_TODO_URL = @Html.Raw(Json.Serialize(Url.Action("ToggleTask", "ToDo")));
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
             const list = document.getElementById("priorityTaskList");
             const dueCount = document.getElementById("dueCountVal");
 
-            if (!form || !input || !list) return;
+            if (!list) return;
 
-            function updateCounter() {
-                const unchecked = list.querySelectorAll(".db-task-checkbox:not(:checked)").length;
-                if (dueCount) dueCount.textContent = unchecked;
-            }
+            list.addEventListener("change", async function (e) {
+                if (!e.target.classList.contains("db-task-checkbox")) return;
 
-            list.addEventListener("change", function (e) {
-                if (e.target.classList.contains("db-task-checkbox")) {
-                    e.target.closest(".db-task-item")?.classList.toggle("is-completed", e.target.checked);
-                    updateCounter();
+                const item = e.target.closest(".db-task-item");
+                const id = item?.dataset.id;
+                if (!item || !id) return;
+
+                const isChecked = e.target.checked;
+                item.classList.toggle("is-completed", isChecked);
+
+                if (dueCount) {
+                    const current = parseInt(dueCount.textContent || "0", 10);
+                    dueCount.textContent = Math.max(0, current + (isChecked ? -1 : 1));
                 }
+
+                await fetch(`${TOGGLE_TODO_URL}?id=${id}`, {
+                    method: "POST",
+                    headers: { "RequestVerificationToken": token }
+                });
             });
         });
     </script>
