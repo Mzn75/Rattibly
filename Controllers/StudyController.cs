@@ -8,19 +8,19 @@ using Rattibly.Models;
 namespace Rattibly.Controllers
 {
     [Authorize]
-    public class StudyLogController : Controller
+    public class StudyController : Controller
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<AppUser> _userManager;
 
-        public StudyLogController(ApplicationDbContext context, UserManager<AppUser> userManager)
+        public StudyController(ApplicationDbContext context, UserManager<AppUser> userManager)
         {
             _context = context;
             _userManager = userManager;
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> StudyLog()
         {
             var userId = _userManager.GetUserId(User);
             var sessions = await _context.StudySessions
