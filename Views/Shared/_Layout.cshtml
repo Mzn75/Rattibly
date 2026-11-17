@@ -94,7 +94,7 @@
                 <span class="sn-fab-item__circle"><i class="fa-regular fa-hourglass-half"></i></span>
             </a>
 
-            <a href="/Courses" class="sn-fab-item @(Context.Request.Path == "/Courses" ? "active" : "")">
+            <a href="/Study/Courses" class="sn-fab-item @(Context.Request.Path == "/Study/Courses" ? "active" : "")">
                 <span class="sn-fab-item__label">@SharedLocalizer["Courses"]</span>
                 <span class="sn-fab-item__circle"><i class="fa-solid fa-book"></i></span>
             </a>
@@ -166,7 +166,7 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/Courses" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/Courses" ? "active" : "")">
+                <a href="/Study/Courses" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/Study/Courses" ? "active" : "")">
                     <i class="fa-solid fa-book fa-fw"></i><span>@SharedLocalizer["Courses"]</span>
                 </a>
             </li>
