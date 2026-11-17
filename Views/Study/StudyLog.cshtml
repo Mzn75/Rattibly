@@ -57,10 +57,10 @@
                         @SharedLocalizer["Stopwatch"]
                     </button>
                     <button type="button" class="sl-mode-btn" data-mode="pomodoro" data-mins="25">
-                        25m Focus
+                        25m @SharedLocalizer["Focus"]
                     </button>
                     <button type="button" class="sl-mode-btn" data-mode="deep" data-mins="50">
-                        50m Deep
+                        50m @SharedLocalizer["Deep"]
                     </button>
                 </div>
 
@@ -82,7 +82,7 @@
             <div class="sl-controls" id="timerControls">
                 <button type="button" class="sn-btn sl-btn-start" id="btnStartPause">
                     <i class="fa-solid fa-play"></i>
-                    <span id="btnStartPauseLabel">@SharedLocalizer["Start Session"]</span>
+                    <span id="btnStartPauseLabel">@SharedLocalizer["Start"]</span>
                 </button>
 
                 <button type="button" class="sn-btn sl-btn-finish" id="btnFinishSession" disabled>
@@ -99,7 +99,7 @@
             <form class="sl-log-drawer" id="logSessionForm" hidden>
                 <div class="sl-log-drawer__head">
                     <div>
-                        <span class="sl-eyebrow mb-0">SESSION COMPLETE</span>
+                        <span class="sl-eyebrow mb-0">@SharedLocalizer["SESSION COMPLETE"]</span>
                         <h2 class="sl-log-drawer__title">@SharedLocalizer["Which subject did you study?"]</h2>
                     </div>
                     <span class="sl-duration-chip" id="loggedDurationChip">25 min</span>
@@ -150,7 +150,7 @@
             <div class="sl-history-card__head">
                 <div>
                     <h2 class="sl-history-card__title">@SharedLocalizer["Recorded Sessions"]</h2>
-                    <span class="sl-history-card__sub">@SharedLocalizer["Your verified study ledger"]</span>
+                    <span class="sl-history-card__sub">@SharedLocalizer["Your verified study log"]</span>
                 </div>
                 <span class="sl-ref-tag">LOG // @DateTime.Now.Year</span>
             </div>
@@ -158,7 +158,7 @@
             <div class="sl-empty-state" id="emptyLogState" @(Model.Any() ? "hidden" : "")>
                 <i class="fa-regular fa-hourglass-half"></i>
                 <strong>@SharedLocalizer["No sessions recorded yet"]</strong>
-                <p>@SharedLocalizer["Complete your first timed session on the left to build your study log."]</p>
+                <p>@SharedLocalizer["Complete your first session to build your study log."]</p>
             </div>
 
             <ul class="sl-session-list" id="sessionList">
@@ -194,13 +194,27 @@
             "use strict";
 
             const STORAGE_KEY = "rattibly_active_study_timer_v1";
+            const LOG_SESSION_URL = @Html.Raw(Json.Serialize(Url.Action("LogSession")));
+            const DELETE_SESSION_URL = @Html.Raw(Json.Serialize(Url.Action("DeleteSession")));
             const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+            const i18n = {
+                inSession: @Html.Raw(Json.Serialize(SharedLocalizer["In Session"].Value)),
+                pause: @Html.Raw(Json.Serialize(SharedLocalizer["Pause"].Value)),
+                paused: @Html.Raw(Json.Serialize(SharedLocalizer["Paused"].Value)),
+                resume: @Html.Raw(Json.Serialize(SharedLocalizer["Resume"].Value)),
+                ready: @Html.Raw(Json.Serialize(SharedLocalizer["Ready"].Value)),
+                modeSwitch: @Html.Raw(Json.Serialize(SharedLocalizer["Switch timer mode and reset current clock?"].Value)),
+                startSession: @Html.Raw(Json.Serialize(SharedLocalizer["Start Session"].Value)),
+                subjectRequired: @Html.Raw(Json.Serialize(SharedLocalizer["Please enter the subject you studied."].Value)),
+                sessionSaveFailed: @Html.Raw(Json.Serialize(SharedLocalizer["Could not save session. Please try again."].Value)),
+                networkError: @Html.Raw(Json.Serialize(SharedLocalizer["Network error while saving session."].Value))
+                    };
 
             const timerCard = document.getElementById("timerCard");
             const clockDisplay = document.getElementById("clockDisplay");
             const statusText = document.getElementById("timerStatusText");
             const btnStartPause = document.getElementById("btnStartPause");
-            const btnStartPauseLabel = document.getElementById("btnStartPauseLabel");
             const btnFinish = document.getElementById("btnFinishSession");
             const btnReset = document.getElementById("btnResetTimer");
 
@@ -268,20 +282,19 @@
                 timerCard.dataset.state = isRunning ? "running" : (currentElapsed > 0 ? "paused" : "idle");
 
                 if (isRunning) {
-                    statusText.textContent = "In Session";
-                    btnStartPause.innerHTML = '<i class="fa-solid fa-pause"></i><span>Pause</span>';
+                    statusText.textContent = i18n.inSession;
+                    btnStartPause.innerHTML = `<i class="fa-solid fa-pause"></i><span>${i18n.pause}</span>`;
                 } else if (currentElapsed > 0) {
-                    statusText.textContent = "Paused";
-                    btnStartPause.innerHTML = '<i class="fa-solid fa-play"></i><span>Resume</span>';
+                    statusText.textContent = i18n.paused;
+                    btnStartPause.innerHTML = `<i class="fa-solid fa-play"></i><span>${i18n.resume}</span>`;
                 } else {
-                    statusText.textContent = "Ready";
-                    btnStartPause.innerHTML = '<i class="fa-solid fa-play"></i><span>Start Session</span>';
+                    statusText.textContent = i18n.ready;
+                    btnStartPause.innerHTML = `<i class="fa-solid fa-play"></i><span>${i18n.startSession}</span>`;
                 }
 
-                btnFinish.disabled = currentElapsed < 10; // Enable Finish after 10s (rounds to min 1m)
+                btnFinish.disabled = currentElapsed < 10;
                 btnReset.disabled = currentElapsed === 0 && !isRunning;
 
-                // Auto-complete countdown presets
                 if (isRunning && targetSeconds > 0 && currentElapsed >= targetSeconds) {
                     pauseTimer();
                     elapsedSeconds = targetSeconds;
@@ -325,10 +338,9 @@
                 subjectInput.focus();
             }
 
-            // Mode switching
             document.querySelectorAll(".sl-mode-btn").forEach(btn => {
                 btn.addEventListener("click", function () {
-                    if (getCurrentElapsed() > 0 && !confirm("Switch timer mode and reset current clock?")) return;
+                    if (getCurrentElapsed() > 0 && !confirm(i18n.modeSwitch)) return;
                     document.querySelectorAll(".sl-mode-btn").forEach(b => b.classList.remove("is-active"));
                     this.classList.add("is-active");
                     mode = this.dataset.mode;
@@ -350,7 +362,6 @@
                 startTimer();
             });
 
-            // Save finished study session to SQL Server
             logForm.addEventListener("submit", async function (e) {
                 e.preventDefault();
                 logErrorMsg.hidden = true;
@@ -359,7 +370,7 @@
                 const topicNotes = notesInput.value.trim();
 
                 if (!subjectName) {
-                    logErrorMsg.textContent = "Please enter the subject you studied.";
+                    logErrorMsg.textContent = i18n.subjectRequired;
                     logErrorMsg.hidden = false;
                     return;
                 }
@@ -367,7 +378,7 @@
                 btnSaveRecord.disabled = true;
 
                 try {
-                    const res = await fetch("/StudyLog/LogSession", {
+                    const res = await fetch(LOG_SESSION_URL, {
                         method: "POST",
                         headers: {
                             "Content-Type": "application/json",
@@ -382,13 +393,12 @@
 
                     const data = await res.json();
                     if (!res.ok || !data.success) {
-                        logErrorMsg.textContent = data.message || "Could not save session.";
+                        logErrorMsg.textContent = data.message || i18n.sessionSaveFailed;
                         logErrorMsg.hidden = false;
                         btnSaveRecord.disabled = false;
                         return;
                     }
 
-                    // Prepend new item to Recorded Sessions ledger
                     emptyState.hidden = true;
                     const li = document.createElement("li");
                     li.className = "sl-session-item is-new";
@@ -415,7 +425,6 @@
                     li.querySelector(".js-notes").textContent = data.topicNotes;
                     sessionList.prepend(li);
 
-                    // Update top telemetry pills
                     todayMins += data.durationMinutes;
                     weekMins += data.durationMinutes;
                     totalCount += 1;
@@ -423,28 +432,25 @@
                     statWeekVal.textContent = formatHoursMins(weekMins);
                     statCountVal.textContent = totalCount;
 
-                    // Reset timer for next session
                     subjectInput.value = "";
                     notesInput.value = "";
                     btnSaveRecord.disabled = false;
                     resetTimer();
                 } catch {
-                    logErrorMsg.textContent = "Network error while saving session.";
+                    logErrorMsg.textContent = i18n.networkError;
                     logErrorMsg.hidden = false;
                     btnSaveRecord.disabled = false;
                 }
             });
 
-            // Delete a logged session
             sessionList.addEventListener("click", async function (e) {
                 const delBtn = e.target.closest(".sl-del-btn");
                 if (!delBtn) return;
 
                 const id = delBtn.dataset.id;
                 const row = delBtn.closest(".sl-session-item");
-                const mins = parseInt(row?.dataset.mins || "0", 10);
 
-                const res = await fetch(`/StudyLog/DeleteSession?id=${id}`, {
+                const res = await fetch(`${DELETE_SESSION_URL}?id=${id}`, {
                     method: "POST",
                     headers: { "RequestVerificationToken": token }
                 });
@@ -457,7 +463,6 @@
                 }
             });
 
-            // Restore running timer if user refreshed page mid-study
             try {
                 const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
                 if (saved) {

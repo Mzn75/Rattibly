@@ -510,4 +510,88 @@
   <data name="Study Log" xml:space="preserve">
     <value>Study Log</value>
   </data>
+  <data name="Last 7 Days" xml:space="preserve">
+    <value>Last 7 Days</value>
+  </data>
+  <data name="Logged Sessions" xml:space="preserve">
+    <value>Logged Sessions</value>
+  </data>
+  <data name="Stopwatch" xml:space="preserve">
+    <value>Stopwatch</value>
+  </data>
+  <data name="Focus" xml:space="preserve">
+    <value>Focus</value>
+  </data>
+  <data name="Deep" xml:space="preserve">
+    <value>Deep</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="Start the timer when you begin studying. Finish to record your subject." xml:space="preserve">
+    <value>Start the timer when you begin studying. Finish to record your subject.</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Finish &amp; Log" xml:space="preserve">
+    <value>Finish &amp; Log</value>
+  </data>
+  <data name="Reset Timer" xml:space="preserve">
+    <value>Reset Timer</value>
+  </data>
+  <data name="SESSION COMPLETE" xml:space="preserve">
+    <value>SESSION COMPLETE</value>
+  </data>
+  <data name="Which subject did you study?" xml:space="preserve">
+    <value>Which subject did you study?</value>
+  </data>
+  <data name="Subject Name" xml:space="preserve">
+    <value>Subject Name</value>
+  </data>
+  <data name="Topic / Notes" xml:space="preserve">
+    <value>Topic / Notes</value>
+  </data>
+  <data name="Recorded Sessions" xml:space="preserve">
+    <value>Recorded Sessions</value>
+  </data>
+  <data name="Your verified study log" xml:space="preserve">
+    <value>Your verified study log</value>
+  </data>
+  <data name="No sessions recorded yet" xml:space="preserve">
+    <value>No sessions recorded yet</value>
+  </data>
+  <data name="Complete your first session to build your study log." xml:space="preserve">
+    <value>Complete your first session to build your study log.</value>
+  </data>
+  <data name="Focused Study Session" xml:space="preserve">
+    <value>Focused Study Session</value>
+  </data>
+  <data name="Delete entry" xml:space="preserve">
+    <value>Delete entry</value>
+  </data>
+  <data name="In Session" xml:space="preserve">
+    <value>In Session</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Paused" xml:space="preserve">
+    <value>Paused</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="Switch timer mode and reset current clock?" xml:space="preserve">
+    <value>Switch timer mode and reset current clock?</value>
+  </data>
+  <data name="Please enter the subject you studied." xml:space="preserve">
+    <value>Please enter the subject you studied.</value>
+  </data>
+  <data name="Could not save session. Please try again." xml:space="preserve">
+    <value>Could not save session. Please try again.</value>
+  </data>
+  <data name="Network error while saving session." xml:space="preserve">
+    <value>Network error while saving session.</value>
+  </data>
 </root>

@@ -268,7 +268,7 @@
     <value>علوم الحاسب وتكنولوجيا المعلومات</value>
   </data>
   <data name="Ready For Your Courses" xml:space="preserve">
-    <value>جاهز لكورساتك</value>
+    <value>مستعد لكورساتك</value>
   </data>
   <data name="Student Identity" xml:space="preserve">
     <value>هوية الطالب</value>
@@ -509,5 +509,89 @@
   </data>
   <data name="Study Log" xml:space="preserve">
     <value>سجل الدراسة</value>
+  </data>
+  <data name="Last 7 Days" xml:space="preserve">
+    <value>أخر 7 أيام</value>
+  </data>
+  <data name="Logged Sessions" xml:space="preserve">
+    <value>الجلسات المسجلة</value>
+  </data>
+  <data name="Stopwatch" xml:space="preserve">
+    <value>ساعة الإيقاف</value>
+  </data>
+  <data name="Focus" xml:space="preserve">
+    <value>تركيز</value>
+  </data>
+  <data name="Deep" xml:space="preserve">
+    <value>عميق</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>مستعد</value>
+  </data>
+  <data name="Start the timer when you begin studying. Finish to record your subject." xml:space="preserve">
+    <value>إبدأ المؤقت عندما تبدأ الدراسة وأوقفه عند الإنتهاء لتسجيل المادة الدراسية.</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>إبدأ</value>
+  </data>
+  <data name="Finish &amp; Log" xml:space="preserve">
+    <value>إنهاء وتسجيل</value>
+  </data>
+  <data name="Reset Timer" xml:space="preserve">
+    <value>إعادة ضبط المؤقت</value>
+  </data>
+  <data name="SESSION COMPLETE" xml:space="preserve">
+    <value>جلسة مكتملة</value>
+  </data>
+  <data name="Which subject did you study?" xml:space="preserve">
+    <value>أي مادة درست؟</value>
+  </data>
+  <data name="Subject Name" xml:space="preserve">
+    <value>اسم المادة الدراسية</value>
+  </data>
+  <data name="Topic / Notes" xml:space="preserve">
+    <value>الموضوع / ملاحظات</value>
+  </data>
+  <data name="Recorded Sessions" xml:space="preserve">
+    <value>الجلسات المسجلة</value>
+  </data>
+  <data name="Your verified study log" xml:space="preserve">
+    <value>سجل دراستك الموثوق</value>
+  </data>
+  <data name="No sessions recorded yet" xml:space="preserve">
+    <value>لا يوجد جلسات مسجلة بعد</value>
+  </data>
+  <data name="Complete your first session to build your study log." xml:space="preserve">
+    <value>أكمل جلستك الدراسية الأولى لتبني سجلك الدراسي.</value>
+  </data>
+  <data name="Focused Study Session" xml:space="preserve">
+    <value>جلسة دراسية مع تركيز</value>
+  </data>
+  <data name="Delete entry" xml:space="preserve">
+    <value>حذف المدخلات</value>
+  </data>
+  <data name="In Session" xml:space="preserve">
+    <value>في جلسة</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>إيقاف مؤقتًا</value>
+  </data>
+  <data name="Paused" xml:space="preserve">
+    <value>متوقف مؤقتًا</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>استئناف</value>
+  </data>
+  <data name="Switch timer mode and reset current clock?" xml:space="preserve">
+    <value>تغيير وضع المؤقت وإعادة ضبط المؤقت الحالي؟</value>
+  </data>
+  <data name="Please enter the subject you studied." xml:space="preserve">
+    <value>يرجي إدخال اسم المادة التي درستها.</value>
+  </data>
+  <data name="Could not save session. Please try again." xml:space="preserve">
+    <value>لم يتم حفظ الجلسة, يرجي المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Network error while saving session." xml:space="preserve">
+    <value>خطأ في الشبكة أثناء حفظ الجلسة.</value>
   </data>
 </root>
