@@ -72,30 +72,75 @@
 </head>
 <body class="d-flex min-vh-100 app-body">
 
-    <!-- Mobile Bottom Navigation Bar (Visible only on small screens) -->
-    <nav class="sidebar d-flex d-md-none justify-content-around align-items-center px-2">
-        <a href="Home/Index" class="mobile-nav-item @(Context.Request.Path == "/Dashboard" ? "active" : "")">
-            <i class="fa-solid fa-gauge-high"></i>
-            <span>@SharedLocalizer["Dashboard"]</span>
-        </a>
-        <a href="/Courses" class="mobile-nav-item @(Context.Request.Path == "/Courses" ? "active" : "")">
-            <i class="fa-solid fa-book"></i>
-            <span>@SharedLocalizer["Courses"]</span>
-        </a>
-        <a href="/Assignments" class="mobile-nav-item @(Context.Request.Path == "/Assignments" ? "active" : "")">
-            <i class="fa-regular fa-clipboard"></i>
-            <span>@SharedLocalizer["Assignments"]</span>
-        </a>
-        <a href="/ToDo" class="mobile-nav-item @(Context.Request.Path == "/ToDo" ? "active" : "")">
-            <i class="fa-solid fa-list-check"></i>
-            <span>@SharedLocalizer["To Do"]</span>
-        </a>
-        <!-- More Button triggers the slide-in drawer -->
-        <button class="mobile-nav-item border-0 bg-transparent" type="button" data-bs-toggle="offcanvas" data-bs-target="#moreMenuDrawer">
-            <i class="fa-solid fa-bars"></i>
-            <span>@SharedLocalizer["More"]</span>
+    <!-- Mobile Floating Speed-Dial Navigation (Visible only below 768px) -->
+    <div class="sn-fab-nav d-md-none" id="snFabNav">
+        <!-- Backdrop dim when expanded -->
+        <div class="sn-fab-backdrop" id="snFabBackdrop" aria-hidden="true"></div>
+
+        <!-- Vertical Column of Circle Buttons -->
+        <nav class="sn-fab-stack" id="snFabStack" aria-label="@SharedLocalizer["Mobile Navigation"]" aria-hidden="true">
+            <a href="/Home/Index" class="sn-fab-item @(Context.Request.Path == "/Home/Index" || Context.Request.Path == "/" ? "active" : "")">
+                <span class="sn-fab-item__label">@SharedLocalizer["Dashboard"]</span>
+                <span class="sn-fab-item__circle"><i class="fa-solid fa-gauge-high"></i></span>
+            </a>
+
+            <a href="/ToDo" class="sn-fab-item @(Context.Request.Path == "/ToDo" ? "active" : "")">
+                <span class="sn-fab-item__label">@SharedLocalizer["To Do"]</span>
+                <span class="sn-fab-item__circle"><i class="fa-solid fa-list-check"></i></span>
+            </a>
+
+            <a href="/Study/StudyLog" class="sn-fab-item @(Context.Request.Path == "/Study/StudyLog" ? "active" : "")">
+                <span class="sn-fab-item__label">@SharedLocalizer["Study Log"]</span>
+                <span class="sn-fab-item__circle"><i class="fa-regular fa-hourglass-half"></i></span>
+            </a>
+
+            <a href="/Courses" class="sn-fab-item @(Context.Request.Path == "/Courses" ? "active" : "")">
+                <span class="sn-fab-item__label">@SharedLocalizer["Courses"]</span>
+                <span class="sn-fab-item__circle"><i class="fa-solid fa-book"></i></span>
+            </a>
+
+            <a href="/Assignments" class="sn-fab-item @(Context.Request.Path == "/Assignments" ? "active" : "")">
+                <span class="sn-fab-item__label">@SharedLocalizer["Assignments"]</span>
+                <span class="sn-fab-item__circle"><i class="fa-regular fa-clipboard"></i></span>
+            </a>
+
+            <a href="/Projects" class="sn-fab-item @(Context.Request.Path == "/Projects" ? "active" : "")">
+                <span class="sn-fab-item__label">@SharedLocalizer["Projects"]</span>
+                <span class="sn-fab-item__circle"><i class="fa-solid fa-folder"></i></span>
+            </a>
+
+            <a href="/StudyPlan" class="sn-fab-item @(Context.Request.Path == "/StudyPlan" ? "active" : "")">
+                <span class="sn-fab-item__label">@SharedLocalizer["Study Plan"]</span>
+                <span class="sn-fab-item__circle"><i class="fa-solid fa-calendar"></i></span>
+            </a>
+
+            <a href="/Grades" class="sn-fab-item @(Context.Request.Path == "/Grades" ? "active" : "")">
+                <span class="sn-fab-item__label">@SharedLocalizer["Grades"]</span>
+                <span class="sn-fab-item__circle"><i class="fa-solid fa-award"></i></span>
+            </a>
+
+            <a href="/Profile" class="sn-fab-item @(Context.Request.Path == "/Profile" ? "active" : "")">
+                <span class="sn-fab-item__label">@SharedLocalizer["Profile"]</span>
+                <span class="sn-fab-item__circle"><i class="fa-solid fa-circle-user"></i></span>
+            </a>
+
+            <a href="/Settings" class="sn-fab-item @(Context.Request.Path == "/Settings" ? "active" : "")">
+                <span class="sn-fab-item__label">@SharedLocalizer["Settings"]</span>
+                <span class="sn-fab-item__circle"><i class="fa-solid fa-gear"></i></span>
+            </a>
+        </nav>
+
+        <!-- Primary Floating Menu Trigger Button -->
+        <button type="button"
+                class="sn-fab-trigger"
+                id="snFabTrigger"
+                aria-expanded="false"
+                aria-controls="snFabStack"
+                aria-label="@SharedLocalizer["Open Navigation Menu"]">
+            <i class="fa-solid fa-bars sn-fab-trigger__icon--open"></i>
+            <i class="fa-solid fa-xmark sn-fab-trigger__icon--close"></i>
         </button>
-    </nav>
+    </div>
 
     <!-- Sidebar -->
     <nav class="d-none d-md-flex flex-column p-3 border-end sidebar">
@@ -106,95 +151,57 @@
 
         <ul class="nav nav-pills flex-column mb-auto gap-2">
             <li class="nav-item">
-                <a href="Home/Index" class="nav-link active d-flex align-items-center gap-3 sidebar-link">
+                <a href="/Home/Index" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/Home/Index" ? "active" : "")">
                     <i class="fa-solid fa-gauge-high fa-fw"></i><span>@SharedLocalizer["Dashboard"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/ToDo" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                <a href="/ToDo" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/ToDo" ? "active" : "")">
                     <i class="fa-solid fa-list-check fa-fw"></i><span>@SharedLocalizer["To Do"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/Courses" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                <a href="/Study/StudyLog" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/Study/StudyLog" ? "active" : "")">
+                    <i class="fa-regular fa-hourglass-half fa-fw"></i><span>@SharedLocalizer["Study Log"]</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="/Courses" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/Courses" ? "active" : "")">
                     <i class="fa-solid fa-book fa-fw"></i><span>@SharedLocalizer["Courses"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/Assignments" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                <a href="/Assignments" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/Assignments" ? "active" : "")">
                     <i class="fa-regular fa-clipboard fa-fw"></i><span>@SharedLocalizer["Assignments"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/Projects" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                <a href="/Projects" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/Projects" ? "active" : "")">
                     <i class="fa-solid fa-folder fa-fw"></i><span>@SharedLocalizer["Projects"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/StudyPlan" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                <a href="/StudyPlan" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/StudyPlan" ? "active" : "")">
                     <i class="fa-solid fa-calendar fa-fw"></i><span>@SharedLocalizer["Study Plan"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/Grades" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                <a href="/Grades" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/Grades" ? "active" : "")">
                     <i class="fa-solid fa-award fa-fw"></i><span>@SharedLocalizer["Grades"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/Profile" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                <a href="/Profile" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/Profile" ? "active" : "")">
                     <i class="fa-solid fa-circle-user fa-fw"></i><span>@SharedLocalizer["Profile"]</span>
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/Settings" class="nav-link d-flex align-items-center gap-3 sidebar-link">
+                <a href="/Settings" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/Settings" ? "active" : "")">
                     <i class="fa-solid fa-gear fa-fw"></i><span>@SharedLocalizer["Settings"]</span>
                 </a>
             </li>
         </ul>
     </nav>  
-
-    <!-- Slide-in "More" Drawer for Mobile -->
-    <div class="offcanvas offcanvas-bottom rounded-top-4 p-3 more" tabindex="-1" id="moreMenuDrawer" aria-labelledby="moreMenuLabel">
-        <div class="offcanvas-header border-bottom border-secondary border-opacity-10 pb-2">
-            <img src="~/favicon-32x32.png" alt="Rattibly Logo" class="me-2" />
-            <h5 class="offcanvas-title fw-bold" id="moreMenuLabel">@SharedLocalizer["More"]</h5>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-        </div>
-        <div class="offcanvas-body">
-            <div class="row row-cols-3 g-4 pt-2">
-                <div class="col">
-                    <a href="/Projects" class="text-decoration-none text-reset d-flex flex-column align-items-center text-center">
-                        <i class="fa-solid fa-folder fs-1 mb-2"></i>
-                        <span class="small">@SharedLocalizer["Projects"]</span>
-                    </a>
-                </div>
-                <div class="col">
-                    <a href="/StudyPlan" class="text-decoration-none text-reset d-flex flex-column align-items-center text-center">
-                        <i class="fa-solid fa-calendar fs-1 mb-2"></i>
-                        <span class="small">@SharedLocalizer["Study Plan"]</span>
-                    </a>
-                </div>
-                <div class="col">
-                    <a href="/Grades" class="text-decoration-none text-reset d-flex flex-column align-items-center text-center">
-                        <i class="fa-solid fa-award fs-1 mb-2"></i>
-                        <span class="small">@SharedLocalizer["Grades"]</span>
-                    </a>
-                </div>
-                <div class="col">
-                    <a href="/Profile" class="text-decoration-none text-reset d-flex flex-column align-items-center text-center">
-                        <i class="fa-solid fa-circle-user fs-1 mb-2"></i>
-                        <span class="small">@SharedLocalizer["Profile"]</span>
-                    </a>
-                </div>
-                <div class="col">
-                    <a href="/Settings" class="text-decoration-none text-reset d-flex flex-column align-items-center text-center">
-                        <i class="fa-solid fa-gear fs-1 mb-2"></i>
-                        <span class="small">@SharedLocalizer["Settings"]</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
 
     <div class="d-flex flex-column flex-grow-1">
 
@@ -268,6 +275,34 @@
     </div>
     
     <!-- Scripts    -->
+    <script>
+        (function () {
+            const fabNav = document.getElementById("snFabNav");
+            const trigger = document.getElementById("snFabTrigger");
+            const backdrop = document.getElementById("snFabBackdrop");
+            const stack = document.getElementById("snFabStack");
+
+            if (!fabNav || !trigger) return;
+
+            function setOpen(open) {
+                fabNav.classList.toggle("is-open", open);
+                trigger.setAttribute("aria-expanded", String(open));
+                stack?.setAttribute("aria-hidden", String(!open));
+            }
+
+            trigger.addEventListener("click", () => {
+                setOpen(!fabNav.classList.contains("is-open"));
+            });
+
+            backdrop?.addEventListener("click", () => setOpen(false));
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && fabNav.classList.contains("is-open")) {
+                    setOpen(false);
+                }
+            });
+        })();
+    </script>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
