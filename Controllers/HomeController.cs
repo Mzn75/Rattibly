@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Rattibly.Models;
@@ -5,6 +6,7 @@ using System.Diagnostics;
 
 namespace Rattibly.Controllers
 {
+    [Authorize]
     public class HomeController : Controller
     {
         [Route("Home/NotFound404")]
