@@ -12,6 +12,7 @@ namespace Rattibly.Data
 
         public DbSet<StudySession> StudySessions { get; set; }
         public DbSet<TodoItem> TodoItems { get; set; }
+        public DbSet<Course> Courses { get; set; }
 
     }
 }
