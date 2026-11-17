@@ -1,0 +1,501 @@
+﻿@using Rattibly
+@using Rattibly.Models
+@using Microsoft.Extensions.Localization
+@model List<TodoItem>
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewData["Title"] = SharedLocalizer["To Do"];
+    var todayLabel = DateTime.Now.ToString("dddd, MMM dd");
+    var pendingCount = Model.Count(t => !t.IsCompleted);
+    var urgentCount = Model.Count(t => !t.IsCompleted && t.IsUrgent);
+    var doneCount = Model.Count(t => t.IsCompleted);
+}
+
+<link rel="stylesheet" href="~/css/todo.css" asp-append-version="true" />
+
+<section class="td-shell">
+    @Html.AntiForgeryToken()
+
+    <!-- Header -->
+    <header class="td-header">
+        <div>
+            <span class="td-eyebrow">TASK LEDGER // @todayLabel.ToUpperInvariant()</span>
+            <h1 class="td-title">@SharedLocalizer["To Do"]</h1>
+        </div>
+
+        <div class="td-header__right">
+            <div class="td-telemetry">
+                <div class="td-stat-cell">
+                    <span>@SharedLocalizer["Pending"]</span>
+                    <strong id="tdPendingCount">@pendingCount</strong>
+                </div>
+                <div class="td-stat-cell">
+                    <span>@SharedLocalizer["Urgent"]</span>
+                    <strong id="tdUrgentCount" class="is-urgent">@urgentCount</strong>
+                </div>
+                <div class="td-stat-cell">
+                    <span>@SharedLocalizer["Completed"]</span>
+                    <strong id="tdDoneCount">@doneCount</strong>
+                </div>
+            </div>
+
+            <button type="button" class="sn-btn td-open-modal-btn" id="tdOpenModalBtn">
+                <i class="fa-solid fa-plus"></i>
+                <span>@SharedLocalizer["New Task"]</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Filter & Search Toolbar -->
+    <div class="td-toolbar">
+        <div class="td-filter-tabs" role="tablist">
+            <button type="button" class="td-filter-btn is-active" data-filter="all">
+                @SharedLocalizer["All Tasks"]
+            </button>
+            <button type="button" class="td-filter-btn" data-filter="pending">
+                @SharedLocalizer["Active"]
+            </button>
+            <button type="button" class="td-filter-btn" data-filter="urgent">
+                @SharedLocalizer["Urgent"]
+            </button>
+            <button type="button" class="td-filter-btn" data-filter="completed">
+                @SharedLocalizer["Completed"]
+            </button>
+        </div>
+
+        <div class="td-toolbar__right">
+            <div class="td-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="tdSearchInput" placeholder="@SharedLocalizer["Filter tasks..."]" />
+            </div>
+
+            <button type="button" class="td-clear-btn" id="tdClearCompletedBtn">
+                <i class="fa-solid fa-broom"></i>
+                <span>@SharedLocalizer["Clear Completed"]</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Task Ledger List -->
+    <div class="td-ledger-panel">
+        <div class="td-empty-state" id="tdEmptyState" @(Model.Any() ? "hidden" : "")>
+            <i class="fa-regular fa-circle-check"></i>
+            <strong>@SharedLocalizer["Nothing matching this view"]</strong>
+            <p>@SharedLocalizer["Click \"New Task\" above or switch your active filter."]</p>
+        </div>
+
+        <ul class="td-list" id="tdTaskList">
+            @foreach (var item in Model)
+            {
+                var isDueToday = item.DueDate.HasValue && item.DueDate.Value.Date <= DateTime.Today;
+                var dueLabel = item.DueDate.HasValue
+                    ? (item.DueDate.Value.Date == DateTime.Today ? SharedLocalizer["Today"].Value : item.DueDate.Value.ToString("MMM dd"))
+                    : SharedLocalizer["No due date"].Value;
+
+                <li class="td-item @(item.IsCompleted ? "is-completed" : "")"
+                    data-id="@item.Id"
+                    data-status="@(item.IsCompleted ? "completed" : "pending")"
+                    data-priority="@(item.IsUrgent ? "urgent" : "normal")">
+
+                    <label class="td-check">
+                        <input type="checkbox" class="td-checkbox" @(item.IsCompleted ? "checked" : "") />
+                        <span class="td-check__box"><i class="fa-solid fa-check"></i></span>
+                    </label>
+
+                    <div class="td-item__body">
+                        <div class="td-item__title">@item.Title</div>
+                        <div class="td-item__meta">
+                            <span class="td-course-pill">
+                                <i style="background-color: var(@item.ColorToken);"></i> @item.CourseCode
+                            </span>
+                            <span>·</span>
+                            <span class="td-due-tag @(item.IsUrgent || isDueToday ? "is-urgent" : "")">
+                                <i class="fa-regular fa-calendar"></i> @dueLabel
+                            </span>
+                        </div>
+                    </div>
+
+                    <span class="td-priority-badge @(item.IsUrgent ? "is-urgent" : "")">
+                        @(item.IsCompleted ? SharedLocalizer["Done"] : (item.IsUrgent ? SharedLocalizer["Urgent"] : SharedLocalizer["Normal"]))
+                    </span>
+
+                    <button type="button" class="td-del-btn" title="@SharedLocalizer["Delete task"]">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+<!-- ======================================================================
+     BIG TASK COMPOSER MODAL POPUP
+     ====================================================================== -->
+<div class="td-modal-overlay" id="tdModalOverlay" hidden aria-hidden="true">
+    <div class="td-modal" role="dialog" aria-modal="true" aria-labelledby="tdModalTitle">
+        <div class="td-modal__head">
+            <div>
+                <span class="td-eyebrow mb-1">NEW ENTRY // TASK LEDGER</span>
+                <h2 class="td-modal__title" id="tdModalTitle">@SharedLocalizer["Create New Task"]</h2>
+            </div>
+            <button type="button" class="td-modal__close" id="tdCloseModalBtn" aria-label="@SharedLocalizer["Close"]">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="tdModalForm" class="td-modal__body" autocomplete="off">
+            <!-- Task Title -->
+            <div class="td-field">
+                <label class="td-label" for="tdModalTaskTitle">@SharedLocalizer["What needs to get done?"]</label>
+                <input type="text"
+                       id="tdModalTaskTitle"
+                       class="td-input td-input--lg"
+                       placeholder="@SharedLocalizer["e.g. Solve Chapter 5 Deadlock Problems or Revise Lecture 4..."]"
+                       maxlength="200"
+                       required />
+            </div>
+
+            <!-- Course Binder Picker -->
+            <div class="td-field">
+                <span class="td-label">@SharedLocalizer["Course Binder"]</span>
+                <div class="td-course-chips" id="tdCourseChips">
+                    <button type="button" class="td-chip is-selected" data-code="General" data-color="--sn-primary">
+                        <i style="background-color: var(--sn-primary);"></i> General
+                    </button>
+                    <button type="button" class="td-chip" data-code="CS302" data-color="--sn-course-teal">
+                        <i style="background-color: var(--sn-course-teal);"></i> CS302 · OS
+                    </button>
+                    <button type="button" class="td-chip" data-code="MATH204" data-color="--sn-course-lavender">
+                        <i style="background-color: var(--sn-course-lavender);"></i> MATH204 · Linear Alg
+                    </button>
+                    <button type="button" class="td-chip" data-code="CS310" data-color="--sn-course-tan">
+                        <i style="background-color: var(--sn-course-tan);"></i> CS310 · Databases
+                    </button>
+                </div>
+            </div>
+
+            <!-- Two-Column Row: Priority & Due Date -->
+            <div class="td-field-row">
+                <div class="td-field">
+                    <span class="td-label">@SharedLocalizer["Priority Level"]</span>
+                    <div class="td-priority-toggle" id="tdPriorityToggle">
+                        <button type="button" class="td-prio-opt is-selected" data-urgent="false">
+                            <i class="fa-regular fa-flag"></i>
+                            <span>@SharedLocalizer["Normal"]</span>
+                        </button>
+                        <button type="button" class="td-prio-opt" data-urgent="true">
+                            <i class="fa-solid fa-fire"></i>
+                            <span>@SharedLocalizer["Urgent"]</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="td-field">
+                    <label class="td-label" for="tdModalDueDate">
+                        @SharedLocalizer["Target Due Date"] <span>(@SharedLocalizer["Optional"])</span>
+                    </label>
+                    <input type="date" id="tdModalDueDate" class="td-input" />
+                </div>
+            </div>
+
+            <div class="td-modal__error" id="tdModalError" hidden></div>
+
+            <div class="td-modal__foot">
+                <button type="button" class="sn-btn td-btn-cancel" id="tdCancelModalBtn">
+                    @SharedLocalizer["Cancel"]
+                </button>
+                <button type="submit" class="sn-btn td-open-modal-btn" id="tdSaveTaskBtn">
+                    <i class="fa-solid fa-check"></i>
+                    <span>@SharedLocalizer["Add to Task Ledger"]</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            "use strict";
+
+            const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("Create")));
+            const TOGGLE_URL = @Html.Raw(Json.Serialize(Url.Action("Toggle")));
+            const DELETE_URL = @Html.Raw(Json.Serialize(Url.Action("Delete")));
+            const CLEAR_URL = @Html.Raw(Json.Serialize(Url.Action("ClearCompleted")));
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+            const i18n = {
+                urgent: @Html.Raw(Json.Serialize(SharedLocalizer["Urgent"].Value)),
+                normal: @Html.Raw(Json.Serialize(SharedLocalizer["Normal"].Value)),
+                done: @Html.Raw(Json.Serialize(SharedLocalizer["Done"].Value)),
+                titleRequired: @Html.Raw(Json.Serialize(SharedLocalizer["Please enter a task title."].Value)),
+                saveFailed: @Html.Raw(Json.Serialize(SharedLocalizer["Could not save task. Please try again."].Value)),
+                networkError: @Html.Raw(Json.Serialize(SharedLocalizer["Network error while saving task."].Value))
+                    };
+
+            // Modal Elements
+            const overlay = document.getElementById("tdModalOverlay");
+            const openModalBtn = document.getElementById("tdOpenModalBtn");
+            const closeModalBtn = document.getElementById("tdCloseModalBtn");
+            const cancelModalBtn = document.getElementById("tdCancelModalBtn");
+            const modalForm = document.getElementById("tdModalForm");
+            const titleInput = document.getElementById("tdModalTaskTitle");
+            const dueDateInput = document.getElementById("tdModalDueDate");
+            const modalError = document.getElementById("tdModalError");
+            const saveTaskBtn = document.getElementById("tdSaveTaskBtn");
+
+            // Ledger Elements
+            const list = document.getElementById("tdTaskList");
+            const emptyState = document.getElementById("tdEmptyState");
+            const searchInput = document.getElementById("tdSearchInput");
+            const clearDoneBtn = document.getElementById("tdClearCompletedBtn");
+            const pendingEl = document.getElementById("tdPendingCount");
+            const urgentEl = document.getElementById("tdUrgentCount");
+            const doneEl = document.getElementById("tdDoneCount");
+
+            let activeFilter = "all";
+            let selectedCourse = { code: "General", color: "--sn-primary" };
+            let selectedUrgent = false;
+
+            function openModal() {
+                modalError.hidden = true;
+                overlay.hidden = false;
+                overlay.setAttribute("aria-hidden", "false");
+                requestAnimationFrame(() => overlay.classList.add("is-visible"));
+                setTimeout(() => titleInput.focus(), 60);
+            }
+
+            function closeModal() {
+                overlay.classList.remove("is-visible");
+                overlay.setAttribute("aria-hidden", "true");
+                setTimeout(() => { overlay.hidden = true; }, 180);
+            }
+
+            openModalBtn.addEventListener("click", openModal);
+            closeModalBtn.addEventListener("click", closeModal);
+            cancelModalBtn.addEventListener("click", closeModal);
+
+            overlay.addEventListener("click", (e) => {
+                if (e.target === overlay) closeModal();
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && !overlay.hidden) closeModal();
+            });
+
+            // Course chip selection
+            document.getElementById("tdCourseChips").addEventListener("click", function (e) {
+                const chip = e.target.closest(".td-chip");
+                if (!chip) return;
+                this.querySelectorAll(".td-chip").forEach(c => c.classList.remove("is-selected"));
+                chip.classList.add("is-selected");
+                selectedCourse = { code: chip.dataset.code, color: chip.dataset.color };
+            });
+
+            // Priority toggle selection
+            document.getElementById("tdPriorityToggle").addEventListener("click", function (e) {
+                const opt = e.target.closest(".td-prio-opt");
+                if (!opt) return;
+                this.querySelectorAll(".td-prio-opt").forEach(o => o.classList.remove("is-selected"));
+                opt.classList.add("is-selected");
+                selectedUrgent = opt.dataset.urgent === "true";
+            });
+
+            function refreshState() {
+                const items = Array.from(list.querySelectorAll(".td-item"));
+                const query = searchInput.value.trim().toLowerCase();
+
+                let pending = 0, urgent = 0, done = 0, visibleCount = 0;
+
+                items.forEach(item => {
+                    const isDone = item.classList.contains("is-completed");
+                    const isUrgent = item.dataset.priority === "urgent";
+                    const text = item.querySelector(".td-item__title")?.textContent.toLowerCase() || "";
+                    const meta = item.querySelector(".td-item__meta")?.textContent.toLowerCase() || "";
+
+                    if (isDone) {
+                        done++;
+                    } else {
+                        pending++;
+                        if (isUrgent) urgent++;
+                    }
+
+                    const matchesTab =
+                        activeFilter === "all" ||
+                        (activeFilter === "pending" && !isDone) ||
+                        (activeFilter === "urgent" && !isDone && isUrgent) ||
+                        (activeFilter === "completed" && isDone);
+
+                    const matchesSearch = !query || text.includes(query) || meta.includes(query);
+                    const show = matchesTab && matchesSearch;
+
+                    item.hidden = !show;
+                    if (show) visibleCount++;
+                });
+
+                pendingEl.textContent = pending;
+                urgentEl.textContent = urgent;
+                doneEl.textContent = done;
+                emptyState.hidden = visibleCount > 0;
+            }
+
+            // Submit New Task Modal -> POST to ToDoController/Create
+            modalForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                modalError.hidden = true;
+
+                const title = titleInput.value.trim();
+                if (!title) {
+                    modalError.textContent = i18n.titleRequired;
+                    modalError.hidden = false;
+                    return;
+                }
+
+                saveTaskBtn.disabled = true;
+
+                try {
+                    const res = await fetch(CREATE_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "RequestVerificationToken": token
+                        },
+                        body: JSON.stringify({
+                            title,
+                            courseCode: selectedCourse.code,
+                            colorToken: selectedCourse.color,
+                            isUrgent: selectedUrgent,
+                            dueDate: dueDateInput.value || null
+                        })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        modalError.textContent = data.message || i18n.saveFailed;
+                        modalError.hidden = false;
+                        saveTaskBtn.disabled = false;
+                        return;
+                    }
+
+                    const li = document.createElement("li");
+                    li.className = "td-item";
+                    li.dataset.id = data.id;
+                    li.dataset.status = "pending";
+                    li.dataset.priority = data.isUrgent ? "urgent" : "normal";
+
+                    li.innerHTML = `
+                                <label class="td-check">
+                                    <input type="checkbox" class="td-checkbox" />
+                                    <span class="td-check__box"><i class="fa-solid fa-check"></i></span>
+                                </label>
+                                <div class="td-item__body">
+                                    <div class="td-item__title"></div>
+                                    <div class="td-item__meta">
+                                        <span class="td-course-pill">
+                                            <i style="background-color: var(${data.colorToken});"></i> ${data.courseCode}
+                                        </span>
+                                        <span>·</span>
+                                        <span class="td-due-tag ${data.isUrgent ? "is-urgent" : ""}">
+                                            <i class="fa-regular fa-calendar"></i> ${data.dueDateLabel}
+                                        </span>
+                                    </div>
+                                </div>
+                                <span class="td-priority-badge ${data.isUrgent ? "is-urgent" : ""}">
+                                    ${data.isUrgent ? i18n.urgent : i18n.normal}
+                                </span>
+                                <button type="button" class="td-del-btn" title="Delete task">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            `;
+
+                    li.querySelector(".td-item__title").textContent = data.title;
+                    list.prepend(li);
+
+                    // Reset form & close modal
+                    titleInput.value = "";
+                    dueDateInput.value = "";
+                    saveTaskBtn.disabled = false;
+                    refreshState();
+                    closeModal();
+                } catch {
+                    modalError.textContent = i18n.networkError;
+                    modalError.hidden = false;
+                    saveTaskBtn.disabled = false;
+                }
+            });
+
+            // Toggle completion -> POST to ToDoController/Toggle
+            list.addEventListener("change", async function (e) {
+                if (!e.target.classList.contains("td-checkbox")) return;
+                const item = e.target.closest(".td-item");
+                const id = item?.dataset.id;
+                if (!item || !id) return;
+
+                const isChecked = e.target.checked;
+                item.classList.toggle("is-completed", isChecked);
+                item.dataset.status = isChecked ? "completed" : "pending";
+
+                const badge = item.querySelector(".td-priority-badge");
+                if (badge) {
+                    badge.textContent = isChecked
+                        ? i18n.done
+                        : (item.dataset.priority === "urgent" ? i18n.urgent : i18n.normal);
+                }
+                refreshState();
+
+                await fetch(`${TOGGLE_URL}?id=${id}`, {
+                    method: "POST",
+                    headers: { "RequestVerificationToken": token }
+                });
+            });
+
+            // Delete task -> POST to ToDoController/Delete
+            list.addEventListener("click", async function (e) {
+                const delBtn = e.target.closest(".td-del-btn");
+                if (!delBtn) return;
+
+                const item = delBtn.closest(".td-item");
+                const id = item?.dataset.id;
+                if (!item || !id) return;
+
+                const res = await fetch(`${DELETE_URL}?id=${id}`, {
+                    method: "POST",
+                    headers: { "RequestVerificationToken": token }
+                });
+
+                if (res.ok) {
+                    item.remove();
+                    refreshState();
+                }
+            });
+
+            // Filter tabs
+            document.querySelectorAll(".td-filter-btn").forEach(btn => {
+                btn.addEventListener("click", function () {
+                    document.querySelectorAll(".td-filter-btn").forEach(b => b.classList.remove("is-active"));
+                    this.classList.add("is-active");
+                    activeFilter = this.dataset.filter;
+                    refreshState();
+                });
+            });
+
+            searchInput.addEventListener("input", refreshState);
+
+            // Clear completed -> POST to ToDoController/ClearCompleted
+            clearDoneBtn.addEventListener("click", async function () {
+                const res = await fetch(CLEAR_URL, {
+                    method: "POST",
+                    headers: { "RequestVerificationToken": token }
+                });
+
+                if (res.ok) {
+                    list.querySelectorAll(".td-item.is-completed").forEach(el => el.remove());
+                    refreshState();
+                }
+            });
+
+            refreshState();
+        })();
+    </script>
+}
