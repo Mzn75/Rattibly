@@ -7,6 +7,8 @@
     var todayLabel = DateTime.Now.ToString("dddd, MMM dd");
 }
 
+<link rel="stylesheet" href="~/css/dashboard.css" />
+
 <section class="db-shell">
     <!-- Header -->
     <header class="db-header">
@@ -83,16 +85,6 @@
                         @SharedLocalizer["View All"] <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
-
-                <!-- Inline Quick-Add Task Bar -->
-                <form class="db-quick-add" id="quickTaskForm" autocomplete="off">
-                    <i class="fa-solid fa-plus db-quick-add__icon"></i>
-                    <input type="text"
-                           id="quickTaskInput"
-                           class="db-quick-add__input"
-                           placeholder="@SharedLocalizer["Quick-add a task or reminder (press Enter)..."]" />
-                    <button type="submit" class="db-quick-add__btn">@SharedLocalizer["Add"]</button>
-                </form>
 
                 <ul class="db-task-list" id="priorityTaskList">
                     <li class="db-task-item" data-course-color="var(--sn-course-teal)">
@@ -263,50 +255,25 @@
 
 @section Scripts {
     <script>
-        (function () {
+        document.addEventListener("DOMContentLoaded", function () {
             const form = document.getElementById("quickTaskForm");
             const input = document.getElementById("quickTaskInput");
             const list = document.getElementById("priorityTaskList");
             const dueCount = document.getElementById("dueCountVal");
+
+            if (!form || !input || !list) return;
 
             function updateCounter() {
                 const unchecked = list.querySelectorAll(".db-task-checkbox:not(:checked)").length;
                 if (dueCount) dueCount.textContent = unchecked;
             }
 
-            list?.addEventListener("change", function (e) {
+            list.addEventListener("change", function (e) {
                 if (e.target.classList.contains("db-task-checkbox")) {
                     e.target.closest(".db-task-item")?.classList.toggle("is-completed", e.target.checked);
                     updateCounter();
                 }
             });
-
-            form?.addEventListener("submit", function (e) {
-                e.preventDefault();
-                const text = input.value.trim();
-                if (!text) return;
-
-                const li = document.createElement("li");
-                li.className = "db-task-item";
-                li.innerHTML = `
-                            <label class="db-check">
-                                <input type="checkbox" class="db-task-checkbox" />
-                                <span class="db-check__box"><i class="fa-solid fa-check"></i></span>
-                            </label>
-                            <div class="db-task-item__body">
-                                <div class="db-task-item__title"></div>
-                                <div class="db-task-item__meta">
-                                    <span class="db-course-tag"><i style="background-color: var(--sn-primary);"></i> Personal</span>
-                                    <span>·</span>
-                                    <span>Added just now</span>
-                                </div>
-                            </div>
-                        `;
-                li.querySelector(".db-task-item__title").textContent = text;
-                list.prepend(li);
-                input.value = "";
-                updateCounter();
-            });
-        })();
+        });
     </script>
 }

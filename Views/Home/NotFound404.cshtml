@@ -6,6 +6,7 @@
     ViewData["Title"] = "404 — " + SharedLocalizer["Page Not Found"];
     var requestedPath = Context.Request.Path.HasValue ? Context.Request.Path.Value : "/unknown-route";
 }
+<link rel="stylesheet" href="~/css/error404.css" />
 
 <section class="nf-shell" aria-labelledby="nfHeading">
 

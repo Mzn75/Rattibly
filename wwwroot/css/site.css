@@ -173,9 +173,7 @@
     border-radius: 6px;
 }
 
-/* ==========================================================================
-   GLOBAL FORM VALIDATION STATES (ASP.NET + jQuery Unobtrusive)
-   ========================================================================== */
+/* Form Validation */
 .reg-input.input-validation-error,
 .login-input.input-validation-error,
 .reg-input.is-invalid,
@@ -207,6 +205,7 @@
         display: none !important;
     }
 
+/* Remove all a tags underline */
 a{
     text-decoration:none;
 }
