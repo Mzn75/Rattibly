@@ -286,5 +286,118 @@ namespace Rattibly.Controllers
             string? Instructor,
             string? ColorHex
         );
+
+
+        // ==================== Assignments ====================
+        [HttpGet]
+        public async Task<IActionResult> Assignments()
+        {
+            var userId = _userManager.GetUserId(User);
+
+            ViewBag.Courses = await _context.Courses
+                .Where(c => c.UserId == userId)
+                .OrderBy(c => c.Code)
+                .ToListAsync();
+
+            var assignments = await _context.Assignments
+                .Where(a => a.UserId == userId)
+                .OrderBy(a => a.IsSubmitted)
+                .ThenBy(a => a.DueAt)
+                .ToListAsync();
+
+            return View(assignments);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateAssignment([FromBody] CreateAssignmentRequest request)
+        {
+            if (string.IsNullOrWhiteSpace(request.Title))
+                return BadRequest(new { success = false, message = "Assignment title is required." });
+
+            var userId = _userManager.GetUserId(User);
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+
+            var dueAt = request.DueAt ?? DateTime.Today.AddDays(1).AddHours(23).AddMinutes(59);
+
+            var item = new AssignmentItem
+            {
+                UserId = userId,
+                Title = request.Title.Trim(),
+                CourseCode = string.IsNullOrWhiteSpace(request.CourseCode) ? "General" : request.CourseCode.Trim(),
+                ColorToken = string.IsNullOrWhiteSpace(request.ColorToken) ? "--sn-primary" : request.ColorToken.Trim(),
+                Category = string.IsNullOrWhiteSpace(request.Category) ? "Assignment" : request.Category.Trim(),
+                WeightPercent = Math.Clamp(request.WeightPercent, 0, 100),
+                DueAt = dueAt,
+                Notes = string.IsNullOrWhiteSpace(request.Notes) ? null : request.Notes.Trim(),
+                CreatedAt = DateTime.UtcNow
+            };
+
+            _context.Assignments.Add(item);
+            await _context.SaveChangesAsync();
+
+            var isUrgent = !item.IsSubmitted && item.DueAt <= DateTime.Now.AddHours(48);
+
+            return Ok(new
+            {
+                success = true,
+                id = item.Id,
+                title = item.Title,
+                courseCode = item.CourseCode,
+                colorToken = item.ColorToken,
+                category = item.Category,
+                weightPercent = item.WeightPercent,
+                notes = item.Notes ?? "",
+                dueLabel = item.DueAt.Date == DateTime.Today
+                    ? $"Today · {item.DueAt:hh:mm tt}"
+                    : item.DueAt.ToString("ddd, MMM dd · hh:mm tt"),
+                isUrgent
+            });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> ToggleSubmittedAssignment(int id)
+        {
+            var userId = _userManager.GetUserId(User);
+            var item = await _context.Assignments
+                .FirstOrDefaultAsync(a => a.Id == id && a.UserId == userId);
+
+            if (item == null)
+                return NotFound();
+
+            item.IsSubmitted = !item.IsSubmitted;
+            await _context.SaveChangesAsync();
+
+            return Ok(new { success = true, isSubmitted = item.IsSubmitted });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteAssignment(int id)
+        {
+            var userId = _userManager.GetUserId(User);
+            var item = await _context.Assignments
+                .FirstOrDefaultAsync(a => a.Id == id && a.UserId == userId);
+
+            if (item == null)
+                return NotFound();
+
+            _context.Assignments.Remove(item);
+            await _context.SaveChangesAsync();
+
+            return Ok(new { success = true });
+        }
+
+        public record CreateAssignmentRequest(
+            string Title,
+            string? CourseCode,
+            string? ColorToken,
+            string? Category,
+            int WeightPercent,
+            DateTime? DueAt,
+            string? Notes
+        );
     }
 }

@@ -1,0 +1,521 @@
+﻿@using Rattibly
+@using Rattibly.Models
+@using Microsoft.Extensions.Localization
+@model List<AssignmentItem>
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewData["Title"] = SharedLocalizer["Assignments"];
+    var courses = (IEnumerable<Course>)(ViewBag.Courses ?? Enumerable.Empty<Course>());
+    var upcomingCount = Model.Count(a => !a.IsSubmitted);
+    var dueSoonCount = Model.Count(a => !a.IsSubmitted && a.DueAt <= DateTime.Now.AddHours(48));
+    var submittedCount = Model.Count(a => a.IsSubmitted);
+    var defaultDueValue = DateTime.Today.AddDays(1).AddHours(23).AddMinutes(59).ToString("yyyy-MM-ddTHH:mm");
+}
+
+<link rel="stylesheet" href="~/css/assignments.css" asp-append-version="true" />
+
+<section class="as-shell">
+    @Html.AntiForgeryToken()
+
+    <!-- Header -->
+    <header class="as-header">
+        <div>
+            <span class="as-eyebrow">SUBMISSION DOCKET // @DateTime.Now.Year</span>
+            <h1 class="as-title">@SharedLocalizer["Assignments"]</h1>
+        </div>
+
+        <div class="as-header__right">
+            <div class="as-telemetry">
+                <div class="as-stat-cell">
+                    <span>@SharedLocalizer["Upcoming"]</span>
+                    <strong id="asUpcomingCount">@upcomingCount</strong>
+                </div>
+                <div class="as-stat-cell">
+                    <span>@SharedLocalizer["Due 48h"]</span>
+                    <strong id="asUrgentCount" class="is-urgent">@dueSoonCount</strong>
+                </div>
+                <div class="as-stat-cell">
+                    <span>@SharedLocalizer["Submitted"]</span>
+                    <strong id="asSubmittedCount">@submittedCount</strong>
+                </div>
+            </div>
+
+            <button type="button" class="sn-btn as-open-modal-btn" id="asOpenModalBtn">
+                <i class="fa-solid fa-plus"></i>
+                <span>@SharedLocalizer["New Assignment"]</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Filter & Search Toolbar -->
+    <div class="as-toolbar">
+        <div class="as-filter-tabs" role="tablist">
+            <button type="button" class="as-filter-btn is-active" data-filter="all">
+                @SharedLocalizer["All"]
+            </button>
+            <button type="button" class="as-filter-btn" data-filter="upcoming">
+                @SharedLocalizer["Pending"]
+            </button>
+            <button type="button" class="as-filter-btn" data-filter="urgent">
+                @SharedLocalizer["Due Soon"]
+            </button>
+            <button type="button" class="as-filter-btn" data-filter="submitted">
+                @SharedLocalizer["Submitted"]
+            </button>
+        </div>
+
+        <div class="as-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="asSearchInput" placeholder="@SharedLocalizer["Search assignments or courses..."]" />
+        </div>
+    </div>
+
+    <!-- Assignments Ledger -->
+    <div class="as-ledger-panel">
+        <div class="as-empty-state" id="asEmptyState" @(Model.Any() ? "hidden" : "")>
+            <i class="fa-regular fa-clipboard"></i>
+            <strong>@SharedLocalizer["No assignments in this view"]</strong>
+            <p>@SharedLocalizer["Click \"New Assignment\" above to log your next deliverable or lab."]</p>
+        </div>
+
+        <ul class="as-list" id="asList">
+            @foreach (var item in Model)
+            {
+                var dotColor = item.ColorToken.StartsWith("#")
+                    ? item.ColorToken
+                    : $"var({item.ColorToken})";
+
+                var isUrgent = !item.IsSubmitted && item.DueAt <= DateTime.Now.AddHours(48);
+                var dueLabel = item.DueAt.Date == DateTime.Today
+                    ? $"{SharedLocalizer["Today"].Value} · {item.DueAt:hh:mm tt}"
+                    : item.DueAt.ToString("ddd, MMM dd · hh:mm tt");
+
+                <li class="as-item @(item.IsSubmitted ? "is-submitted" : "")"
+                    data-id="@item.Id"
+                    data-status="@(item.IsSubmitted ? "submitted" : "upcoming")"
+                    data-urgent="@(isUrgent ? "true" : "false")"
+                    style="--item-accent: @dotColor;">
+
+                    <div class="as-item__spine"></div>
+
+                    <label class="as-check">
+                        <input type="checkbox" class="as-checkbox" @(item.IsSubmitted ? "checked" : "") />
+                        <span class="as-check__box"><i class="fa-solid fa-check"></i></span>
+                    </label>
+
+                    <div class="as-item__body">
+                        <div class="as-item__top-row">
+                            <span class="as-course-pill">
+                                <i style="background-color: @dotColor;"></i> @item.CourseCode
+                            </span>
+                            <span class="as-cat-pill">@SharedLocalizer[item.Category]</span>
+                        </div>
+
+                        <div class="as-item__title">@item.Title</div>
+
+                        <div class="as-item__meta">
+                            <span class="as-due-tag @(isUrgent ? "is-urgent" : "")">
+                                <i class="fa-regular fa-clock"></i> @dueLabel
+                            </span>
+                            @if (!string.IsNullOrWhiteSpace(item.Notes))
+                            {
+                                <span>·</span>
+                                <span class="as-notes-preview">@item.Notes</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="as-item__right">
+                        <span class="as-weight-badge" title="@SharedLocalizer["Grade Weight"]">
+                            @item.WeightPercent%
+                        </span>
+
+                        <button type="button" class="as-del-btn" title="@SharedLocalizer["Delete assignment"]">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </div>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+<!-- ======================================================================
+     BIG ASSIGNMENT COMPOSER MODAL POPUP
+     ====================================================================== -->
+<div class="as-modal-overlay" id="asModalOverlay" hidden aria-hidden="true">
+    <div class="as-modal" role="dialog" aria-modal="true" aria-labelledby="asModalTitle">
+        <div class="as-modal__head">
+            <div>
+                <span class="as-eyebrow mb-1">NEW DELIVERABLE // DOCKET</span>
+                <h2 class="as-modal__title" id="asModalTitle">@SharedLocalizer["Add Assignment"]</h2>
+            </div>
+            <button type="button" class="as-modal__close" id="asCloseModalBtn" aria-label="@SharedLocalizer["Close"]">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="asModalForm" class="as-modal__body" autocomplete="off">
+            <!-- Assignment Title -->
+            <div class="as-field">
+                <label class="as-label" for="asTitleInput">@SharedLocalizer["Deliverable Title"]</label>
+                <input type="text"
+                       id="asTitleInput"
+                       class="as-input as-input--lg"
+                       placeholder="@SharedLocalizer["e.g. CPU Scheduling Lab Report or Problem Set 4..."]"
+                       maxlength="180"
+                       required />
+            </div>
+
+            <!-- Course Binder Picker (Live from Courses table) -->
+            <div class="as-field">
+                <span class="as-label">@SharedLocalizer["Course Binder"]</span>
+                <div class="as-course-chips" id="asCourseChips">
+                    <button type="button" class="as-chip is-selected" data-code="General" data-color="--sn-primary">
+                        <i style="background-color: var(--sn-primary);"></i> General
+                    </button>
+                    @foreach (var c in courses)
+                    {
+                        <button type="button" class="as-chip" data-code="@c.Code" data-color="@c.ColorHex">
+                            <i style="background-color: @c.ColorHex;"></i> @c.Code
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <!-- Deliverable Type Segmented Selector -->
+            <div class="as-field">
+                <span class="as-label">@SharedLocalizer["Deliverable Type"]</span>
+                <div class="as-type-grid" id="asTypeGrid">
+                    <button type="button" class="as-type-opt is-selected" data-cat="Assignment">
+                        <i class="fa-regular fa-file-lines"></i>
+                        <span>@SharedLocalizer["Assignment"]</span>
+                    </button>
+                    <button type="button" class="as-type-opt" data-cat="Lab">
+                        <i class="fa-solid fa-flask"></i>
+                        <span>@SharedLocalizer["Lab"]</span>
+                    </button>
+                    <button type="button" class="as-type-opt" data-cat="Quiz">
+                        <i class="fa-regular fa-pen-to-square"></i>
+                        <span>@SharedLocalizer["Quiz"]</span>
+                    </button>
+                    <button type="button" class="as-type-opt" data-cat="Project">
+                        <i class="fa-regular fa-folder-open"></i>
+                        <span>@SharedLocalizer["Project"]</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Two-Column Row: Due Date/Time & Grade Weight % -->
+            <div class="as-field-row">
+                <div class="as-field">
+                    <label class="as-label" for="asDueAtInput">@SharedLocalizer["Submission Deadline"]</label>
+                    <input type="datetime-local"
+                           id="asDueAtInput"
+                           class="as-input"
+                           value="@defaultDueValue"
+                           required />
+                </div>
+
+                <div class="as-field">
+                    <label class="as-label" for="asWeightInput">@SharedLocalizer["Grade Weight (%)"]</label>
+                    <input type="number"
+                           id="asWeightInput"
+                           class="as-input"
+                           value="10"
+                           min="0"
+                           max="100"
+                           required />
+                </div>
+            </div>
+
+            <!-- Optional Submission Notes -->
+            <div class="as-field">
+                <label class="as-label" for="asNotesInput">
+                    @SharedLocalizer["Submission Notes / Portal"] <span>(@SharedLocalizer["Optional"])</span>
+                </label>
+                <input type="text"
+                       id="asNotesInput"
+                       class="as-input"
+                       placeholder="@SharedLocalizer["e.g. Submit PDF + GitHub repo on LMS before midnight"]"
+                       maxlength="300" />
+            </div>
+
+            <div class="as-modal__error" id="asModalError" hidden></div>
+
+            <div class="as-modal__foot">
+                <button type="button" class="sn-btn as-btn-cancel" id="asCancelModalBtn">
+                    @SharedLocalizer["Cancel"]
+                </button>
+                <button type="submit" class="sn-btn as-open-modal-btn" id="asSaveBtn">
+                    <i class="fa-solid fa-check"></i>
+                    <span>@SharedLocalizer["Log Deliverable"]</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            "use strict";
+
+            const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("CreateAssignment")));
+            const TOGGLE_URL = @Html.Raw(Json.Serialize(Url.Action("ToggleSubmittedAssignment")));
+            const DELETE_URL = @Html.Raw(Json.Serialize(Url.Action("DeleteAssignment")));
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+            const i18n = {
+                titleRequired: @Html.Raw(Json.Serialize(SharedLocalizer["Please enter the assignment title."].Value)),
+                saveFailed: @Html.Raw(Json.Serialize(SharedLocalizer["Could not save assignment. Please try again."].Value)),
+                networkError: @Html.Raw(Json.Serialize(SharedLocalizer["Network error while saving assignment."].Value))
+                    };
+
+            const overlay = document.getElementById("asModalOverlay");
+            const openModalBtn = document.getElementById("asOpenModalBtn");
+            const closeModalBtn = document.getElementById("asCloseModalBtn");
+            const cancelModalBtn = document.getElementById("asCancelModalBtn");
+            const modalForm = document.getElementById("asModalForm");
+            const modalError = document.getElementById("asModalError");
+            const saveBtn = document.getElementById("asSaveBtn");
+
+            const titleInput = document.getElementById("asTitleInput");
+            const dueAtInput = document.getElementById("asDueAtInput");
+            const weightInput = document.getElementById("asWeightInput");
+            const notesInput = document.getElementById("asNotesInput");
+
+            const list = document.getElementById("asList");
+            const emptyState = document.getElementById("asEmptyState");
+            const searchInput = document.getElementById("asSearchInput");
+            const upcomingEl = document.getElementById("asUpcomingCount");
+            const urgentEl = document.getElementById("asUrgentCount");
+            const submittedEl = document.getElementById("asSubmittedCount");
+
+            let activeFilter = "all";
+            let selectedCourse = { code: "General", color: "--sn-primary" };
+            let selectedCategory = "Assignment";
+
+            function openModal() {
+                modalError.hidden = true;
+                overlay.hidden = false;
+                overlay.setAttribute("aria-hidden", "false");
+                requestAnimationFrame(() => overlay.classList.add("is-visible"));
+                setTimeout(() => titleInput.focus(), 60);
+            }
+
+            function closeModal() {
+                overlay.classList.remove("is-visible");
+                overlay.setAttribute("aria-hidden", "true");
+                setTimeout(() => { overlay.hidden = true; }, 180);
+            }
+
+            openModalBtn.addEventListener("click", openModal);
+            closeModalBtn.addEventListener("click", closeModal);
+            cancelModalBtn.addEventListener("click", closeModal);
+            overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+            document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !overlay.hidden) closeModal(); });
+
+            // Course chip picker
+            document.getElementById("asCourseChips").addEventListener("click", function (e) {
+                const chip = e.target.closest(".as-chip");
+                if (!chip) return;
+                this.querySelectorAll(".as-chip").forEach(c => c.classList.remove("is-selected"));
+                chip.classList.add("is-selected");
+                selectedCourse = { code: chip.dataset.code, color: chip.dataset.color };
+            });
+
+            // Deliverable type picker
+            document.getElementById("asTypeGrid").addEventListener("click", function (e) {
+                const opt = e.target.closest(".as-type-opt");
+                if (!opt) return;
+                this.querySelectorAll(".as-type-opt").forEach(o => o.classList.remove("is-selected"));
+                opt.classList.add("is-selected");
+                selectedCategory = opt.dataset.cat;
+            });
+
+            function refreshState() {
+                const items = Array.from(list.querySelectorAll(".as-item"));
+                const query = searchInput.value.trim().toLowerCase();
+
+                let upcoming = 0, urgent = 0, submitted = 0, visibleCount = 0;
+
+                items.forEach(item => {
+                    const isDone = item.classList.contains("is-submitted");
+                    const isUrgent = item.dataset.urgent === "true";
+                    const text = item.textContent.toLowerCase();
+
+                    if (isDone) {
+                        submitted++;
+                    } else {
+                        upcoming++;
+                        if (isUrgent) urgent++;
+                    }
+
+                    const matchesTab =
+                        activeFilter === "all" ||
+                        (activeFilter === "upcoming" && !isDone) ||
+                        (activeFilter === "urgent" && !isDone && isUrgent) ||
+                        (activeFilter === "submitted" && isDone);
+
+                    const matchesSearch = !query || text.includes(query);
+                    const show = matchesTab && matchesSearch;
+
+                    item.hidden = !show;
+                    if (show) visibleCount++;
+                });
+
+                upcomingEl.textContent = upcoming;
+                urgentEl.textContent = urgent;
+                submittedEl.textContent = submitted;
+                emptyState.hidden = visibleCount > 0;
+            }
+
+            // Submit New Assignment -> POST to AssignmentsController/Create
+            modalForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                modalError.hidden = true;
+
+                const title = titleInput.value.trim();
+                if (!title) {
+                    modalError.textContent = i18n.titleRequired;
+                    modalError.hidden = false;
+                    return;
+                }
+
+                saveBtn.disabled = true;
+
+                try {
+                    const res = await fetch(CREATE_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "RequestVerificationToken": token
+                        },
+                        body: JSON.stringify({
+                            title,
+                            courseCode: selectedCourse.code,
+                            colorToken: selectedCourse.color,
+                            category: selectedCategory,
+                            weightPercent: parseInt(weightInput.value || "0", 10) || 0,
+                            dueAt: dueAtInput.value || null,
+                            notes: notesInput.value.trim()
+                        })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        modalError.textContent = data.message || i18n.saveFailed;
+                        modalError.hidden = false;
+                        saveBtn.disabled = false;
+                        return;
+                    }
+
+                    const dotColor = data.colorToken.startsWith("#") ? data.colorToken : `var(${data.colorToken})`;
+                    const li = document.createElement("li");
+                    li.className = "as-item";
+                    li.dataset.id = data.id;
+                    li.dataset.status = "upcoming";
+                    li.dataset.urgent = data.isUrgent ? "true" : "false";
+                    li.style.setProperty("--item-accent", dotColor);
+
+                    li.innerHTML = `
+                                <div class="as-item__spine"></div>
+                                <label class="as-check">
+                                    <input type="checkbox" class="as-checkbox" />
+                                    <span class="as-check__box"><i class="fa-solid fa-check"></i></span>
+                                </label>
+                                <div class="as-item__body">
+                                    <div class="as-item__top-row">
+                                        <span class="as-course-pill">
+                                            <i style="background-color: ${dotColor};"></i> ${data.courseCode}
+                                        </span>
+                                        <span class="as-cat-pill">${data.category}</span>
+                                    </div>
+                                    <div class="as-item__title"></div>
+                                    <div class="as-item__meta">
+                                        <span class="as-due-tag ${data.isUrgent ? "is-urgent" : ""}">
+                                            <i class="fa-regular fa-clock"></i> ${data.dueLabel}
+                                        </span>
+                                        ${data.notes ? `<span>·</span><span class="as-notes-preview"></span>` : ""}
+                                    </div>
+                                </div>
+                                <div class="as-item__right">
+                                    <span class="as-weight-badge">${data.weightPercent}%</span>
+                                    <button type="button" class="as-del-btn" title="Delete assignment">
+                                        <i class="fa-regular fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            `;
+
+                    li.querySelector(".as-item__title").textContent = data.title;
+                    if (data.notes) li.querySelector(".as-notes-preview").textContent = data.notes;
+
+                    list.prepend(li);
+
+                    titleInput.value = "";
+                    notesInput.value = "";
+                    saveBtn.disabled = false;
+                    refreshState();
+                    closeModal();
+                } catch {
+                    modalError.textContent = i18n.networkError;
+                    modalError.hidden = false;
+                    saveBtn.disabled = false;
+                }
+            });
+
+            // Toggle Submitted State
+            list.addEventListener("change", async function (e) {
+                if (!e.target.classList.contains("as-checkbox")) return;
+                const item = e.target.closest(".as-item");
+                const id = item?.dataset.id;
+                if (!item || !id) return;
+
+                const isDone = e.target.checked;
+                item.classList.toggle("is-submitted", isDone);
+                item.dataset.status = isDone ? "submitted" : "upcoming";
+                refreshState();
+
+                await fetch(`${TOGGLE_URL}?id=${id}`, {
+                    method: "POST",
+                    headers: { "RequestVerificationToken": token }
+                });
+            });
+
+            // Delete Assignment
+            list.addEventListener("click", async function (e) {
+                const delBtn = e.target.closest(".as-del-btn");
+                if (!delBtn) return;
+
+                const item = delBtn.closest(".as-item");
+                const id = item?.dataset.id;
+                if (!item || !id) return;
+
+                const res = await fetch(`${DELETE_URL}?id=${id}`, {
+                    method: "POST",
+                    headers: { "RequestVerificationToken": token }
+                });
+
+                if (res.ok) {
+                    item.remove();
+                    refreshState();
+                }
+            });
+
+            // Filter tabs & search
+            document.querySelectorAll(".as-filter-btn").forEach(btn => {
+                btn.addEventListener("click", function () {
+                    document.querySelectorAll(".as-filter-btn").forEach(b => b.classList.remove("is-active"));
+                    this.classList.add("is-active");
+                    activeFilter = this.dataset.filter;
+                    refreshState();
+                });
+            });
+
+            searchInput.addEventListener("input", refreshState);
+            refreshState();
+        })();
+    </script>
+}
