@@ -28,7 +28,7 @@
                 <i class="fa-regular fa-clock"></i>
                 <span>@SharedLocalizer["Start Focus Session"]</span>
             </a>
-            <a asp-controller="Assignments" asp-action="Index" class="sn-btn db-btn-primary">
+            <a asp-controller="Study" asp-action="Assignments" class="sn-btn db-btn-primary">
                 <i class="fa-solid fa-plus"></i>
                 <span>@SharedLocalizer["New Assignment"]</span>
             </a>
@@ -87,7 +87,7 @@
                         <h2 class="db-panel__title">@SharedLocalizer["Priority Deadlines"]</h2>
                         <span class="db-panel__sub">@SharedLocalizer["Sorted by nearest submission window"]</span>
                     </div>
-                    <a asp-controller="ToDo" asp-action="Index" class="db-link-all">
+                    <a asp-controller="Study" asp-action="ToDo" class="db-link-all">
                         @SharedLocalizer["View All"] <i class="fa-solid fa-arrow-right"></i>
                     </a>
                 </div>
@@ -147,7 +147,7 @@
             <!-- Enrolled Courses Grid -->
             <div class="db-section-head">
                 <h2 class="db-panel__title">@SharedLocalizer["Active Courses"]</h2>
-                <a asp-controller="Courses" asp-action="Index" class="db-link-all">
+                <a asp-controller="Study" asp-action="Courses" class="db-link-all">
                     @SharedLocalizer["Manage Courses"] <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
@@ -167,7 +167,7 @@
                         var coursePendingTasks = Model.PriorityTasks.Count(t =>
                             string.Equals(t.CourseCode, course.Code, StringComparison.OrdinalIgnoreCase));
 
-                        <a asp-controller="Courses" asp-action="Index" class="db-course-card">
+                        <a asp-controller="Study" asp-action="Courses" class="db-course-card">
                             <div class="db-course-card__stripe" style="background-color: @course.ColorHex;"></div>
                             <div class="db-course-card__top">
                                 <span class="db-course-card__code">@course.Code · @course.CreditHours CR</span>
@@ -196,7 +196,7 @@
                         <h2 class="db-panel__title">@SharedLocalizer["Today's Schedule"]</h2>
                         <span class="db-panel__sub">@todayLabel</span>
                     </div>
-                    <a asp-controller="StudyPlan" asp-action="Index" class="db-link-all">@SharedLocalizer["Planner"]</a>
+                    <a asp-controller="Study" asp-action="StudyPlan" class="db-link-all">@SharedLocalizer["Planner"]</a>
                 </div>
 
                 <div class="db-timeline">
