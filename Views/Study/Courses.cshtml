@@ -1,0 +1,442 @@
+﻿@using Rattibly
+@using Rattibly.Models
+@using Microsoft.Extensions.Localization
+@model List<Course>
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewData["Title"] = SharedLocalizer["Courses"];
+    var totalCredits = Model.Sum(c => c.CreditHours);
+}
+
+<link rel="stylesheet" href="~/css/courses.css" asp-append-version="true" />
+
+<section class="cr-shell">
+    @Html.AntiForgeryToken()
+
+    <!-- Header -->
+    <header class="cr-header">
+        <div>
+            <span class="cr-eyebrow">CURRICULUM ARCHIVE // @DateTime.Now.Year</span>
+            <h1 class="cr-title">@SharedLocalizer["Courses"]</h1>
+        </div>
+
+        <div class="cr-header__right">
+            <div class="cr-telemetry">
+                <div class="cr-stat-cell">
+                    <span>@SharedLocalizer["Enrolled"]</span>
+                    <strong id="crCourseCount">@Model.Count</strong>
+                </div>
+                <div class="cr-stat-cell">
+                    <span>@SharedLocalizer["Credit Hours"]</span>
+                    <strong id="crCreditCount">@totalCredits</strong>
+                </div>
+            </div>
+
+            <button type="button" class="sn-btn cr-open-modal-btn" id="crOpenModalBtn">
+                <i class="fa-solid fa-plus"></i>
+                <span>@SharedLocalizer["New Course"]</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Search Bar -->
+    <div class="cr-toolbar">
+        <div class="cr-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="crSearchInput" placeholder="@SharedLocalizer["Search by course code, name, or instructor..."]" />
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="cr-empty-state" id="crEmptyState" @(Model.Any() ? "hidden" : "")>
+        <i class="fa-solid fa-book-open"></i>
+        <strong>@SharedLocalizer["No course binders yet"]</strong>
+        <p>@SharedLocalizer["Click \"New Course\" to create your first color-coded subject binder."]</p>
+    </div>
+
+    <!-- Course Binders Grid -->
+    <div class="cr-grid" id="crCourseGrid">
+        @foreach (var course in Model)
+        {
+            <article class="cr-card"
+                     data-id="@course.Id"
+                     data-credits="@course.CreditHours"
+                     style="--course-accent: @course.ColorHex;">
+                <div class="cr-card__spine"></div>
+
+                <div class="cr-card__body">
+                    <div class="cr-card__top">
+                        <span class="cr-card__code">
+                            <i class="cr-dot"></i>
+                            @course.Code · @course.CreditHours CR
+                        </span>
+
+                        <button type="button" class="cr-del-btn" title="@SharedLocalizer["Delete course"]">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </div>
+
+                    <h2 class="cr-card__name">@course.Name</h2>
+
+                    <div class="cr-card__meta">
+                        <i class="fa-regular fa-user"></i>
+                        <span>@(string.IsNullOrWhiteSpace(course.Instructor) ? SharedLocalizer["Self-Paced / TBA"].Value : course.Instructor)</span>
+                    </div>
+
+                    <div class="cr-card__footer">
+                        <span class="cr-hex-tag">@course.ColorHex</span>
+                        <span class="cr-binder-label">@SharedLocalizer["Active Binder"]</span>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+<!-- ======================================================================
+     BIG COURSE COMPOSER MODAL POPUP (WITH CUSTOM COLOR PICKER)
+     ====================================================================== -->
+<div class="cr-modal-overlay" id="crModalOverlay" hidden aria-hidden="true">
+    <div class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="crModalTitle">
+        <div class="cr-modal__head">
+            <div>
+                <span class="cr-eyebrow mb-1">NEW BINDER // CURRICULUM</span>
+                <h2 class="cr-modal__title" id="crModalTitle">@SharedLocalizer["Add Course Binder"]</h2>
+            </div>
+            <button type="button" class="cr-modal__close" id="crCloseModalBtn" aria-label="@SharedLocalizer["Close"]">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="crModalForm" class="cr-modal__body" autocomplete="off">
+            <!-- Live Binder Preview Banner -->
+            <div class="cr-preview-card" id="crLivePreview" style="--preview-color: #2A7B76;">
+                <div class="cr-preview-card__spine"></div>
+                <div class="cr-preview-card__content">
+                    <span class="cr-preview-card__code" id="crPreviewCode">CS302 · 3 CR</span>
+                    <strong class="cr-preview-card__name" id="crPreviewName">@SharedLocalizer["Course Title Preview"]</strong>
+                </div>
+                <span class="cr-preview-card__hex" id="crPreviewHex">#2A7B76</span>
+            </div>
+
+            <!-- Code & Credits Row -->
+            <div class="cr-field-row">
+                <div class="cr-field">
+                    <label class="cr-label" for="crCodeInput">@SharedLocalizer["Course Code"]</label>
+                    <input type="text"
+                           id="crCodeInput"
+                           class="cr-input"
+                           placeholder="e.g. CS302"
+                           maxlength="24"
+                           required />
+                </div>
+
+                <div class="cr-field">
+                    <label class="cr-label" for="crCreditsInput">@SharedLocalizer["Credit Hours"]</label>
+                    <input type="number"
+                           id="crCreditsInput"
+                           class="cr-input"
+                           value="3"
+                           min="0"
+                           max="12"
+                           required />
+                </div>
+            </div>
+
+            <!-- Course Title -->
+            <div class="cr-field">
+                <label class="cr-label" for="crNameInput">@SharedLocalizer["Course Name"]</label>
+                <input type="text"
+                       id="crNameInput"
+                       class="cr-input"
+                       placeholder="e.g. Operating Systems & Concurrency"
+                       maxlength="120"
+                       required />
+            </div>
+
+            <!-- Instructor / Section -->
+            <div class="cr-field">
+                <label class="cr-label" for="crInstructorInput">
+                    @SharedLocalizer["Instructor / Room"] <span>(@SharedLocalizer["Optional"])</span>
+                </label>
+                <input type="text"
+                       id="crInstructorInput"
+                       class="cr-input"
+                       placeholder="e.g. Dr. Ahmed · Hall B-12"
+                       maxlength="120" />
+            </div>
+
+            <!-- Binder Color Selector (Presets + Unlimited Custom Color Wheel) -->
+            <div class="cr-field">
+                <span class="cr-label">@SharedLocalizer["Binder Color"]</span>
+
+                <div class="cr-color-picker-row">
+                    <div class="cr-swatches" id="crSwatches">
+                        <button type="button" class="cr-swatch is-selected" data-color="#2A7B76" style="--sw: #2A7B76;" title="Teal"></button>
+                        <button type="button" class="cr-swatch" data-color="#6B5CA5" style="--sw: #6B5CA5;" title="Lavender"></button>
+                        <button type="button" class="cr-swatch" data-color="#B07D4F" style="--sw: #B07D4F;" title="Warm Tan"></button>
+                        <button type="button" class="cr-swatch" data-color="#1E3A5F" style="--sw: #1E3A5F;" title="Navy"></button>
+                        <button type="button" class="cr-swatch" data-color="#C0392B" style="--sw: #C0392B;" title="Crimson"></button>
+                        <button type="button" class="cr-swatch" data-color="#2E7D32" style="--sw: #2E7D32;" title="Forest"></button>
+                        <button type="button" class="cr-swatch" data-color="#D97706" style="--sw: #D97706;" title="Amber"></button>
+                        <button type="button" class="cr-swatch" data-color="#0F766E" style="--sw: #0F766E;" title="Emerald"></button>
+                    </div>
+
+                    <!-- Custom Full-Spectrum Color Wheel Input -->
+                    <label class="cr-custom-color" for="crCustomColorInput" title="@SharedLocalizer["Pick any custom color"]">
+                        <input type="color" id="crCustomColorInput" value="#2A7B76" />
+                        <i class="fa-solid fa-eye-dropper"></i>
+                        <span id="crCustomColorLabel">@SharedLocalizer["Custom"]</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="cr-modal__error" id="crModalError" hidden></div>
+
+            <div class="cr-modal__foot">
+                <button type="button" class="sn-btn cr-btn-cancel" id="crCancelModalBtn">
+                    @SharedLocalizer["Cancel"]
+                </button>
+                <button type="submit" class="sn-btn cr-open-modal-btn" id="crSaveCourseBtn">
+                    <i class="fa-solid fa-bookmark"></i>
+                    <span>@SharedLocalizer["Create Binder"]</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            "use strict";
+
+            const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("Create")));
+            const DELETE_URL = @Html.Raw(Json.Serialize(Url.Action("Delete")));
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+            const i18n = {
+                previewName: @Html.Raw(Json.Serialize(SharedLocalizer["Course Title Preview"].Value)),
+                activeBinder: @Html.Raw(Json.Serialize(SharedLocalizer["Active Binder"].Value)),
+                requiredMsg: @Html.Raw(Json.Serialize(SharedLocalizer["Please enter both the course code and name."].Value)),
+                saveFailed: @Html.Raw(Json.Serialize(SharedLocalizer["Could not create course. Please try again."].Value)),
+                networkError: @Html.Raw(Json.Serialize(SharedLocalizer["Network error while saving course."].Value))
+            };
+
+            const overlay = document.getElementById("crModalOverlay");
+            const openModalBtn = document.getElementById("crOpenModalBtn");
+            const closeModalBtn = document.getElementById("crCloseModalBtn");
+            const cancelModalBtn = document.getElementById("crCancelModalBtn");
+            const modalForm = document.getElementById("crModalForm");
+            const modalError = document.getElementById("crModalError");
+            const saveBtn = document.getElementById("crSaveCourseBtn");
+
+            const codeInput = document.getElementById("crCodeInput");
+            const creditsInput = document.getElementById("crCreditsInput");
+            const nameInput = document.getElementById("crNameInput");
+            const instructorInput = document.getElementById("crInstructorInput");
+            const customColorInput = document.getElementById("crCustomColorInput");
+            const customColorLabel = document.getElementById("crCustomColorLabel");
+            const swatchesWrap = document.getElementById("crSwatches");
+
+            const livePreview = document.getElementById("crLivePreview");
+            const previewCode = document.getElementById("crPreviewCode");
+            const previewName = document.getElementById("crPreviewName");
+            const previewHex = document.getElementById("crPreviewHex");
+
+            const grid = document.getElementById("crCourseGrid");
+            const emptyState = document.getElementById("crEmptyState");
+            const searchInput = document.getElementById("crSearchInput");
+            const courseCountEl = document.getElementById("crCourseCount");
+            const creditCountEl = document.getElementById("crCreditCount");
+
+            let selectedColor = "#2A7B76";
+
+            function setColor(hex) {
+                selectedColor = hex.toUpperCase();
+                customColorInput.value = selectedColor;
+                livePreview.style.setProperty("--preview-color", selectedColor);
+                previewHex.textContent = selectedColor;
+
+                let matchedPreset = false;
+                swatchesWrap.querySelectorAll(".cr-swatch").forEach(sw => {
+                    const isMatch = sw.dataset.color.toUpperCase() === selectedColor;
+                    sw.classList.toggle("is-selected", isMatch);
+                    if (isMatch) matchedPreset = true;
+                });
+
+                customColorLabel.textContent = matchedPreset ? "Custom" : selectedColor;
+            }
+
+            function updatePreviewText() {
+                const code = codeInput.value.trim().toUpperCase() || "CS302";
+                const credits = parseInt(creditsInput.value || "0", 10);
+                previewCode.textContent = `${code} · ${isNaN(credits) ? 0 : credits} CR`;
+                previewName.textContent = nameInput.value.trim() || i18n.previewName;
+            }
+
+            function openModal() {
+                modalError.hidden = true;
+                overlay.hidden = false;
+                overlay.setAttribute("aria-hidden", "false");
+                requestAnimationFrame(() => overlay.classList.add("is-visible"));
+                setTimeout(() => codeInput.focus(), 60);
+            }
+
+            function closeModal() {
+                overlay.classList.remove("is-visible");
+                overlay.setAttribute("aria-hidden", "true");
+                setTimeout(() => { overlay.hidden = true; }, 180);
+            }
+
+            openModalBtn.addEventListener("click", openModal);
+            closeModalBtn.addEventListener("click", closeModal);
+            cancelModalBtn.addEventListener("click", closeModal);
+            overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+            document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !overlay.hidden) closeModal(); });
+
+            codeInput.addEventListener("input", updatePreviewText);
+            creditsInput.addEventListener("input", updatePreviewText);
+            nameInput.addEventListener("input", updatePreviewText);
+
+            swatchesWrap.addEventListener("click", (e) => {
+                const sw = e.target.closest(".cr-swatch");
+                if (sw) setColor(sw.dataset.color);
+            });
+
+            customColorInput.addEventListener("input", (e) => {
+                setColor(e.target.value);
+            });
+
+            function refreshTotals() {
+                const cards = Array.from(grid.querySelectorAll(".cr-card"));
+                const totalCredits = cards.reduce((acc, card) => acc + parseInt(card.dataset.credits || "0", 10), 0);
+                courseCountEl.textContent = cards.length;
+                creditCountEl.textContent = totalCredits;
+                emptyState.hidden = cards.length > 0;
+            }
+
+            // Submit New Course -> POST to CoursesController/Create
+            modalForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                modalError.hidden = true;
+
+                const code = codeInput.value.trim();
+                const name = nameInput.value.trim();
+                const creditHours = parseInt(creditsInput.value || "3", 10);
+                const instructor = instructorInput.value.trim();
+
+                if (!code || !name) {
+                    modalError.textContent = i18n.requiredMsg;
+                    modalError.hidden = false;
+                    return;
+                }
+
+                saveBtn.disabled = true;
+
+                try {
+                    const res = await fetch(CREATE_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "RequestVerificationToken": token
+                        },
+                        body: JSON.stringify({
+                            code,
+                            name,
+                            creditHours: isNaN(creditHours) ? 3 : creditHours,
+                            instructor,
+                            colorHex: selectedColor
+                        })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        modalError.textContent = data.message || i18n.saveFailed;
+                        modalError.hidden = false;
+                        saveBtn.disabled = false;
+                        return;
+                    }
+
+                    const card = document.createElement("article");
+                    card.className = "cr-card";
+                    card.dataset.id = data.id;
+                    card.dataset.credits = data.creditHours;
+                    card.style.setProperty("--course-accent", data.colorHex);
+
+                    card.innerHTML = `
+                        <div class="cr-card__spine"></div>
+                        <div class="cr-card__body">
+                            <div class="cr-card__top">
+                                <span class="cr-card__code">
+                                    <i class="cr-dot"></i>
+                                    <span class="js-code"></span>
+                                </span>
+                                <button type="button" class="cr-del-btn" title="Delete course">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+                            <h2 class="cr-card__name"></h2>
+                            <div class="cr-card__meta">
+                                <i class="fa-regular fa-user"></i>
+                                <span class="js-inst"></span>
+                            </div>
+                            <div class="cr-card__footer">
+                                <span class="cr-hex-tag">${data.colorHex}</span>
+                                <span class="cr-binder-label">${i18n.activeBinder}</span>
+                            </div>
+                        </div>
+                    `;
+
+                    card.querySelector(".js-code").textContent = `${data.code} · ${data.creditHours} CR`;
+                    card.querySelector(".cr-card__name").textContent = data.name;
+                    card.querySelector(".js-inst").textContent = data.instructor;
+
+                    grid.prepend(card);
+
+                    codeInput.value = "";
+                    nameInput.value = "";
+                    instructorInput.value = "";
+                    creditsInput.value = "3";
+                    updatePreviewText();
+                    saveBtn.disabled = false;
+                    refreshTotals();
+                    closeModal();
+                } catch {
+                    modalError.textContent = i18n.networkError;
+                    modalError.hidden = false;
+                    saveBtn.disabled = false;
+                }
+            });
+
+            // Delete Course
+            grid.addEventListener("click", async function (e) {
+                const delBtn = e.target.closest(".cr-del-btn");
+                if (!delBtn) return;
+
+                const card = delBtn.closest(".cr-card");
+                const id = card?.dataset.id;
+                if (!card || !id) return;
+
+                const res = await fetch(`${DELETE_URL}?id=${id}`, {
+                    method: "POST",
+                    headers: { "RequestVerificationToken": token }
+                });
+
+                if (res.ok) {
+                    card.remove();
+                    refreshTotals();
+                }
+            });
+
+            // Live search filter
+            searchInput.addEventListener("input", function () {
+                const q = this.value.trim().toLowerCase();
+                grid.querySelectorAll(".cr-card").forEach(card => {
+                    card.hidden = q && !card.textContent.toLowerCase().includes(q);
+                });
+            });
+        })();
+    </script>
+}
