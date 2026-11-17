@@ -1,0 +1,532 @@
+/* ==========================================================================
+   RATTIBLY — STUDENT ACADEMIC DASHBOARD
+   ========================================================================== */
+
+.db-shell {
+    width: 100%;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    color: var(--sn-text);
+    font-family: var(--sn-font-body);
+}
+
+/* Header */
+.db-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.db-eyebrow {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    color: var(--sn-primary);
+    margin-bottom: 0.25rem;
+}
+
+.db-title {
+    font-family: var(--sn-font-heading);
+    font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+    font-weight: 600;
+    margin: 0;
+    line-height: 1.15;
+}
+
+.db-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.db-btn-primary {
+    min-height: 2.55rem;
+    padding-inline: 1.1rem;
+    font-weight: 600;
+    font-size: 0.86rem;
+    --_bg: var(--sn-primary);
+    --_fg: var(--sn-on-primary);
+    --_bd: var(--sn-primary);
+    --_bg-hover: var(--sn-primary-hover);
+    --_bd-hover: var(--sn-primary-hover);
+}
+
+.db-btn-secondary {
+    min-height: 2.55rem;
+    padding-inline: 1rem;
+    font-weight: 500;
+    font-size: 0.86rem;
+    background-color: var(--sn-field);
+    border-color: var(--sn-border);
+}
+
+/* 4-Cell Ledger Strip */
+.db-ledger-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius);
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+}
+
+.db-ledger-cell {
+    padding: 1.05rem 1.25rem;
+    border-inline-end: 1px solid var(--sn-border);
+}
+
+    .db-ledger-cell:last-child {
+        border-inline-end: 0;
+    }
+
+.db-ledger-cell__label {
+    display: block;
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sn-muted);
+    margin-bottom: 0.35rem;
+}
+
+.db-ledger-cell__val-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.db-ledger-cell__val {
+    font-family: var(--sn-font-heading);
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.db-ledger-cell__sub {
+    display: block;
+    font-size: 0.76rem;
+    color: var(--sn-muted);
+}
+
+.db-badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.14rem 0.45rem;
+    border-radius: 999px;
+}
+
+.db-badge--good {
+    background-color: var(--sn-success-tint, rgba(22, 163, 74, 0.12));
+    color: var(--sn-success-text, #15803d);
+}
+
+.db-badge--warn {
+    background-color: var(--sn-warning-tint);
+    color: var(--sn-text);
+}
+
+.db-badge--neutral {
+    background-color: var(--sn-beige);
+    color: var(--sn-muted);
+}
+
+/* Main 2-Column Split */
+.db-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 0.85fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.db-main-col,
+.db-side-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+/* Panels */
+.db-panel {
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius);
+    padding: 1.25rem;
+}
+
+.db-panel--tinted {
+    background-color: var(--sn-beige);
+}
+
+.db-panel__head,
+.db-section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.db-section-head {
+    margin-bottom: -0.45rem;
+}
+
+.db-panel__title {
+    font-family: var(--sn-font-heading);
+    font-size: 1.12rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.db-panel__sub {
+    font-size: 0.78rem;
+    color: var(--sn-muted);
+}
+
+.db-link-all {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--sn-primary);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+    .db-link-all:hover {
+        text-decoration: underline;
+    }
+
+/* Quick Add Bar */
+.db-quick-add {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.55rem 0.45rem 0.85rem;
+    margin-bottom: 0.9rem;
+    background-color: var(--sn-cream);
+    border: 1px solid var(--sn-border);
+    border-radius: 9px;
+}
+
+    .db-quick-add:focus-within {
+        border-color: var(--sn-primary);
+    }
+
+.db-quick-add__icon {
+    color: var(--sn-muted);
+    font-size: 0.8rem;
+}
+
+.db-quick-add__input {
+    flex: 1 1 auto;
+    border: 0;
+    background: transparent;
+    color: var(--sn-text);
+    font-size: 0.86rem;
+    outline: none;
+}
+
+.db-quick-add__btn {
+    border: 0;
+    background-color: var(--sn-primary);
+    color: var(--sn-on-primary);
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* Priority Task List */
+.db-task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.db-task-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.75rem 0.9rem;
+    border-radius: 9px;
+    background-color: var(--sn-cream);
+    border: 1px solid var(--sn-border);
+    transition: opacity 0.18s ease, border-color 0.18s ease;
+}
+
+    .db-task-item:hover {
+        border-color: var(--sn-primary);
+    }
+
+    .db-task-item.is-completed {
+        opacity: 0.55;
+    }
+
+        .db-task-item.is-completed .db-task-item__title {
+            text-decoration: line-through;
+        }
+
+.db-check {
+    position: relative;
+    cursor: pointer;
+    margin: 0;
+}
+
+    .db-check input {
+        position: absolute;
+        opacity: 0;
+    }
+
+.db-check__box {
+    width: 19px;
+    height: 19px;
+    border-radius: 5px;
+    border: 1.5px solid var(--sn-border);
+    background-color: var(--sn-field);
+    display: grid;
+    place-items: center;
+    color: transparent;
+    font-size: 0.68rem;
+    transition: all 0.14s ease;
+}
+
+.db-check input:checked + .db-check__box {
+    background-color: var(--sn-primary);
+    border-color: var(--sn-primary);
+    color: var(--sn-on-primary);
+}
+
+.db-task-item__body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.db-task-item__title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+
+.db-task-item__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    color: var(--sn-muted);
+}
+
+.db-course-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    color: var(--sn-text);
+}
+
+    .db-course-tag i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+.db-due-urgent {
+    color: var(--sn-danger-text, #dc2626);
+    font-weight: 600;
+}
+
+.db-weight-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    background-color: var(--sn-beige);
+    color: var(--sn-muted);
+}
+
+/* Course Binder Cards */
+.db-courses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.db-course-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    border-radius: var(--sn-radius);
+    text-decoration: none;
+    color: var(--sn-text);
+    overflow: hidden;
+    transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+    .db-course-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--sn-primary);
+    }
+
+.db-course-card__stripe {
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 4px;
+}
+
+.db-course-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--sn-muted);
+    margin: 0.2rem 0 0.45rem;
+}
+
+.db-course-card__grade {
+    color: var(--sn-primary);
+}
+
+.db-course-card__name {
+    font-family: var(--sn-font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.3rem;
+}
+
+.db-course-card__next {
+    font-size: 0.76rem;
+    color: var(--sn-muted);
+    margin: 0 0 0.85rem;
+    flex: 1 1 auto;
+}
+
+.db-mini-progress {
+    width: 100%;
+    height: 5px;
+    border-radius: 999px;
+    background-color: var(--sn-beige);
+    overflow: hidden;
+}
+
+    .db-mini-progress span {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+        background-color: var(--sn-primary);
+    }
+
+/* Right Rail Timeline */
+.db-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.db-slot {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 0.65rem;
+    align-items: start;
+}
+
+.db-slot__time {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--sn-muted);
+    padding-top: 0.65rem;
+}
+
+.db-slot__card {
+    padding: 0.65rem 0.85rem;
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    border-radius: 9px;
+}
+
+    .db-slot__card strong {
+        display: block;
+        font-size: 0.85rem;
+    }
+
+    .db-slot__card small {
+        font-size: 0.75rem;
+        color: var(--sn-muted);
+    }
+
+.db-slot.is-done {
+    opacity: 0.6;
+}
+
+.db-slot.is-now .db-slot__card {
+    border-color: var(--sn-primary);
+    background-color: var(--sn-cream);
+}
+
+.db-now-tag {
+    display: inline-block;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--sn-primary);
+    margin-bottom: 0.15rem;
+}
+
+/* Project Box */
+.db-project-box__title {
+    display: block;
+    font-size: 0.92rem;
+    margin: 0.45rem 0 0.25rem;
+}
+
+.db-project-box__desc {
+    font-size: 0.78rem;
+    color: var(--sn-muted);
+    margin: 0 0 0.75rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1100px) {
+    .db-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .db-courses-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 767.98px) {
+    .db-ledger-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .db-ledger-cell:nth-child(2) {
+        border-inline-end: 0;
+    }
+
+    .db-ledger-cell:nth-child(1),
+    .db-ledger-cell:nth-child(2) {
+        border-bottom: 1px solid var(--sn-border);
+    }
+
+    .db-courses-grid {
+        grid-template-columns: 1fr;
+    }
+}
