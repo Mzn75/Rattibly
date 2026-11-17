@@ -483,39 +483,4 @@
     }
 }
 
-/* Form Validation */
-.reg-input.input-validation-error,
-.login-input.input-validation-error,
-.reg-input.is-invalid,
-.login-input.is-invalid {
-    border-color: var(--sn-danger, #dc2626) !important;
-    background-color: color-mix(in srgb, var(--sn-danger, #dc2626) 6%, var(--sn-field)) !important;
-}
 
-    .reg-input.input-validation-error:focus,
-    .login-input.input-validation-error:focus {
-        box-shadow: 0 0 0 3px color-mix(in srgb, var(--sn-danger, #dc2626) 20%, transparent) !important;
-    }
-
-/* Targets the outer <span asp-validation-for>, inner jQuery <span>, and summary */
-.auth-field-error,
-.auth-field-error span,
-.field-validation-error,
-.field-validation-error span {
-    display: block !important;
-    font-size: 0.78rem !important;
-    font-weight: 500 !important;
-    color: var(--sn-danger, #dc2626) !important;
-    margin-top: 0.35rem !important;
-    line-height: 1.35 !important;
-}
-
-    .auth-field-error:empty,
-    .field-validation-valid {
-        display: none !important;
-    }
-
-input[type="password"]::-ms-reveal,
-input[type="password"]::-ms-clear {
-    display: none;
-}
