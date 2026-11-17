@@ -219,9 +219,9 @@
         (function () {
             "use strict";
 
-            const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("Create")));
-            const TOGGLE_URL = @Html.Raw(Json.Serialize(Url.Action("Toggle")));
-            const DELETE_URL = @Html.Raw(Json.Serialize(Url.Action("Delete")));
+            const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("CreateTask")));
+            const TOGGLE_URL = @Html.Raw(Json.Serialize(Url.Action("ToggleTask")));
+            const DELETE_URL = @Html.Raw(Json.Serialize(Url.Action("DeleteTask")));
             const CLEAR_URL = @Html.Raw(Json.Serialize(Url.Action("ClearCompleted")));
             const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
 
