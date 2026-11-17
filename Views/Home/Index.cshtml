@@ -8,9 +8,7 @@
 }
 
 <section class="db-shell">
-    <!-- ====================================================================
-         TOP EDITORIAL HEADER & QUICK CAPTURE
-         ==================================================================== -->
+    <!-- Header -->
     <header class="db-header">
         <div>
             <span class="db-eyebrow">SEMESTER LEDGER // @todayLabel.ToUpperInvariant()</span>
@@ -29,9 +27,7 @@
         </div>
     </header>
 
-    <!-- ====================================================================
-         4-CELL TELEMETRY LEDGER BAR
-         ==================================================================== -->
+    <!-- Summary Bar -->
     <div class="db-ledger-strip" role="region" aria-label="@SharedLocalizer["Semester Summary"]">
         <div class="db-ledger-cell">
             <span class="db-ledger-cell__label">@SharedLocalizer["Cumulative GPA"]</span>
@@ -71,14 +67,12 @@
         </div>
     </div>
 
-    <!-- ====================================================================
-         ASYMMETRICAL 2-COLUMN WORKSPACE
-         ==================================================================== -->
+    <!-- Main Grid -->
     <div class="db-grid">
-        <!-- LEFT MAIN COLUMN: PRIORITY QUEUE + COURSE BINDERS -->
+        <!-- Left Side: Deadlines & Courses -->
         <div class="db-main-col">
 
-            <!-- Priority Action Queue -->
+            <!-- Priority Deadlines -->
             <div class="db-panel">
                 <div class="db-panel__head">
                     <div>
@@ -157,7 +151,7 @@
                 </ul>
             </div>
 
-            <!-- Enrolled Courses Binder Grid -->
+            <!-- Enrolled Courses Grid -->
             <div class="db-section-head">
                 <h2 class="db-panel__title">@SharedLocalizer["Active Course Binders"]</h2>
                 <a asp-controller="Courses" asp-action="Index" class="db-link-all">
@@ -207,7 +201,7 @@
             </div>
         </div>
 
-        <!-- RIGHT RAIL: TODAY'S TIMELINE & STUDY FOCUS -->
+        <!-- Right Side: To Do List & Project Milestone -->
         <aside class="db-side-col">
             <div class="db-panel db-panel--tinted">
                 <div class="db-panel__head">
