@@ -212,8 +212,8 @@
         (function () {
             "use strict";
 
-            const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("Create")));
-            const DELETE_URL = @Html.Raw(Json.Serialize(Url.Action("Delete")));
+            const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("CreateCourse")));
+            const DELETE_URL = @Html.Raw(Json.Serialize(Url.Action("DeleteCourse")));
             const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
 
             const i18n = {
