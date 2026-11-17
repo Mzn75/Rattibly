@@ -1,0 +1,481 @@
+﻿@using Rattibly
+@using Rattibly.Models
+@using Microsoft.Extensions.Localization
+@model List<StudySession>
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewData["Title"] = SharedLocalizer["Study Log"];
+
+    var todayMinutes = Model.Where(s => s.CompletedAt.Date == DateTime.Today).Sum(s => s.DurationMinutes);
+    var weekStart = DateTime.Today.AddDays(-6);
+    var weekMinutes = Model.Where(s => s.CompletedAt.Date >= weekStart).Sum(s => s.DurationMinutes);
+    var totalSessions = Model.Count;
+
+    var distinctSubjects = Model
+        .Select(s => s.SubjectName)
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .Take(8)
+        .ToList();
+}
+
+<section class="sl-shell">
+    @Html.AntiForgeryToken()
+
+    <!-- Header -->
+    <header class="sl-header">
+        <div>
+            <span class="sl-eyebrow">FOCUS CHRONOMETER // ARCHIVE</span>
+            <h1 class="sl-title">@SharedLocalizer["Study Log"]</h1>
+        </div>
+
+        <div class="sl-stats-strip">
+            <div class="sl-stat-pill">
+                <span>@SharedLocalizer["Today"]</span>
+                <strong id="statTodayVal">@($"{todayMinutes / 60}h {todayMinutes % 60}m")</strong>
+            </div>
+            <div class="sl-stat-pill">
+                <span>@SharedLocalizer["Last 7 Days"]</span>
+                <strong id="statWeekVal">@($"{weekMinutes / 60}h {weekMinutes % 60}m")</strong>
+            </div>
+            <div class="sl-stat-pill">
+                <span>@SharedLocalizer["Logged Sessions"]</span>
+                <strong id="statCountVal">@totalSessions</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main 2-Column Split: Left = Timer Deck, Right = Logged History -->
+    <div class="sl-grid">
+
+        <!-- LEFT: INTERACTIVE TIMER & SUBJECT FILING CARD -->
+        <div class="sl-timer-card" id="timerCard" data-mode="stopwatch" data-state="idle">
+            <div class="sl-timer-card__top">
+                <div class="sl-mode-tabs" role="tablist">
+                    <button type="button" class="sl-mode-btn is-active" data-mode="stopwatch" data-mins="0">
+                        @SharedLocalizer["Stopwatch"]
+                    </button>
+                    <button type="button" class="sl-mode-btn" data-mode="pomodoro" data-mins="25">
+                        25m Focus
+                    </button>
+                    <button type="button" class="sl-mode-btn" data-mode="deep" data-mins="50">
+                        50m Deep
+                    </button>
+                </div>
+
+                <span class="sl-live-badge" id="timerStatusBadge">
+                    <i class="sl-live-badge__dot"></i>
+                    <span id="timerStatusText">@SharedLocalizer["Ready"]</span>
+                </span>
+            </div>
+
+            <!-- Digital Chronometer Readout -->
+            <div class="sl-clock-stage">
+                <div class="sl-clock-display" id="clockDisplay" dir="ltr">00:00:00</div>
+                <p class="sl-clock-hint" id="clockHint">
+                    @SharedLocalizer["Start the timer when you begin studying. Finish to record your subject."]
+                </p>
+            </div>
+
+            <!-- Primary Controls -->
+            <div class="sl-controls" id="timerControls">
+                <button type="button" class="sn-btn sl-btn-start" id="btnStartPause">
+                    <i class="fa-solid fa-play"></i>
+                    <span id="btnStartPauseLabel">@SharedLocalizer["Start Session"]</span>
+                </button>
+
+                <button type="button" class="sn-btn sl-btn-finish" id="btnFinishSession" disabled>
+                    <i class="fa-solid fa-flag-checkered"></i>
+                    <span>@SharedLocalizer["Finish & Log"]</span>
+                </button>
+
+                <button type="button" class="sn-btn sl-btn-reset" id="btnResetTimer" title="@SharedLocalizer["Reset Timer"]" disabled>
+                    <i class="fa-solid fa-rotate-left"></i>
+                </button>
+            </div>
+
+            <!-- STEP 2: SUBJECT ENTRY PANEL (Appears when user clicks "Finish & Log" or countdown ends) -->
+            <form class="sl-log-drawer" id="logSessionForm" hidden>
+                <div class="sl-log-drawer__head">
+                    <div>
+                        <span class="sl-eyebrow mb-0">SESSION COMPLETE</span>
+                        <h2 class="sl-log-drawer__title">@SharedLocalizer["Which subject did you study?"]</h2>
+                    </div>
+                    <span class="sl-duration-chip" id="loggedDurationChip">25 min</span>
+                </div>
+
+                <div class="sl-field">
+                    <label class="sl-label" for="subjectInput">@SharedLocalizer["Subject Name"]</label>
+                    <input type="text"
+                           id="subjectInput"
+                           class="sl-input"
+                           list="subjectSuggestions"
+                           placeholder="e.g. Operating Systems, Linear Algebra, Algorithms..."
+                           required />
+                    <datalist id="subjectSuggestions">
+                        @foreach (var subj in distinctSubjects)
+                        {
+                            <option value="@subj"></option>
+                        }
+                    </datalist>
+                </div>
+
+                <div class="sl-field">
+                    <label class="sl-label" for="notesInput">
+                        @SharedLocalizer["Topic / Notes"] <span>(@SharedLocalizer["Optional"])</span>
+                    </label>
+                    <input type="text"
+                           id="notesInput"
+                           class="sl-input"
+                           placeholder="e.g. Solved Chapter 4 CPU scheduling exercises" />
+                </div>
+
+                <div class="sl-log-error" id="logErrorMsg" hidden></div>
+
+                <div class="sl-log-drawer__actions">
+                    <button type="submit" class="sn-btn sl-btn-start" id="btnSaveRecord">
+                        <i class="fa-solid fa-bookmark"></i>
+                        <span>@SharedLocalizer["Save to Study Log"]</span>
+                    </button>
+                    <button type="button" class="sn-btn sl-btn-reset" id="btnCancelLog">
+                        @SharedLocalizer["Resume Timer"]
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- RIGHT: CHRONOLOGICAL STUDY ARCHIVE LEDGER -->
+        <aside class="sl-history-card">
+            <div class="sl-history-card__head">
+                <div>
+                    <h2 class="sl-history-card__title">@SharedLocalizer["Recorded Sessions"]</h2>
+                    <span class="sl-history-card__sub">@SharedLocalizer["Your verified study ledger"]</span>
+                </div>
+                <span class="sl-ref-tag">LOG // @DateTime.Now.Year</span>
+            </div>
+
+            <div class="sl-empty-state" id="emptyLogState" @(Model.Any() ? "hidden" : "")>
+                <i class="fa-regular fa-hourglass-half"></i>
+                <strong>@SharedLocalizer["No sessions recorded yet"]</strong>
+                <p>@SharedLocalizer["Complete your first timed session on the left to build your study log."]</p>
+            </div>
+
+            <ul class="sl-session-list" id="sessionList">
+                @foreach (var item in Model)
+                {
+                    <li class="sl-session-item" data-id="@item.Id" data-mins="@item.DurationMinutes">
+                        <div class="sl-session-item__badge">
+                            <strong>@item.DurationMinutes</strong>
+                            <span>MIN</span>
+                        </div>
+                        <div class="sl-session-item__body">
+                            <div class="sl-session-item__subj">@item.SubjectName</div>
+                            <div class="sl-session-item__meta">
+                                <span>@(item.TopicNotes ?? SharedLocalizer["Focused Study Session"].Value)</span>
+                                <span>·</span>
+                                <span>@item.CompletedAt.ToString("MMM dd · hh:mm tt")</span>
+                            </div>
+                        </div>
+                        <button type="button" class="sl-del-btn" title="@SharedLocalizer["Delete entry"]" data-id="@item.Id">
+                            <i class="fa-regular fa-trash-can"></i>
+                        </button>
+                    </li>
+                }
+            </ul>
+        </aside>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            "use strict";
+
+            const STORAGE_KEY = "rattibly_active_study_timer_v1";
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+            const timerCard = document.getElementById("timerCard");
+            const clockDisplay = document.getElementById("clockDisplay");
+            const statusText = document.getElementById("timerStatusText");
+            const btnStartPause = document.getElementById("btnStartPause");
+            const btnStartPauseLabel = document.getElementById("btnStartPauseLabel");
+            const btnFinish = document.getElementById("btnFinishSession");
+            const btnReset = document.getElementById("btnResetTimer");
+
+            const logForm = document.getElementById("logSessionForm");
+            const subjectInput = document.getElementById("subjectInput");
+            const notesInput = document.getElementById("notesInput");
+            const durationChip = document.getElementById("loggedDurationChip");
+            const logErrorMsg = document.getElementById("logErrorMsg");
+            const btnCancelLog = document.getElementById("btnCancelLog");
+            const btnSaveRecord = document.getElementById("btnSaveRecord");
+
+            const sessionList = document.getElementById("sessionList");
+            const emptyState = document.getElementById("emptyLogState");
+            const statTodayVal = document.getElementById("statTodayVal");
+            const statWeekVal = document.getElementById("statWeekVal");
+            const statCountVal = document.getElementById("statCountVal");
+
+            let todayMins = @todayMinutes;
+            let weekMins = @weekMinutes;
+            let totalCount = @totalSessions;
+
+            let mode = "stopwatch";   // "stopwatch" | "pomodoro" | "deep"
+            let targetSeconds = 0;    // 0 for stopwatch, > 0 for countdown
+            let elapsedSeconds = 0;   // accumulated seconds before current run
+            let startedAt = null;     // timestamp (ms) when current run started
+            let tickInterval = null;
+            let pendingMinutes = 0;
+
+            function formatHMS(totalSec) {
+                const sec = Math.max(0, Math.floor(totalSec));
+                const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+                const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+                const s = String(sec % 60).padStart(2, "0");
+                return `${h}:${m}:${s}`;
+            }
+
+            function formatHoursMins(mins) {
+                return `${Math.floor(mins / 60)}h ${mins % 60}m`;
+            }
+
+            function getCurrentElapsed() {
+                if (!startedAt) return elapsedSeconds;
+                return elapsedSeconds + Math.floor((Date.now() - startedAt) / 1000);
+            }
+
+            function persistState() {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    mode, targetSeconds, elapsedSeconds, startedAt
+                }));
+            }
+
+            function clearPersistedState() {
+                localStorage.removeItem(STORAGE_KEY);
+            }
+
+            function updateUI() {
+                const currentElapsed = getCurrentElapsed();
+                const displaySec = targetSeconds > 0
+                    ? Math.max(0, targetSeconds - currentElapsed)
+                    : currentElapsed;
+
+                clockDisplay.textContent = formatHMS(displaySec);
+
+                const isRunning = startedAt !== null;
+                timerCard.dataset.state = isRunning ? "running" : (currentElapsed > 0 ? "paused" : "idle");
+
+                if (isRunning) {
+                    statusText.textContent = "In Session";
+                    btnStartPause.innerHTML = '<i class="fa-solid fa-pause"></i><span>Pause</span>';
+                } else if (currentElapsed > 0) {
+                    statusText.textContent = "Paused";
+                    btnStartPause.innerHTML = '<i class="fa-solid fa-play"></i><span>Resume</span>';
+                } else {
+                    statusText.textContent = "Ready";
+                    btnStartPause.innerHTML = '<i class="fa-solid fa-play"></i><span>Start Session</span>';
+                }
+
+                btnFinish.disabled = currentElapsed < 10; // Enable Finish after 10s (rounds to min 1m)
+                btnReset.disabled = currentElapsed === 0 && !isRunning;
+
+                // Auto-complete countdown presets
+                if (isRunning && targetSeconds > 0 && currentElapsed >= targetSeconds) {
+                    pauseTimer();
+                    elapsedSeconds = targetSeconds;
+                    openSubjectDrawer();
+                }
+            }
+
+            function startTimer() {
+                if (startedAt !== null) return;
+                logForm.hidden = true;
+                startedAt = Date.now();
+                persistState();
+                updateUI();
+                tickInterval = setInterval(updateUI, 250);
+            }
+
+            function pauseTimer() {
+                if (startedAt === null) return;
+                elapsedSeconds = getCurrentElapsed();
+                startedAt = null;
+                clearInterval(tickInterval);
+                persistState();
+                updateUI();
+            }
+
+            function resetTimer() {
+                pauseTimer();
+                elapsedSeconds = 0;
+                logForm.hidden = true;
+                clearPersistedState();
+                updateUI();
+            }
+
+            function openSubjectDrawer() {
+                pauseTimer();
+                const secs = getCurrentElapsed();
+                pendingMinutes = Math.max(1, Math.round(secs / 60));
+                durationChip.textContent = `${pendingMinutes} min`;
+                logErrorMsg.hidden = true;
+                logForm.hidden = false;
+                subjectInput.focus();
+            }
+
+            // Mode switching
+            document.querySelectorAll(".sl-mode-btn").forEach(btn => {
+                btn.addEventListener("click", function () {
+                    if (getCurrentElapsed() > 0 && !confirm("Switch timer mode and reset current clock?")) return;
+                    document.querySelectorAll(".sl-mode-btn").forEach(b => b.classList.remove("is-active"));
+                    this.classList.add("is-active");
+                    mode = this.dataset.mode;
+                    targetSeconds = parseInt(this.dataset.mins || "0", 10) * 60;
+                    resetTimer();
+                });
+            });
+
+            btnStartPause.addEventListener("click", () => {
+                if (startedAt !== null) pauseTimer();
+                else startTimer();
+            });
+
+            btnFinish.addEventListener("click", openSubjectDrawer);
+            btnReset.addEventListener("click", resetTimer);
+
+            btnCancelLog.addEventListener("click", () => {
+                logForm.hidden = true;
+                startTimer();
+            });
+
+            // Save finished study session to SQL Server
+            logForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                logErrorMsg.hidden = true;
+
+                const subjectName = subjectInput.value.trim();
+                const topicNotes = notesInput.value.trim();
+
+                if (!subjectName) {
+                    logErrorMsg.textContent = "Please enter the subject you studied.";
+                    logErrorMsg.hidden = false;
+                    return;
+                }
+
+                btnSaveRecord.disabled = true;
+
+                try {
+                    const res = await fetch("/StudyLog/LogSession", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "RequestVerificationToken": token
+                        },
+                        body: JSON.stringify({
+                            subjectName,
+                            topicNotes,
+                            durationMinutes: pendingMinutes
+                        })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        logErrorMsg.textContent = data.message || "Could not save session.";
+                        logErrorMsg.hidden = false;
+                        btnSaveRecord.disabled = false;
+                        return;
+                    }
+
+                    // Prepend new item to Recorded Sessions ledger
+                    emptyState.hidden = true;
+                    const li = document.createElement("li");
+                    li.className = "sl-session-item is-new";
+                    li.dataset.id = data.id;
+                    li.dataset.mins = data.durationMinutes;
+                    li.innerHTML = `
+                                <div class="sl-session-item__badge">
+                                    <strong>${data.durationMinutes}</strong>
+                                    <span>MIN</span>
+                                </div>
+                                <div class="sl-session-item__body">
+                                    <div class="sl-session-item__subj"></div>
+                                    <div class="sl-session-item__meta">
+                                        <span class="js-notes"></span>
+                                        <span>·</span>
+                                        <span>${data.dateLabel}</span>
+                                    </div>
+                                </div>
+                                <button type="button" class="sl-del-btn" title="Delete entry" data-id="${data.id}">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            `;
+                    li.querySelector(".sl-session-item__subj").textContent = data.subjectName;
+                    li.querySelector(".js-notes").textContent = data.topicNotes;
+                    sessionList.prepend(li);
+
+                    // Update top telemetry pills
+                    todayMins += data.durationMinutes;
+                    weekMins += data.durationMinutes;
+                    totalCount += 1;
+                    statTodayVal.textContent = formatHoursMins(todayMins);
+                    statWeekVal.textContent = formatHoursMins(weekMins);
+                    statCountVal.textContent = totalCount;
+
+                    // Reset timer for next session
+                    subjectInput.value = "";
+                    notesInput.value = "";
+                    btnSaveRecord.disabled = false;
+                    resetTimer();
+                } catch {
+                    logErrorMsg.textContent = "Network error while saving session.";
+                    logErrorMsg.hidden = false;
+                    btnSaveRecord.disabled = false;
+                }
+            });
+
+            // Delete a logged session
+            sessionList.addEventListener("click", async function (e) {
+                const delBtn = e.target.closest(".sl-del-btn");
+                if (!delBtn) return;
+
+                const id = delBtn.dataset.id;
+                const row = delBtn.closest(".sl-session-item");
+                const mins = parseInt(row?.dataset.mins || "0", 10);
+
+                const res = await fetch(`/StudyLog/DeleteSession?id=${id}`, {
+                    method: "POST",
+                    headers: { "RequestVerificationToken": token }
+                });
+
+                if (res.ok) {
+                    row?.remove();
+                    totalCount = Math.max(0, totalCount - 1);
+                    statCountVal.textContent = totalCount;
+                    if (!sessionList.children.length) emptyState.hidden = false;
+                }
+            });
+
+            // Restore running timer if user refreshed page mid-study
+            try {
+                const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+                if (saved) {
+                    mode = saved.mode || "stopwatch";
+                    targetSeconds = saved.targetSeconds || 0;
+                    elapsedSeconds = saved.elapsedSeconds || 0;
+                    startedAt = saved.startedAt || null;
+
+                    document.querySelectorAll(".sl-mode-btn").forEach(b => {
+                        b.classList.toggle("is-active", b.dataset.mode === mode);
+                    });
+
+                    if (startedAt !== null) {
+                        tickInterval = setInterval(updateUI, 250);
+                    }
+                }
+            } catch { /* ignore storage errors */ }
+
+            updateUI();
+        })();
+    </script>
+}
