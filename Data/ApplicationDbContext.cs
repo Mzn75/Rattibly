@@ -4,7 +4,13 @@ using Rattibly.Models;
 
 namespace Rattibly.Data
 {
-    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<AppUser>(options)
+    public class ApplicationDbContext : IdentityDbContext<AppUser>
     {
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
+        {
+        }
+
+        public DbSet<StudySession> StudySessions { get; set; }
+
     }
 }
