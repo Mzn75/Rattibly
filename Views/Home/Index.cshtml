@@ -13,7 +13,7 @@
     <!-- Header -->
     <header class="db-header">
         <div>
-            <span class="db-eyebrow">SEMESTER LEDGER // @todayLabel.ToUpperInvariant()</span>
+            <span class="db-eyebrow">@SharedLocalizer["SEMESTER LEDGER"] // @todayLabel.ToUpperInvariant()</span>
             <h1 class="db-title">@SharedLocalizer["Academic Workspace"]</h1>
         </div>
 
@@ -37,7 +37,7 @@
                 <strong class="db-ledger-cell__val">3.74</strong>
                 <span class="db-badge db-badge--good">+0.12</span>
             </div>
-            <small class="db-ledger-cell__sub">@SharedLocalizer["18 Credit Hours Active"]</small>
+            <small class="db-ledger-cell__sub">@SharedLocalizer["Credit Hours Active"]</small>
         </div>
 
         <div class="db-ledger-cell">
@@ -46,7 +46,7 @@
                 <strong class="db-ledger-cell__val" id="dueCountVal">4</strong>
                 <span class="db-badge db-badge--warn">2 Urgent</span>
             </div>
-            <small class="db-ledger-cell__sub">@SharedLocalizer["3 Assignments · 1 Quiz"]</small>
+            <small class="db-ledger-cell__sub">@SharedLocalizer["Assignments"] · @SharedLocalizer["Quiz"]</small>
         </div>
 
         <div class="db-ledger-cell">
@@ -65,7 +65,7 @@
                 <strong class="db-ledger-cell__val">14.5h</strong>
                 <span class="db-badge db-badge--neutral">/ 20h Goal</span>
             </div>
-            <small class="db-ledger-cell__sub">@SharedLocalizer["5-Day Active Streak"]</small>
+            <small class="db-ledger-cell__sub">@SharedLocalizer["Day Active Streak"]</small>
         </div>
     </div>
 
@@ -99,7 +99,7 @@
                                     <i style="background-color: var(--sn-course-teal);"></i> CS302
                                 </span>
                                 <span>·</span>
-                                <span class="db-due-urgent"><i class="fa-regular fa-clock"></i> Today, 11:59 PM</span>
+                                <span class="db-due-urgent"><i class="fa-regular fa-clock"></i> @SharedLocalizer["Today"], 11:59 PM</span>
                             </div>
                         </div>
                         <span class="db-weight-pill">10%</span>
@@ -117,7 +117,7 @@
                                     <i style="background-color: var(--sn-course-lavender);"></i> MATH204
                                 </span>
                                 <span>·</span>
-                                <span>Tomorrow, 4:00 PM</span>
+                                <span>@SharedLocalizer["Tomorrow"], 4:00 PM</span>
                             </div>
                         </div>
                         <span class="db-weight-pill">5%</span>
@@ -135,7 +135,7 @@
                                     <i style="background-color: var(--sn-course-tan);"></i> CS310
                                 </span>
                                 <span>·</span>
-                                <span>Thu, Nov 19</span>
+                                <span>@SharedLocalizer["Thursday"], Nov 19</span>
                             </div>
                         </div>
                         <span class="db-weight-pill">8%</span>
@@ -145,7 +145,7 @@
 
             <!-- Enrolled Courses Grid -->
             <div class="db-section-head">
-                <h2 class="db-panel__title">@SharedLocalizer["Active Course Binders"]</h2>
+                <h2 class="db-panel__title">@SharedLocalizer["Active Courses"]</h2>
                 <a asp-controller="Courses" asp-action="Index" class="db-link-all">
                     @SharedLocalizer["Manage Courses"] <i class="fa-solid fa-arrow-right"></i>
                 </a>
@@ -159,7 +159,7 @@
                         <span class="db-course-card__grade">92%</span>
                     </div>
                     <h3 class="db-course-card__name">Operating Systems</h3>
-                    <p class="db-course-card__next">Next: CPU Scheduling Lab (Tonight)</p>
+                    <p class="db-course-card__next">@SharedLocalizer["Next"]: CPU Scheduling Lab (@SharedLocalizer["Tonight"])</p>
                     <div class="db-mini-progress">
                         <span style="width: 78%; background-color: var(--sn-course-teal);"></span>
                     </div>
@@ -172,7 +172,7 @@
                         <span class="db-course-card__grade">88%</span>
                     </div>
                     <h3 class="db-course-card__name">Linear Algebra</h3>
-                    <p class="db-course-card__next">Next: Problem Set 4 (Tomorrow)</p>
+                    <p class="db-course-card__next">@SharedLocalizer["Next"]: Problem Set 4 (@SharedLocalizer["Tomorrow"])</p>
                     <div class="db-mini-progress">
                         <span style="width: 65%; background-color: var(--sn-course-lavender);"></span>
                     </div>
@@ -185,7 +185,7 @@
                         <span class="db-course-card__grade">95%</span>
                     </div>
                     <h3 class="db-course-card__name">Database Systems</h3>
-                    <p class="db-course-card__next">Next: Normalization Quiz (Thu)</p>
+                    <p class="db-course-card__next">@SharedLocalizer["Next"]: Normalization Quiz (@SharedLocalizer["Wednesday"])</p>
                     <div class="db-mini-progress">
                         <span style="width: 84%; background-color: var(--sn-course-tan);"></span>
                     </div>
@@ -209,14 +209,14 @@
                         <span class="db-slot__time">09:00</span>
                         <div class="db-slot__card">
                             <strong>Operating Systems Lecture</strong>
-                            <small>Hall B-12 · Completed</small>
+                            <small>Hall B-12 · @SharedLocalizer["Completed"]</small>
                         </div>
                     </div>
 
                     <div class="db-slot is-now">
                         <span class="db-slot__time">11:30</span>
                         <div class="db-slot__card">
-                            <span class="db-now-tag">UP NEXT</span>
+                            <span class="db-now-tag">@SharedLocalizer["UP NEXT"]</span>
                             <strong>Database Systems Lab</strong>
                             <small>Lab 3 · Bring SQL Schema</small>
                         </div>

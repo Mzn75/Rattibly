@@ -429,4 +429,85 @@
   <data name="If you typed the URL manually, check the spelling or jump directly using the directory above." xml:space="preserve">
     <value>إذا قمت بإدخال رابط يدويًا, تأكد من صحته أو انتقل إليه مباشرة من الدليل.</value>
   </data>
+  <data name="SEMESTER LEDGER" xml:space="preserve">
+    <value>سجل الفصل الدراسي</value>
+  </data>
+  <data name="Start Focus Session" xml:space="preserve">
+    <value>بدء جلسة تركيز</value>
+  </data>
+  <data name="New Assignment" xml:space="preserve">
+    <value>تكليف جديد</value>
+  </data>
+  <data name="Semester Summary" xml:space="preserve">
+    <value>ملخص الفصل الدراسي</value>
+  </data>
+  <data name="Cumulative GPA" xml:space="preserve">
+    <value>المعدل التراكمي</value>
+  </data>
+  <data name="Credit Hours Active" xml:space="preserve">
+    <value>الساعات المعتمدة المسجلة</value>
+  </data>
+  <data name="Due Next 7 Days" xml:space="preserve">
+    <value>الموعد النهائي خلال 7 أيام</value>
+  </data>
+  <data name="Quiz" xml:space="preserve">
+    <value>كويز</value>
+  </data>
+  <data name="Semester Progress" xml:space="preserve">
+    <value>تقدم الفصل الدراسي</value>
+  </data>
+  <data name="Weekly Study Log" xml:space="preserve">
+    <value>سجل الدراسة الأسبوعي</value>
+  </data>
+  <data name="Day Active Streak" xml:space="preserve">
+    <value>أيام على التوالي من النشاط</value>
+  </data>
+  <data name="Priority Deadlines" xml:space="preserve">
+    <value>المواعيد النهائية ذات الأولوية</value>
+  </data>
+  <data name="Sorted by nearest submission window" xml:space="preserve">
+    <value>مرتبة حسب أقرب موعد تسليم</value>
+  </data>
+  <data name="View All" xml:space="preserve">
+    <value>عرض الكل</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Tomorrow" xml:space="preserve">
+    <value>غدًا</value>
+  </data>
+  <data name="Active Courses" xml:space="preserve">
+    <value>الكورسات النشطة</value>
+  </data>
+  <data name="Manage Courses" xml:space="preserve">
+    <value>إدارة الكورسات</value>
+  </data>
+  <data name="Next" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="Tonight" xml:space="preserve">
+    <value>الليلة</value>
+  </data>
+  <data name="Today's Schedule" xml:space="preserve">
+    <value>جدول اليوم</value>
+  </data>
+  <data name="Planner" xml:space="preserve">
+    <value>المخطط</value>
+  </data>
+  <data name="Completed" xml:space="preserve">
+    <value>مكتمل</value>
+  </data>
+  <data name="UP NEXT" xml:space="preserve">
+    <value>التالي</value>
+  </data>
+  <data name="Project Milestone" xml:space="preserve">
+    <value>تقدم المشروع</value>
+  </data>
+  <data name="Board" xml:space="preserve">
+    <value>اللوح</value>
+  </data>
+  <data name="Study Log" xml:space="preserve">
+    <value>سجل الدراسة</value>
+  </data>
 </root>
