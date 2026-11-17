@@ -99,7 +99,7 @@
                 <span class="sn-fab-item__circle"><i class="fa-solid fa-book"></i></span>
             </a>
 
-            <a href="/Assignments" class="sn-fab-item @(Context.Request.Path == "/Assignments" ? "active" : "")">
+            <a href="/Study/Assignments" class="sn-fab-item @(Context.Request.Path == "/Study/Assignments" ? "active" : "")">
                 <span class="sn-fab-item__label">@SharedLocalizer["Assignments"]</span>
                 <span class="sn-fab-item__circle"><i class="fa-regular fa-clipboard"></i></span>
             </a>
@@ -171,7 +171,7 @@
                 </a>
             </li>
             <li class="nav-item">
-                <a href="/Assignments" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/Assignments" ? "active" : "")">
+                <a href="/Study/Assignments" class="nav-link d-flex align-items-center gap-3 sidebar-link @(Context.Request.Path == "/Study/Assignments" ? "active" : "")">
                     <i class="fa-regular fa-clipboard fa-fw"></i><span>@SharedLocalizer["Assignments"]</span>
                 </a>
             </li>
