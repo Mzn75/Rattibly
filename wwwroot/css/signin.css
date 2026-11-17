@@ -1,6 +1,4 @@
-/* ==========================================================================
-   RATTIBLY — SEMESTER CHECK-IN & ACCESS SCANNER (SIGN IN)
-   ========================================================================== */
+﻿/* CSS for Sign In View */
 
 .login-shell {
     width: 100%;
@@ -13,9 +11,7 @@
     font-family: var(--sn-font-body);
 }
 
-/* --------------------------------------------------------------------------
-   START PANE: SIGN-IN FORM WORKSPACE
-   -------------------------------------------------------------------------- */
+/* Sign In Form */
 .login-form-pane {
     padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4.5rem);
     display: flex;
@@ -243,9 +239,7 @@
             text-decoration: underline;
         }
 
-/* --------------------------------------------------------------------------
-   END RAIL: INTERACTIVE ACCESS PASS SCANNER
-   -------------------------------------------------------------------------- */
+/* Pass Scanner */
 .login-scanner-pane {
     position: relative;
     background-color: var(--sn-beige);
@@ -624,31 +618,8 @@
     padding-top: 0.95rem;
 }
 
-/* --------------------------------------------------------------------------
-   DESKTOP ZERO-SCROLL LOCK (>= 992px & >= 680px tall)
-   -------------------------------------------------------------------------- */
-@media (min-width: 992px) and (min-height: 680px) {
-    .login-shell {
-        height: 100% !important;
-        min-height: 0 !important;
-        overflow: hidden !important;
-    }
 
-    .login-form-pane,
-    .login-scanner-pane {
-        height: 100%;
-        padding-top: 2rem;
-        padding-bottom: 2rem;
-    }
-
-    .scanner-stage {
-        margin: 1rem auto;
-    }
-}
-
-/* --------------------------------------------------------------------------
-   MOBILE & TABLET STACKING (<= 991.98px)
-   -------------------------------------------------------------------------- */
+/* Mobiles & Tablets */
 @media (max-width: 991.98px) {
     .login-shell {
         grid-template-columns: 1fr;
@@ -679,9 +650,7 @@
     border-radius: 4px;
 }
 
-/* --------------------------------------------------------------------------
-   ERROR STATE (Invalid Credentials / Missing Fields)
-   -------------------------------------------------------------------------- */
+/* Error State */
 .login-scanner-pane:has([data-state="error"]) .scanner-status-pill__dot {
     background-color: var(--sn-danger);
     box-shadow: 0 0 0 3px var(--sn-danger-tint);
@@ -743,9 +712,7 @@
     }
 }
 
-/* --------------------------------------------------------------------------
-   SUCCESS STATE (Access Granted)
-   -------------------------------------------------------------------------- */
+/* Success State */
 .scanner-stage[data-state="granted"] .scanner-corner {
     border-color: var(--sn-success);
     opacity: 1;
@@ -777,4 +744,3 @@
     margin: 0;
     padding-inline-start: 1.1rem;
 }
-

@@ -1,7 +1,4 @@
-/* CSS for Register view */
-/* ==========================================================================
-   RATTIBLY — UNIVERSITY ENROLLMENT DOSSIER (REGISTER / AUTH)
-   ========================================================================== */
+﻿/* CSS for Register view */
 
 /* Make the layout wrapper stretch flush from header to viewport bottom */
 .app-body:has(.reg-shell) {
@@ -33,9 +30,7 @@
     font-family: var(--sn-font-body);
 }
 
-/* --------------------------------------------------------------------------
-   LEFT / START RAIL: LIVE UNIVERSITY ENROLLMENT DOSSIER
-   -------------------------------------------------------------------------- */
+/* Live ID */
 .reg-dossier-pane {
     position: relative;
     background-color: var(--sn-beige);
@@ -210,7 +205,7 @@
         display: inline-block;
     }
 
-/* Live Readiness Checklist */
+/* Live Checklist */
 .reg-checklist {
     list-style: none;
     padding: 1.1rem 0 0;
@@ -262,9 +257,7 @@
     margin-top: 9.755rem !important;
 }
 
-/* --------------------------------------------------------------------------
-   RIGHT / END PANE: REGISTRATION FORM WORKSPACE
-   -------------------------------------------------------------------------- */
+/* Registration Form */
 .reg-form-pane {
     padding: clamp(2rem, 5vw, 4rem) clamp(1.25rem, 5vw, 4.5rem);
     display: flex;
@@ -467,9 +460,7 @@
             text-decoration: underline;
         }
 
-/* --------------------------------------------------------------------------
-   RESPONSIVE BREAKPOINTS
-   -------------------------------------------------------------------------- */
+/* Mobiles & Tablets */
 @media (max-width: 991.98px) {
     .reg-shell {
         grid-template-columns: 1fr;
@@ -492,33 +483,39 @@
     }
 }
 
-/* ==========================================================================
-   DESKTOP ZERO-SCROLL LOCK (Only when viewport can fit the entire page)
-   ========================================================================== */
-@media (min-width: 992px) and (min-height: 860px) {
-    html:has(.reg-shell),
-    body.app-body:has(.reg-shell) {
-        height: 100dvh !important;
-        min-height: 100dvh !important;
-        max-height: 100dvh !important;
-        overflow: hidden !important;
-        padding-bottom: 0 !important;
+/* Form Validation */
+.reg-input.input-validation-error,
+.login-input.input-validation-error,
+.reg-input.is-invalid,
+.login-input.is-invalid {
+    border-color: var(--sn-danger, #dc2626) !important;
+    background-color: color-mix(in srgb, var(--sn-danger, #dc2626) 6%, var(--sn-field)) !important;
+}
+
+    .reg-input.input-validation-error:focus,
+    .login-input.input-validation-error:focus {
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--sn-danger, #dc2626) 20%, transparent) !important;
     }
 
-    .bodyBg:has(.reg-shell) {
-        flex: 1 1 0% !important;
-        min-height: 0 !important;
-        overflow: hidden !important;
+/* Targets the outer <span asp-validation-for>, inner jQuery <span>, and summary */
+.auth-field-error,
+.auth-field-error span,
+.field-validation-error,
+.field-validation-error span {
+    display: block !important;
+    font-size: 0.78rem !important;
+    font-weight: 500 !important;
+    color: var(--sn-danger, #dc2626) !important;
+    margin-top: 0.35rem !important;
+    line-height: 1.35 !important;
+}
+
+    .auth-field-error:empty,
+    .field-validation-valid {
+        display: none !important;
     }
 
-    .reg-shell {
-        height: 100% !important;
-        min-height: 0 !important;
-        overflow: hidden !important;
-    }
-
-    .reg-dossier-pane,
-    .reg-form-pane {
-        height: 100%;
-    }
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+    display: none;
 }

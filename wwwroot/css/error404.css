@@ -1,8 +1,4 @@
-﻿/* ==========================================================================
-   RATTIBLY — UNFILED SYLLABUS SLIP (404 NOT FOUND)
-   ========================================================================== */
-
-.nf-shell {
+﻿.nf-shell {
     width: 100%;
     min-height: calc(100vh - 70px);
     display: grid;
@@ -13,9 +9,7 @@
     font-family: var(--sn-font-body);
 }
 
-/* --------------------------------------------------------------------------
-   START PANE: MAIN 404 STATEMENT
-   -------------------------------------------------------------------------- */
+/* Main Pane */
 .nf-main-pane {
     padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 5vw, 4.5rem);
     display: flex;
@@ -182,9 +176,7 @@
     transform: rotate(180deg);
 }
 
-/* --------------------------------------------------------------------------
-   END RAIL: ARCHIVE BINDER DIRECTORY
-   -------------------------------------------------------------------------- */
+/* Rail Pane */
 .nf-rail-pane {
     position: relative;
     background-color: var(--sn-beige);
@@ -333,9 +325,7 @@
     padding-top: 0.95rem;
 }
 
-/* --------------------------------------------------------------------------
-   MOBILE & TABLET STACKING (<= 991.98px)
-   -------------------------------------------------------------------------- */
+/* Mobiles & Tablets */
 @media (max-width: 991.98px) {
     .nf-shell {
         grid-template-columns: 1fr;
@@ -360,7 +350,6 @@
     padding-bottom: 0 !important;
 }
 
-    /* Make the main dashboard content wrapper next to the sidebar a full-height flex column */
     .app-body:has(.nf-shell) main,
     .app-body:has(.nf-shell) .bodyBg {
         display: flex !important;
