@@ -51,8 +51,8 @@
     <!-- Empty State -->
     <div class="cr-empty-state" id="crEmptyState" @(Model.Any() ? "hidden" : "")>
         <i class="fa-solid fa-book-open"></i>
-        <strong>@SharedLocalizer["No course binders yet"]</strong>
-        <p>@SharedLocalizer["Click \"New Course\" to create your first color-coded subject binder."]</p>
+        <strong>@SharedLocalizer["No course logs yet"]</strong>
+        <p>@SharedLocalizer["Click \"New Course\" to create your first color-coded subject log."]</p>
     </div>
 
     <!-- Course Binders Grid -->
@@ -86,7 +86,7 @@
 
                     <div class="cr-card__footer">
                         <span class="cr-hex-tag">@course.ColorHex</span>
-                        <span class="cr-binder-label">@SharedLocalizer["Active Binder"]</span>
+                        <span class="cr-binder-label">@SharedLocalizer["Active Log"]</span>
                     </div>
                 </div>
             </article>
@@ -101,8 +101,8 @@
     <div class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="crModalTitle">
         <div class="cr-modal__head">
             <div>
-                <span class="cr-eyebrow mb-1">NEW BINDER // CURRICULUM</span>
-                <h2 class="cr-modal__title" id="crModalTitle">@SharedLocalizer["Add Course Binder"]</h2>
+                <span class="cr-eyebrow mb-1">NEW LOG // CURRICULUM</span>
+                <h2 class="cr-modal__title" id="crModalTitle">@SharedLocalizer["Add Course Log"]</h2>
             </div>
             <button type="button" class="cr-modal__close" id="crCloseModalBtn" aria-label="@SharedLocalizer["Close"]">
                 <i class="fa-solid fa-xmark"></i>
@@ -167,9 +167,9 @@
                        maxlength="120" />
             </div>
 
-            <!-- Binder Color Selector (Presets + Unlimited Custom Color Wheel) -->
+            <!-- Log Color Selector (Presets + Unlimited Custom Color Wheel) -->
             <div class="cr-field">
-                <span class="cr-label">@SharedLocalizer["Binder Color"]</span>
+                <span class="cr-label">@SharedLocalizer["Log Color"]</span>
 
                 <div class="cr-color-picker-row">
                     <div class="cr-swatches" id="crSwatches">
@@ -200,7 +200,7 @@
                 </button>
                 <button type="submit" class="sn-btn cr-open-modal-btn" id="crSaveCourseBtn">
                     <i class="fa-solid fa-bookmark"></i>
-                    <span>@SharedLocalizer["Create Binder"]</span>
+                    <span>@SharedLocalizer["Create Log"]</span>
                 </button>
             </div>
         </form>

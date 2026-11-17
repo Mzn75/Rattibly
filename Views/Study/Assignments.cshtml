@@ -159,7 +159,7 @@
         <form id="asModalForm" class="as-modal__body" autocomplete="off">
             <!-- Assignment Title -->
             <div class="as-field">
-                <label class="as-label" for="asTitleInput">@SharedLocalizer["Deliverable Title"]</label>
+                <label class="as-label" for="asTitleInput">@SharedLocalizer["Title"]</label>
                 <input type="text"
                        id="asTitleInput"
                        class="as-input as-input--lg"
@@ -168,9 +168,9 @@
                        required />
             </div>
 
-            <!-- Course Binder Picker (Live from Courses table) -->
+            <!-- Course Log Picker (Live from Courses table) -->
             <div class="as-field">
-                <span class="as-label">@SharedLocalizer["Course Binder"]</span>
+                <span class="as-label">@SharedLocalizer["Course Log"]</span>
                 <div class="as-course-chips" id="asCourseChips">
                     <button type="button" class="as-chip is-selected" data-code="General" data-color="--sn-primary">
                         <i style="background-color: var(--sn-primary);"></i> General
@@ -250,7 +250,7 @@
                 </button>
                 <button type="submit" class="sn-btn as-open-modal-btn" id="asSaveBtn">
                     <i class="fa-solid fa-check"></i>
-                    <span>@SharedLocalizer["Log Deliverable"]</span>
+                    <span>@SharedLocalizer["Create Assignment"]</span>
                 </button>
             </div>
         </form>

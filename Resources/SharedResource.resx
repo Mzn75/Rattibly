@@ -594,4 +594,157 @@
   <data name="Network error while saving session." xml:space="preserve">
     <value>Network error while saving session.</value>
   </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>Urgent</value>
+  </data>
+  <data name="New Task" xml:space="preserve">
+    <value>New Task</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>Active</value>
+  </data>
+  <data name="Clear Completed" xml:space="preserve">
+    <value>Clear Completed</value>
+  </data>
+  <data name="Filter tasks..." xml:space="preserve">
+    <value>Filter tasks...</value>
+  </data>
+  <data name="Nothing matching this view" xml:space="preserve">
+    <value>Nothing matching this view</value>
+  </data>
+  <data name="Click \&quot;New Task\&quot; above or switch your active filter." xml:space="preserve">
+    <value>Click \"New Task\" above or switch your active filter.</value>
+  </data>
+  <data name="No due date" xml:space="preserve">
+    <value>No due date</value>
+  </data>
+  <data name="normal" xml:space="preserve">
+    <value>normal</value>
+  </data>
+  <data name="Delete task" xml:space="preserve">
+    <value>Delete task</value>
+  </data>
+  <data name="Create New Task" xml:space="preserve">
+    <value>Create New Task</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="What needs to get done?" xml:space="preserve">
+    <value>What needs to get done?</value>
+  </data>
+  <data name="e.g. Solve Chapter 5 Deadlock Problems or Revise Lecture 4" xml:space="preserve">
+    <value>e.g. Solve Chapter 5 Deadlock Problems or Revise Lecture 4</value>
+  </data>
+  <data name="Course Log" xml:space="preserve">
+    <value>Course Log</value>
+  </data>
+  <data name="Priority Level" xml:space="preserve">
+    <value>Priority Level</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Add to Task Log" xml:space="preserve">
+    <value>Add to Task Log</value>
+  </data>
+  <data name="Enrolled" xml:space="preserve">
+    <value>Enrolled</value>
+  </data>
+  <data name="Credit Hours" xml:space="preserve">
+    <value>Credit Hours</value>
+  </data>
+  <data name="New Course" xml:space="preserve">
+    <value>New Course</value>
+  </data>
+  <data name="Search by course code, name, or instructor..." xml:space="preserve">
+    <value>Search by course code, name, or instructor...</value>
+  </data>
+  <data name="No course logs yet" xml:space="preserve">
+    <value>No course logs yet</value>
+  </data>
+  <data name="Click \&quot;New Course\&quot; to create your first color-coded subject log." xml:space="preserve">
+    <value>Click \"New Course\" to create your first color-coded subject log.</value>
+  </data>
+  <data name="Delete course" xml:space="preserve">
+    <value>Delete course</value>
+  </data>
+  <data name="Active Log" xml:space="preserve">
+    <value>Active Log</value>
+  </data>
+  <data name="Add Course Log" xml:space="preserve">
+    <value>Add Course Log</value>
+  </data>
+  <data name="Course Title Preview" xml:space="preserve">
+    <value>Course Title Preview</value>
+  </data>
+  <data name="Course Code" xml:space="preserve">
+    <value>Course Code</value>
+  </data>
+  <data name="Course Name" xml:space="preserve">
+    <value>Course Name</value>
+  </data>
+  <data name="Log Color" xml:space="preserve">
+    <value>Log Color</value>
+  </data>
+  <data name="Pick any custom color" xml:space="preserve">
+    <value>Pick any custom color</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Create Log" xml:space="preserve">
+    <value>Create Log</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>Upcoming</value>
+  </data>
+  <data name="Due 48h" xml:space="preserve">
+    <value>Due 48h</value>
+  </data>
+  <data name="Submitted" xml:space="preserve">
+    <value>Submitted</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>All</value>
+  </data>
+  <data name="Due Soon" xml:space="preserve">
+    <value>Due Soon</value>
+  </data>
+  <data name="Search assignments or courses..." xml:space="preserve">
+    <value>Search assignments or courses...</value>
+  </data>
+  <data name="No assignments in this view" xml:space="preserve">
+    <value>No assignments in this view</value>
+  </data>
+  <data name="Click \&quot;New Assignment\&quot; above to log your next deliverable or lab." xml:space="preserve">
+    <value>Click \"New Assignment\" above to log your next deliverable or lab.</value>
+  </data>
+  <data name="Grade Weight" xml:space="preserve">
+    <value>Grade Weight</value>
+  </data>
+  <data name="Delete assignment" xml:space="preserve">
+    <value>Delete assignment</value>
+  </data>
+  <data name="Add Assignment" xml:space="preserve">
+    <value>Add Assignment</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="Lab" xml:space="preserve">
+    <value>Lab</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>Project</value>
+  </data>
+  <data name="Submission Deadline" xml:space="preserve">
+    <value>Submission Deadline</value>
+  </data>
+  <data name="Grade Weight (%)" xml:space="preserve">
+    <value>Grade Weight (%)</value>
+  </data>
+  <data name="Create Assignment" xml:space="preserve">
+    <value>Create Assignment</value>
+  </data>
 </root>

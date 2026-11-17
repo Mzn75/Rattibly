@@ -594,4 +594,157 @@
   <data name="Network error while saving session." xml:space="preserve">
     <value>خطأ في الشبكة أثناء حفظ الجلسة.</value>
   </data>
+  <data name="Urgent" xml:space="preserve">
+    <value>مهم</value>
+  </data>
+  <data name="New Task" xml:space="preserve">
+    <value>مهمة جديدة</value>
+  </data>
+  <data name="Active" xml:space="preserve">
+    <value>نشط</value>
+  </data>
+  <data name="Clear Completed" xml:space="preserve">
+    <value>مسح المكتمل</value>
+  </data>
+  <data name="Filter tasks..." xml:space="preserve">
+    <value>تصفية المهام...</value>
+  </data>
+  <data name="Nothing matching this view" xml:space="preserve">
+    <value>لا توجد نتائج مطابقة</value>
+  </data>
+  <data name="Click \&quot;New Task\&quot; above or switch your active filter." xml:space="preserve">
+    <value>إضغط \"مهمة جديدة\" في الأعلى أو قم بتغيير الفلتر النشط.</value>
+  </data>
+  <data name="No due date" xml:space="preserve">
+    <value>لم يتم تحديد موعد نهائي</value>
+  </data>
+  <data name="normal" xml:space="preserve">
+    <value>عادي</value>
+  </data>
+  <data name="Delete task" xml:space="preserve">
+    <value>حذف المهمة</value>
+  </data>
+  <data name="Create New Task" xml:space="preserve">
+    <value>إنشاء مهمة جديدة</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="What needs to get done?" xml:space="preserve">
+    <value>ما الذي يجب إنجازه؟</value>
+  </data>
+  <data name="e.g. Solve Chapter 5 Deadlock Problems or Revise Lecture 4" xml:space="preserve">
+    <value>مثال: حل مسائل الفصل الخامس أو مراجعة المحاضرة 4</value>
+  </data>
+  <data name="Course Log" xml:space="preserve">
+    <value>سجل الكورسات</value>
+  </data>
+  <data name="Priority Level" xml:space="preserve">
+    <value>مستوى الأهمية</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>إالغاء</value>
+  </data>
+  <data name="Add to Task Log" xml:space="preserve">
+    <value>أضف إلى سجل المهام</value>
+  </data>
+  <data name="Enrolled" xml:space="preserve">
+    <value>مسجل</value>
+  </data>
+  <data name="Credit Hours" xml:space="preserve">
+    <value>الساعات المعتمدة</value>
+  </data>
+  <data name="New Course" xml:space="preserve">
+    <value>كورس جديد</value>
+  </data>
+  <data name="Search by course code, name, or instructor..." xml:space="preserve">
+    <value>إبحث باستخدام كود الكورس, اسمه أو اسم المعلم</value>
+  </data>
+  <data name="No course logs yet" xml:space="preserve">
+    <value>لا يوجد سجل لكورساتك بعد</value>
+  </data>
+  <data name="Click \&quot;New Course\&quot; to create your first color-coded subject log." xml:space="preserve">
+    <value>إضغط \"كورس جديد\" لإنشاء كورس جديد</value>
+  </data>
+  <data name="Delete course" xml:space="preserve">
+    <value>حذف الكورس</value>
+  </data>
+  <data name="Active Log" xml:space="preserve">
+    <value>سجل نشط</value>
+  </data>
+  <data name="Add Course Log" xml:space="preserve">
+    <value>إضافة  سجل كورس</value>
+  </data>
+  <data name="Course Title Preview" xml:space="preserve">
+    <value>معاينة عنوان الكورس</value>
+  </data>
+  <data name="Course Code" xml:space="preserve">
+    <value>كود الكورس</value>
+  </data>
+  <data name="Course Name" xml:space="preserve">
+    <value>اسم الكورس</value>
+  </data>
+  <data name="Log Color" xml:space="preserve">
+    <value>لون السجل</value>
+  </data>
+  <data name="Pick any custom color" xml:space="preserve">
+    <value>اختر أي لون مخصص</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>مخصص</value>
+  </data>
+  <data name="Create Log" xml:space="preserve">
+    <value>إنشاء سجل</value>
+  </data>
+  <data name="Upcoming" xml:space="preserve">
+    <value>قريبًا</value>
+  </data>
+  <data name="Due 48h" xml:space="preserve">
+    <value>خلال 48 ساعة</value>
+  </data>
+  <data name="Submitted" xml:space="preserve">
+    <value>تم تسليمه</value>
+  </data>
+  <data name="All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Due Soon" xml:space="preserve">
+    <value>قريبًا</value>
+  </data>
+  <data name="Search assignments or courses..." xml:space="preserve">
+    <value>ابحث عن التكليفات أو الكورسات</value>
+  </data>
+  <data name="No assignments in this view" xml:space="preserve">
+    <value>لم يتم العثور على تكليفات</value>
+  </data>
+  <data name="Click \&quot;New Assignment\&quot; above to log your next deliverable or lab." xml:space="preserve">
+    <value>إضغط على \"تكليف جديد\" لتسجيل تكليف جديد.</value>
+  </data>
+  <data name="Grade Weight" xml:space="preserve">
+    <value>نسبة الدرجة</value>
+  </data>
+  <data name="Delete assignment" xml:space="preserve">
+    <value>حذف التكليف</value>
+  </data>
+  <data name="Add Assignment" xml:space="preserve">
+    <value>إضافة تكليف</value>
+  </data>
+  <data name="Title" xml:space="preserve">
+    <value>العنوان</value>
+  </data>
+  <data name="Lab" xml:space="preserve">
+    <value>لاب / معمل</value>
+  </data>
+  <data name="Project" xml:space="preserve">
+    <value>مشروع</value>
+  </data>
+  <data name="Submission Deadline" xml:space="preserve">
+    <value>الموعد النهائي للتسليم</value>
+  </data>
+  <data name="Grade Weight (%)" xml:space="preserve">
+    <value>نسبة الدرجة (%)</value>
+  </data>
+  <data name="Create Assignment" xml:space="preserve">
+    <value>إنشاء التكليف</value>
+  </data>
 </root>
