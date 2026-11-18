@@ -612,8 +612,8 @@
   <data name="Nothing matching this view" xml:space="preserve">
     <value>Nothing matching this view</value>
   </data>
-  <data name="Click \&quot;New Task\&quot; above or switch your active filter." xml:space="preserve">
-    <value>Click \"New Task\" above or switch your active filter.</value>
+  <data name="Click &quot;New Task&quot; above or switch your active filter." xml:space="preserve">
+    <value>Click "New Task" above or switch your active filter.</value>
   </data>
   <data name="No due date" xml:space="preserve">
     <value>No due date</value>
@@ -663,8 +663,8 @@
   <data name="No course logs yet" xml:space="preserve">
     <value>No course logs yet</value>
   </data>
-  <data name="Click \&quot;New Course\&quot; to create your first color-coded subject log." xml:space="preserve">
-    <value>Click \"New Course\" to create your first color-coded subject log.</value>
+  <data name="Click &quot;New Course&quot; to create your first color-coded subject log." xml:space="preserve">
+    <value>Click "New Course" to create your first color-coded subject log.</value>
   </data>
   <data name="Delete course" xml:space="preserve">
     <value>Delete course</value>
@@ -717,8 +717,8 @@
   <data name="No assignments in this view" xml:space="preserve">
     <value>No assignments in this view</value>
   </data>
-  <data name="Click \&quot;New Assignment\&quot; above to log your next deliverable or lab." xml:space="preserve">
-    <value>Click \"New Assignment\" above to log your next deliverable or lab.</value>
+  <data name="Click &quot;New Assignment&quot; above to log your next deliverable or lab." xml:space="preserve">
+    <value>Click "New Assignment" above to log your next deliverable or lab.</value>
   </data>
   <data name="Grade Weight" xml:space="preserve">
     <value>Grade Weight</value>
@@ -746,5 +746,32 @@
   </data>
   <data name="Create Assignment" xml:space="preserve">
     <value>Create Assignment</value>
+  </data>
+  <data name="Enrolled Load" xml:space="preserve">
+    <value>Enrolled Load</value>
+  </data>
+  <data name="Pending Tasks" xml:space="preserve">
+    <value>Pending Tasks</value>
+  </data>
+  <data name="Weekly Goal Progress" xml:space="preserve">
+    <value>Weekly Goal Progress</value>
+  </data>
+  <data name="Goal" xml:space="preserve">
+    <value>Goal</value>
+  </data>
+  <data name="No pending tasks yet. Add tasks from your To-Do ledger." xml:space="preserve">
+    <value>No pending tasks yet. Add tasks from your To-Do ledger.</value>
+  </data>
+  <data name="No sessions scheduled today" xml:space="preserve">
+    <value>No sessions scheduled today</value>
+  </data>
+  <data name="Your Study Plan blocks will appear here once configured." xml:space="preserve">
+    <value>Your Study Plan blocks will appear here once configured.</value>
+  </data>
+  <data name="No active project pinned" xml:space="preserve">
+    <value>No active project pinned</value>
+  </data>
+  <data name="Track team milestones and deliverables here once Projects is active." xml:space="preserve">
+    <value>Track team milestones and deliverables here once Projects is active.</value>
   </data>
 </root>

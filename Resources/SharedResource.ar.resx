@@ -612,8 +612,8 @@
   <data name="Nothing matching this view" xml:space="preserve">
     <value>لا توجد نتائج مطابقة</value>
   </data>
-  <data name="Click \&quot;New Task\&quot; above or switch your active filter." xml:space="preserve">
-    <value>إضغط \"مهمة جديدة\" في الأعلى أو قم بتغيير الفلتر النشط.</value>
+  <data name="Click &quot;New Task&quot; above or switch your active filter." xml:space="preserve">
+    <value>إضغط "مهمة جديدة" في الأعلى أو قم بتغيير الفلتر النشط.</value>
   </data>
   <data name="No due date" xml:space="preserve">
     <value>لم يتم تحديد موعد نهائي</value>
@@ -663,8 +663,8 @@
   <data name="No course logs yet" xml:space="preserve">
     <value>لا يوجد سجل لكورساتك بعد</value>
   </data>
-  <data name="Click \&quot;New Course\&quot; to create your first color-coded subject log." xml:space="preserve">
-    <value>إضغط \"كورس جديد\" لإنشاء كورس جديد</value>
+  <data name="Click &quot;New Course&quot; to create your first color-coded subject log." xml:space="preserve">
+    <value>إضغط "كورس جديد" لإنشاء كورس جديد</value>
   </data>
   <data name="Delete course" xml:space="preserve">
     <value>حذف الكورس</value>
@@ -717,8 +717,8 @@
   <data name="No assignments in this view" xml:space="preserve">
     <value>لم يتم العثور على تكليفات</value>
   </data>
-  <data name="Click \&quot;New Assignment\&quot; above to log your next deliverable or lab." xml:space="preserve">
-    <value>إضغط على \"تكليف جديد\" لتسجيل تكليف جديد.</value>
+  <data name="Click &quot;New Assignment&quot; above to log your next deliverable or lab." xml:space="preserve">
+    <value>إضغط على "تكليف جديد" لتسجيل تكليف جديد.</value>
   </data>
   <data name="Grade Weight" xml:space="preserve">
     <value>نسبة الدرجة</value>
@@ -746,5 +746,32 @@
   </data>
   <data name="Create Assignment" xml:space="preserve">
     <value>إنشاء التكليف</value>
+  </data>
+  <data name="Enrolled Load" xml:space="preserve">
+    <value>إجمالي المسجل</value>
+  </data>
+  <data name="Pending Tasks" xml:space="preserve">
+    <value>المهام قيد الانتظار</value>
+  </data>
+  <data name="Weekly Goal Progress" xml:space="preserve">
+    <value>تقدم الهدف الأسبوعي</value>
+  </data>
+  <data name="Goal" xml:space="preserve">
+    <value>الهدف</value>
+  </data>
+  <data name="No pending tasks yet. Add tasks from your To-Do ledger." xml:space="preserve">
+    <value>لا توجد مهام قيد الانتظار, قم بإضافة مهام من سجل المهمات</value>
+  </data>
+  <data name="No sessions scheduled today" xml:space="preserve">
+    <value>لا يوجد جلسات مجدولة اليوم</value>
+  </data>
+  <data name="Your Study Plan blocks will appear here once configured." xml:space="preserve">
+    <value>ستظهر خطتك الدراسية هنا بمجرد انتهائك من إعدادها</value>
+  </data>
+  <data name="No active project pinned" xml:space="preserve">
+    <value>لا يوجد مشروع نشط مثبت</value>
+  </data>
+  <data name="Track team milestones and deliverables here once Projects is active." xml:space="preserve">
+    <value>تابع إنجازات الفريق ونتائجه بمجرد إضافة مشروع نشط</value>
   </data>
 </root>
