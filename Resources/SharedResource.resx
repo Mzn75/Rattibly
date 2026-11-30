@@ -321,8 +321,8 @@
   <data name="Pick Up Where You Left Off" xml:space="preserve">
     <value>Pick Up Where You Left Off</value>
   </data>
-  <data name="Sign in to check your upcoming deadlines and GPA standing." xml:space="preserve">
-    <value>Sign in to check your upcoming deadlines and GPA standing.</value>
+  <data name="Sign in to check your upcoming deadlines and GPA." xml:space="preserve">
+    <value>Sign in to check your upcoming deadlines and GPA.</value>
   </data>
   <data name="Or sign in with email" xml:space="preserve">
     <value>Or sign in with email</value>
