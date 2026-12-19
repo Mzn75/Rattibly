@@ -72,6 +72,7 @@ namespace Rattibly.Controllers
                 EndTime = end.ToString(@"hh\:mm"),
                 BlockType = string.IsNullOrWhiteSpace(request.BlockType) ? "Study" : request.BlockType.Trim(),
                 LocationOrNotes = string.IsNullOrWhiteSpace(request.LocationOrNotes) ? null : request.LocationOrNotes.Trim(),
+                Status = "ToStudy",
                 CreatedAt = DateTime.UtcNow
             };
 
@@ -113,6 +114,25 @@ namespace Rattibly.Controllers
             return Ok(new { success = true });
         }
 
+        [HttpPost("UpdateStatus")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> UpdateStatus([FromBody] UpdateBlockStatusRequest request)
+        {
+            var userId = _userManager.GetUserId(User);
+            var block = await _context.StudyBlocks
+                .FirstOrDefaultAsync(b => b.Id == request.Id && b.UserId == userId);
+
+            if (block == null)
+                return NotFound();
+
+            var allowed = new[] { "ToStudy", "InProgress", "Done" };
+            block.Status = allowed.Contains(request.Status) ? request.Status : "ToStudy";
+
+            await _context.SaveChangesAsync();
+
+            return Ok(new { success = true, status = block.Status });
+        }
+
         public record CreateStudyBlockRequest(
             string Title,
             string? CourseCode,
@@ -123,5 +143,7 @@ namespace Rattibly.Controllers
             string? BlockType,
             string? LocationOrNotes
         );
+
+        public record UpdateBlockStatusRequest(int Id, string Status);
     }
 }

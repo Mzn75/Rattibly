@@ -46,6 +46,10 @@ namespace Rattibly.Models
         [MaxLength(160)]
         public string? LocationOrNotes { get; set; }
 
+        [Required]
+        [MaxLength(20)]
+        public string Status { get; set; } = "ToStudy"; // ToStudy | InProgress | Done
+
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     }
 }

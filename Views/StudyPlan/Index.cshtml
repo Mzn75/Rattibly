@@ -41,6 +41,13 @@
     }
     var weeklyHours = Math.Round(totalMinutes / 60.0, 1);
     var todayBlocksCount = Model.Count(b => b.DayOfWeekIndex == todayIdx);
+
+    var kanbanColumns = new[]
+    {
+        new { Key = "ToStudy",    Label = SharedLocalizer["To Study"].Value,    Icon = "fa-regular fa-circle" },
+        new { Key = "InProgress", Label = SharedLocalizer["In Progress"].Value, Icon = "fa-solid fa-bolt" },
+        new { Key = "Done",       Label = SharedLocalizer["Done"].Value,        Icon = "fa-regular fa-circle-check" }
+    };
 }
 
 <link rel="stylesheet" href="~/css/courses.css" asp-append-version="true" />
@@ -81,7 +88,7 @@
         </div>
     </header>
 
-    <!-- Filter & Search Toolbar -->
+    <!-- Filter, View Switcher & Search Toolbar -->
     <div class="as-toolbar">
         <div class="as-filter-tabs" role="tablist">
             <button type="button" class="as-filter-btn is-active" data-day="all">
@@ -98,9 +105,22 @@
             }
         </div>
 
-        <div class="as-search-box">
-            <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="search" id="spSearchInput" placeholder="@SharedLocalizer["Search study blocks or courses..."]" />
+        <div class="sp-toolbar-right">
+            <div class="sp-view-switch" role="group" aria-label="@SharedLocalizer["View mode"]">
+                <button type="button" class="sp-view-btn is-active" data-view="week">
+                    <i class="fa-regular fa-calendar"></i>
+                    <span>@SharedLocalizer["Week"]</span>
+                </button>
+                <button type="button" class="sp-view-btn" data-view="board">
+                    <i class="fa-solid fa-table-columns"></i>
+                    <span>@SharedLocalizer["Board"]</span>
+                </button>
+            </div>
+
+            <div class="as-search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="spSearchInput" placeholder="@SharedLocalizer["Search study blocks or courses..."]" />
+            </div>
         </div>
     </div>
 
@@ -182,6 +202,67 @@
                         </li>
                     }
                 </ul>
+            </div>
+        }
+    </div>
+
+    <!-- Kanban Board View -->
+    <div class="sp-board-grid" id="spBoardGrid" hidden>
+        @foreach (var col in kanbanColumns)
+        {
+            var colBlocks = Model
+                .Where(b => (b.Status ?? "ToStudy") == col.Key)
+                .OrderBy(b => b.DayOfWeekIndex)
+                .ThenBy(b => b.StartTime)
+                .ToList();
+
+            <div class="db-panel sp-kanban-col" data-status="@col.Key">
+                <div class="db-panel__head">
+                    <div class="sp-day-title-row">
+                        <i class="@col.Icon sp-col-icon"></i>
+                        <h2 class="db-panel__title">@col.Label</h2>
+                    </div>
+                    <span class="db-badge db-badge--neutral sp-col-count">@colBlocks.Count</span>
+                </div>
+
+                <ul class="sp-kanban-list" data-dropzone="@col.Key">
+                    @foreach (var block in colBlocks)
+                    {
+                        var accent = block.ColorToken.StartsWith("#") ? block.ColorToken : $"var({block.ColorToken})";
+
+                        <li class="as-item sp-block-item sp-kanban-card"
+                            draggable="true"
+                            data-id="@block.Id"
+                            data-day="@block.DayOfWeekIndex"
+                            data-status="@col.Key"
+                            style="--item-accent: @accent;">
+                            <div class="as-item__spine"></div>
+
+                            <div class="as-item__body">
+                                <div class="as-item__top-row">
+                                    <span class="sp-time-pill" dir="ltr">@shortDayNames[block.DayOfWeekIndex] · @block.StartTime</span>
+                                    <span class="as-course-pill">
+                                        <i style="background-color: @accent;"></i> @block.CourseCode
+                                    </span>
+                                </div>
+
+                                <div class="as-item__title">@block.Title</div>
+
+                                <div class="as-item__meta">
+                                    <span class="as-cat-pill">@SharedLocalizer[block.BlockType]</span>
+                                    @if (!string.IsNullOrWhiteSpace(block.LocationOrNotes))
+                                    {
+                                        <span><i class="fa-solid fa-location-dot"></i> @block.LocationOrNotes</span>
+                                    }
+                                </div>
+                            </div>
+                        </li>
+                    }
+                </ul>
+
+                <div class="sp-day-empty sp-col-empty" @(colBlocks.Any() ? "hidden" : "")>
+                    @SharedLocalizer["Drop a study block here"]
+                </div>
             </div>
         }
     </div>
@@ -317,6 +398,8 @@
 
             const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("CreateBlock", "StudyPlan")));
             const DELETE_URL = @Html.Raw(Json.Serialize(Url.Action("DeleteBlock", "StudyPlan")));
+            const STATUS_URL = @Html.Raw(Json.Serialize(Url.Action("UpdateStatus", "StudyPlan")));
+            const shortDays = @Html.Raw(Json.Serialize(shortDayNames));
             const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
             const todayIdx = parseInt(document.getElementById("spWeekGrid")?.dataset.today || "0", 10);
 
@@ -344,6 +427,7 @@
             const locationInput = document.getElementById("spLocationInput");
 
             const weekGrid = document.getElementById("spWeekGrid");
+            const boardGrid = document.getElementById("spBoardGrid");
             const searchInput = document.getElementById("spSearchInput");
             const totalBlocksEl = document.getElementById("spTotalBlocks");
             const weeklyHoursEl = document.getElementById("spWeeklyHours");
@@ -352,6 +436,7 @@
             let activeDayFilter = "all";
             let selectedCourse = { code: "General", color: "--sn-primary" };
             let selectedType = "Study";
+            let draggedCard = null;
 
             function openModal(presetDay) {
                 if (typeof presetDay === "number" && presetDay >= 0 && presetDay <= 6) {
@@ -402,6 +487,48 @@
                 selectedType = opt.dataset.type;
             });
 
+            // Switch between Week Grid and Kanban Board (remembers last choice)
+            function setViewMode(mode) {
+                const isBoard = mode === "board";
+                weekGrid.hidden = isBoard;
+                boardGrid.hidden = !isBoard;
+                document.querySelectorAll(".sp-view-btn").forEach(btn => {
+                    btn.classList.toggle("is-active", btn.dataset.view === mode);
+                });
+                localStorage.setItem("rattibly_sp_view", mode);
+            }
+
+            document.querySelectorAll(".sp-view-btn").forEach(btn => {
+                btn.addEventListener("click", () => setViewMode(btn.dataset.view));
+            });
+
+            function refreshBoardState() {
+                if (!boardGrid) return;
+                const query = searchInput.value.trim().toLowerCase();
+
+                boardGrid.querySelectorAll(".sp-kanban-col").forEach(col => {
+                    const cards = Array.from(col.querySelectorAll(".sp-kanban-card"));
+                    let visible = 0;
+
+                    cards.forEach(card => {
+                        const day = parseInt(card.dataset.day || "0", 10);
+                        const matchesDay =
+                            activeDayFilter === "all" ||
+                            (activeDayFilter === "today" && day === todayIdx) ||
+                            (String(day) === activeDayFilter);
+                        const matchesSearch = !query || card.textContent.toLowerCase().includes(query);
+
+                        card.hidden = !(matchesDay && matchesSearch);
+                        if (!card.hidden) visible++;
+                    });
+
+                    const countBadge = col.querySelector(".sp-col-count");
+                    const emptyBox = col.querySelector(".sp-col-empty");
+                    if (countBadge) countBadge.textContent = visible;
+                    if (emptyBox) emptyBox.hidden = visible > 0;
+                });
+            }
+
             function refreshState() {
                 const query = searchInput.value.trim().toLowerCase();
                 const dayPanels = Array.from(weekGrid.querySelectorAll(".sp-day-panel"));
@@ -443,6 +570,8 @@
                 const hrs = Math.round((totalMinutes / 60) * 10) / 10;
                 weeklyHoursEl.textContent = `${hrs}h`;
                 todayBlocksEl.textContent = todayCount;
+
+                refreshBoardState();
             }
 
             function buildBlockElement(data) {
@@ -471,6 +600,44 @@
                     <button type="button" class="as-del-btn sp-del-btn" title="${i18n.deleteTitle}">
                         <i class="fa-regular fa-trash-can"></i>
                     </button>
+                `;
+
+                li.querySelector(".sp-code-text").textContent = data.courseCode;
+                li.querySelector(".sp-type-text").textContent = data.blockType;
+                li.querySelector(".as-item__title").textContent = data.title;
+                if (data.locationOrNotes) {
+                    li.querySelector(".sp-loc-text").textContent = data.locationOrNotes;
+                }
+
+                return li;
+            }
+
+            function buildBoardCardElement(data) {
+                const accent = data.colorToken.startsWith("#") ? data.colorToken : `var(${data.colorToken})`;
+                const dayShort = shortDays[data.dayOfWeekIndex] || "";
+                const li = document.createElement("li");
+                li.className = "as-item sp-block-item sp-kanban-card";
+                li.setAttribute("draggable", "true");
+                li.dataset.id = data.id;
+                li.dataset.day = data.dayOfWeekIndex;
+                li.dataset.status = data.status || "ToStudy";
+                li.style.setProperty("--item-accent", accent);
+
+                li.innerHTML = `
+                    <div class="as-item__spine"></div>
+                    <div class="as-item__body">
+                        <div class="as-item__top-row">
+                            <span class="sp-time-pill" dir="ltr">${dayShort} · ${data.startTime}</span>
+                            <span class="as-course-pill">
+                                <i style="background-color: ${accent};"></i> <span class="sp-code-text"></span>
+                            </span>
+                        </div>
+                        <div class="as-item__title"></div>
+                        <div class="as-item__meta">
+                            <span class="as-cat-pill sp-type-text"></span>
+                            ${data.locationOrNotes ? `<span><i class="fa-solid fa-location-dot"></i> <span class="sp-loc-text"></span></span>` : ""}
+                        </div>
+                    </div>
                 `;
 
                 li.querySelector(".sp-code-text").textContent = data.courseCode;
@@ -548,6 +715,11 @@
                     const li = buildBlockElement(data);
                     insertSortedBlock(data.dayOfWeekIndex, li);
 
+                    const toStudyList = boardGrid?.querySelector('.sp-kanban-list[data-dropzone="ToStudy"]');
+                    if (toStudyList) {
+                        toStudyList.appendChild(buildBoardCardElement(data));
+                    }
+
                     titleInput.value = "";
                     locationInput.value = "";
                     saveBtn.disabled = false;
@@ -576,8 +748,59 @@
 
                 if (res.ok) {
                     item.remove();
+                    boardGrid?.querySelector(`.sp-kanban-card[data-id="${id}"]`)?.remove();
                     refreshState();
                 }
+            });
+
+            // Kanban Drag & Drop
+            boardGrid?.addEventListener("dragstart", (e) => {
+                const card = e.target.closest(".sp-kanban-card");
+                if (!card) return;
+                draggedCard = card;
+                card.classList.add("is-dragging");
+                e.dataTransfer.effectAllowed = "move";
+                e.dataTransfer.setData("text/plain", card.dataset.id);
+            });
+
+            boardGrid?.addEventListener("dragend", () => {
+                draggedCard?.classList.remove("is-dragging");
+                draggedCard = null;
+                boardGrid.querySelectorAll(".sp-kanban-col").forEach(c => c.classList.remove("is-drag-over"));
+            });
+
+            boardGrid?.querySelectorAll(".sp-kanban-col").forEach(col => {
+                col.addEventListener("dragover", (e) => {
+                    e.preventDefault();
+                    col.classList.add("is-drag-over");
+                });
+
+                col.addEventListener("dragleave", (e) => {
+                    if (!col.contains(e.relatedTarget)) col.classList.remove("is-drag-over");
+                });
+
+                col.addEventListener("drop", async (e) => {
+                    e.preventDefault();
+                    col.classList.remove("is-drag-over");
+                    if (!draggedCard) return;
+
+                    const targetStatus = col.dataset.status;
+                    const dropList = col.querySelector(".sp-kanban-list");
+                    const id = parseInt(draggedCard.dataset.id, 10);
+
+                    dropList.appendChild(draggedCard);
+                    draggedCard.dataset.status = targetStatus;
+                    refreshBoardState();
+
+                    await fetch(STATUS_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "RequestVerificationToken": token
+                        },
+                        body: JSON.stringify({ id, status: targetStatus })
+                    });
+                });
             });
 
             // Filter tabs & search
@@ -591,6 +814,9 @@
             });
 
             searchInput.addEventListener("input", refreshState);
+
+            const savedView = localStorage.getItem("rattibly_sp_view");
+            if (savedView === "board") setViewMode("board");
             refreshState();
         })();
     </script>
