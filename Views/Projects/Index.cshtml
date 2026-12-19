@@ -1,0 +1,793 @@
+@using Rattibly
+@using Rattibly.Models
+@using Microsoft.Extensions.Localization
+@model List<ProjectItem>
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewData["Title"] = SharedLocalizer["Projects"];
+    var courses = (IEnumerable<Course>)(ViewBag.Courses ?? Enumerable.Empty<Course>());
+    var activeCount = Model.Count(p => !p.IsCompleted);
+    var totalMilestones = Model.Sum(p => p.Milestones.Count);
+    var doneMilestones = Model.Sum(p => p.Milestones.Count(m => m.IsCompleted));
+    var completedCount = Model.Count(p => p.IsCompleted);
+    var defaultDueValue = DateTime.Today.AddDays(14).ToString("yyyy-MM-dd");
+}
+
+<link rel="stylesheet" href="~/css/courses.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/assignments.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/projects.css" asp-append-version="true" />
+
+<section class="cr-shell">
+    @Html.AntiForgeryToken()
+
+    <!-- Header -->
+    <header class="cr-header">
+        <div>
+            <span class="cr-eyebrow">PROJECT BOARD // @DateTime.Now.Year</span>
+            <h1 class="cr-title">@SharedLocalizer["Projects"]</h1>
+        </div>
+
+        <div class="cr-header__right">
+            <div class="cr-telemetry">
+                <div class="cr-stat-cell">
+                    <span>@SharedLocalizer["Active"]</span>
+                    <strong id="pjActiveCount">@activeCount</strong>
+                </div>
+                <div class="cr-stat-cell">
+                    <span>@SharedLocalizer["Milestones"]</span>
+                    <strong id="pjMilestoneCount">@doneMilestones/@totalMilestones</strong>
+                </div>
+                <div class="cr-stat-cell">
+                    <span>@SharedLocalizer["Completed"]</span>
+                    <strong id="pjCompletedCount">@completedCount</strong>
+                </div>
+            </div>
+
+            <button type="button" class="sn-btn cr-open-modal-btn" id="pjOpenModalBtn">
+                <i class="fa-solid fa-plus"></i>
+                <span>@SharedLocalizer["New Project"]</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Filter & Search Toolbar -->
+    <div class="as-toolbar">
+        <div class="as-filter-tabs" role="tablist">
+            <button type="button" class="as-filter-btn is-active" data-filter="all">
+                @SharedLocalizer["All"]
+            </button>
+            <button type="button" class="as-filter-btn" data-filter="active">
+                @SharedLocalizer["Active"]
+            </button>
+            <button type="button" class="as-filter-btn" data-filter="pinned">
+                @SharedLocalizer["Pinned"]
+            </button>
+            <button type="button" class="as-filter-btn" data-filter="completed">
+                @SharedLocalizer["Completed"]
+            </button>
+        </div>
+
+        <div class="as-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="pjSearchInput" placeholder="@SharedLocalizer["Search projects or courses..."]" />
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="cr-empty-state" id="pjEmptyState" @(Model.Any() ? "hidden" : "")>
+        <i class="fa-solid fa-folder-open"></i>
+        <strong>@SharedLocalizer["No projects in this view"]</strong>
+        <p>@SharedLocalizer["Click \"New Project\" above to organize a course project and its milestones."]</p>
+    </div>
+
+    <!-- Projects Binder Cards Grid -->
+    <div class="cr-grid pj-grid" id="pjGrid">
+        @foreach (var project in Model)
+        {
+            var accentColor = project.ColorToken.StartsWith("#")
+                ? project.ColorToken
+                : $"var({project.ColorToken})";
+
+            var msTotal = project.Milestones.Count;
+            var msDone = project.Milestones.Count(m => m.IsCompleted);
+            var msPct = msTotal > 0 ? (int)Math.Round((msDone * 100.0) / msTotal) : 0;
+            var dueText = project.DueDate.HasValue
+                ? project.DueDate.Value.ToString("MMM dd, yyyy")
+                : SharedLocalizer["No deadline"].Value;
+
+            <article class="cr-card @(project.IsCompleted ? "is-completed" : "")"
+                     data-id="@project.Id"
+                     data-status="@(project.IsCompleted ? "completed" : "active")"
+                     data-pinned="@(project.IsPinned ? "true" : "false")"
+                     style="--course-accent: @accentColor;">
+                <div class="cr-card__spine"></div>
+
+                <div class="cr-card__body">
+                    <div class="cr-card__top">
+                        <span class="cr-card__code">
+                            <i class="cr-dot"></i>
+                            @project.CourseCode
+                            @if (project.IsPinned)
+                            {
+                                <span class="as-cat-pill">@SharedLocalizer["Pinned"]</span>
+                            }
+                        </span>
+
+                        <div class="pj-card__actions">
+                            <button type="button"
+                                    class="pj-icon-btn pj-pin-btn @(project.IsPinned ? "is-pinned" : "")"
+                                    title="@SharedLocalizer["Pin to Dashboard"]"
+                                    aria-label="@SharedLocalizer["Pin to Dashboard"]">
+                                <i class="fa-solid fa-thumbtack"></i>
+                            </button>
+                            <button type="button"
+                                    class="pj-icon-btn pj-complete-btn @(project.IsCompleted ? "is-complete" : "")"
+                                    title="@SharedLocalizer["Mark as Completed"]"
+                                    aria-label="@SharedLocalizer["Mark as Completed"]">
+                                <i class="fa-solid fa-circle-check"></i>
+                            </button>
+                            <button type="button"
+                                    class="cr-del-btn pj-del-btn"
+                                    title="@SharedLocalizer["Delete project"]"
+                                    aria-label="@SharedLocalizer["Delete project"]">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <h2 class="cr-card__name">@project.Title</h2>
+
+                    @if (!string.IsNullOrWhiteSpace(project.Description))
+                    {
+                        <p class="pj-card__desc">@project.Description</p>
+                    }
+
+                    <div class="pj-meta-row">
+                        <div class="cr-card__meta">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>@dueText</span>
+                        </div>
+                        <div class="cr-card__meta">
+                            <i class="fa-solid fa-users"></i>
+                            <span>@(string.IsNullOrWhiteSpace(project.TeamLabel) ? SharedLocalizer["Solo Project"].Value : project.TeamLabel)</span>
+                        </div>
+                    </div>
+
+                    <!-- Milestone Progress Bar -->
+                    <div class="pj-progress-block">
+                        <div class="pj-progress-head">
+                            <span>@SharedLocalizer["Milestones"]</span>
+                            <span class="pj-progress-label">@msDone / @msTotal (@msPct%)</span>
+                        </div>
+                        <div class="db-mini-progress">
+                            <span class="pj-progress-fill" style="width: @msPct%; background-color: @accentColor;"></span>
+                        </div>
+                    </div>
+
+                    <!-- Milestones Checklist -->
+                    <ul class="pj-milestones">
+                        @foreach (var ms in project.Milestones)
+                        {
+                            <li class="pj-milestone-item @(ms.IsCompleted ? "is-done" : "")" data-ms-id="@ms.Id">
+                                <label class="as-check">
+                                    <input type="checkbox" class="pj-ms-checkbox" @(ms.IsCompleted ? "checked" : "") />
+                                    <span class="as-check__box"><i class="fa-solid fa-check"></i></span>
+                                </label>
+                                <span class="pj-milestone-title">@ms.Title</span>
+                                <button type="button" class="pj-ms-del-btn" title="@SharedLocalizer["Remove milestone"]">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- Quick Add Milestone Input -->
+                    <form class="pj-milestone-add" autocomplete="off">
+                        <input type="text"
+                               class="cr-input pj-milestone-input"
+                               placeholder="@SharedLocalizer["Add milestone..."]"
+                               maxlength="180" />
+                        <button type="submit" class="sn-btn pj-milestone-add-btn" title="@SharedLocalizer["Add"]">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </form>
+
+                    <div class="cr-card__footer">
+                        <span class="cr-hex-tag pj-footer-status">
+                            @(project.IsCompleted ? SharedLocalizer["Completed"] : SharedLocalizer["In Progress"])
+                        </span>
+                        <span class="cr-binder-label">@SharedLocalizer["Project Board"]</span>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+</section>
+
+<!-- ======================================================================
+     PROJECT COMPOSER MODAL POPUP
+     ====================================================================== -->
+<div class="as-modal-overlay" id="pjModalOverlay" hidden aria-hidden="true">
+    <div class="as-modal" role="dialog" aria-modal="true" aria-labelledby="pjModalTitle">
+        <div class="as-modal__head">
+            <div>
+                <span class="as-eyebrow mb-1">NEW PROJECT // BOARD</span>
+                <h2 class="as-modal__title" id="pjModalTitle">@SharedLocalizer["Create Project"]</h2>
+            </div>
+            <button type="button" class="as-modal__close" id="pjCloseModalBtn" aria-label="@SharedLocalizer["Close"]">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="pjModalForm" class="as-modal__body" autocomplete="off">
+            <!-- Project Title -->
+            <div class="as-field">
+                <label class="as-label" for="pjTitleInput">@SharedLocalizer["Project Title"]</label>
+                <input type="text"
+                       id="pjTitleInput"
+                       class="as-input as-input--lg"
+                       placeholder="@SharedLocalizer["e.g. Distributed Key-Value Store or Senior Capstone"]"
+                       maxlength="180"
+                       required />
+            </div>
+
+            <!-- Course Log Picker -->
+            <div class="as-field">
+                <span class="as-label">@SharedLocalizer["Course Log"]</span>
+                <div class="as-course-chips" id="pjCourseChips">
+                    <button type="button" class="as-chip is-selected" data-code="General" data-color="--sn-primary">
+                        <i style="background-color: var(--sn-primary);"></i> General
+                    </button>
+                    @foreach (var c in courses)
+                    {
+                        <button type="button" class="as-chip" data-code="@c.Code" data-color="@c.ColorHex">
+                            <i style="background-color: @c.ColorHex;"></i> @c.Code
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <!-- Target Deadline & Team -->
+            <div class="as-field-row">
+                <div class="as-field">
+                    <label class="as-label" for="pjDueDateInput">
+                        @SharedLocalizer["Target Deadline"] <span>(@SharedLocalizer["Optional"])</span>
+                    </label>
+                    <input type="date"
+                           id="pjDueDateInput"
+                           class="as-input"
+                           value="@defaultDueValue" />
+                </div>
+
+                <div class="as-field">
+                    <label class="as-label" for="pjTeamInput">
+                        @SharedLocalizer["Team / Role"] <span>(@SharedLocalizer["Optional"])</span>
+                    </label>
+                    <input type="text"
+                           id="pjTeamInput"
+                           class="as-input"
+                           placeholder="@SharedLocalizer["e.g. Solo or Team of 3"]"
+                           maxlength="80" />
+                </div>
+            </div>
+
+            <!-- Short Description -->
+            <div class="as-field">
+                <label class="as-label" for="pjDescInput">
+                    @SharedLocalizer["Summary / Deliverables"] <span>(@SharedLocalizer["Optional"])</span>
+                </label>
+                <input type="text"
+                       id="pjDescInput"
+                       class="as-input"
+                       placeholder="@SharedLocalizer["e.g. Backend API, documentation, and final demo slides"]"
+                       maxlength="300" />
+            </div>
+
+            <!-- Initial Milestones -->
+            <div class="as-field">
+                <label class="as-label" for="pjMilestonesInput">
+                    @SharedLocalizer["Initial Milestones"] <span>(@SharedLocalizer["Comma-separated, Optional"])</span>
+                </label>
+                <input type="text"
+                       id="pjMilestonesInput"
+                       class="as-input"
+                       placeholder="@SharedLocalizer["e.g. Proposal, Core Implementation, Testing, Presentation"]" />
+            </div>
+
+            <!-- Pin to Dashboard -->
+            <label class="pj-pin-row">
+                <span class="as-check">
+                    <input type="checkbox" id="pjPinInput" checked />
+                    <span class="as-check__box"><i class="fa-solid fa-check"></i></span>
+                </span>
+                <span>@SharedLocalizer["Pin this project to Dashboard snapshot"]</span>
+            </label>
+
+            <div class="as-modal__error" id="pjModalError" hidden></div>
+
+            <div class="as-modal__foot">
+                <button type="button" class="sn-btn as-btn-cancel" id="pjCancelModalBtn">
+                    @SharedLocalizer["Cancel"]
+                </button>
+                <button type="submit" class="sn-btn cr-open-modal-btn" id="pjSaveBtn">
+                    <i class="fa-solid fa-folder-plus"></i>
+                    <span>@SharedLocalizer["Create Project"]</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            "use strict";
+
+            const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("CreateProject", "Projects")));
+            const ADD_MS_URL = @Html.Raw(Json.Serialize(Url.Action("AddMilestone", "Projects")));
+            const TOGGLE_MS_URL = @Html.Raw(Json.Serialize(Url.Action("ToggleMilestone", "Projects")));
+            const DELETE_MS_URL = @Html.Raw(Json.Serialize(Url.Action("DeleteMilestone", "Projects")));
+            const TOGGLE_PIN_URL = @Html.Raw(Json.Serialize(Url.Action("TogglePin", "Projects")));
+            const TOGGLE_COMPLETE_URL = @Html.Raw(Json.Serialize(Url.Action("ToggleComplete", "Projects")));
+            const DELETE_PROJECT_URL = @Html.Raw(Json.Serialize(Url.Action("DeleteProject", "Projects")));
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+            const i18n = {
+                titleRequired: @Html.Raw(Json.Serialize(SharedLocalizer["Please enter a project title."].Value)),
+                saveFailed: @Html.Raw(Json.Serialize(SharedLocalizer["Could not create project. Please try again."].Value)),
+                networkError: @Html.Raw(Json.Serialize(SharedLocalizer["Network error while saving project."].Value)),
+                milestonesLabel: @Html.Raw(Json.Serialize(SharedLocalizer["Milestones"].Value)),
+                pinnedLabel: @Html.Raw(Json.Serialize(SharedLocalizer["Pinned"].Value)),
+                completedLabel: @Html.Raw(Json.Serialize(SharedLocalizer["Completed"].Value)),
+                inProgressLabel: @Html.Raw(Json.Serialize(SharedLocalizer["In Progress"].Value)),
+                projectBoardLabel: @Html.Raw(Json.Serialize(SharedLocalizer["Project Board"].Value)),
+                addMilestonePlaceholder: @Html.Raw(Json.Serialize(SharedLocalizer["Add milestone..."].Value)),
+                pinTitle: @Html.Raw(Json.Serialize(SharedLocalizer["Pin to Dashboard"].Value)),
+                completeTitle: @Html.Raw(Json.Serialize(SharedLocalizer["Mark as Completed"].Value)),
+                deleteTitle: @Html.Raw(Json.Serialize(SharedLocalizer["Delete project"].Value)),
+                removeMsTitle: @Html.Raw(Json.Serialize(SharedLocalizer["Remove milestone"].Value))
+            };
+
+            const overlay = document.getElementById("pjModalOverlay");
+            const openModalBtn = document.getElementById("pjOpenModalBtn");
+            const closeModalBtn = document.getElementById("pjCloseModalBtn");
+            const cancelModalBtn = document.getElementById("pjCancelModalBtn");
+            const modalForm = document.getElementById("pjModalForm");
+            const modalError = document.getElementById("pjModalError");
+            const saveBtn = document.getElementById("pjSaveBtn");
+
+            const titleInput = document.getElementById("pjTitleInput");
+            const dueDateInput = document.getElementById("pjDueDateInput");
+            const teamInput = document.getElementById("pjTeamInput");
+            const descInput = document.getElementById("pjDescInput");
+            const milestonesInput = document.getElementById("pjMilestonesInput");
+            const pinInput = document.getElementById("pjPinInput");
+
+            const grid = document.getElementById("pjGrid");
+            const emptyState = document.getElementById("pjEmptyState");
+            const searchInput = document.getElementById("pjSearchInput");
+            const activeCountEl = document.getElementById("pjActiveCount");
+            const milestoneCountEl = document.getElementById("pjMilestoneCount");
+            const completedCountEl = document.getElementById("pjCompletedCount");
+
+            let activeFilter = "all";
+            let selectedCourse = { code: "General", color: "--sn-primary" };
+
+            function openModal() {
+                modalError.hidden = true;
+                overlay.hidden = false;
+                overlay.setAttribute("aria-hidden", "false");
+                requestAnimationFrame(() => overlay.classList.add("is-visible"));
+                setTimeout(() => titleInput.focus(), 60);
+            }
+
+            function closeModal() {
+                overlay.classList.remove("is-visible");
+                overlay.setAttribute("aria-hidden", "true");
+                setTimeout(() => { overlay.hidden = true; }, 180);
+            }
+
+            openModalBtn.addEventListener("click", openModal);
+            closeModalBtn.addEventListener("click", closeModal);
+            cancelModalBtn.addEventListener("click", closeModal);
+            overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+            document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !overlay.hidden) closeModal(); });
+
+            // Course chip picker
+            document.getElementById("pjCourseChips").addEventListener("click", function (e) {
+                const chip = e.target.closest(".as-chip");
+                if (!chip) return;
+                this.querySelectorAll(".as-chip").forEach(c => c.classList.remove("is-selected"));
+                chip.classList.add("is-selected");
+                selectedCourse = { code: chip.dataset.code, color: chip.dataset.color };
+            });
+
+            function updateCardProgress(card) {
+                const items = Array.from(card.querySelectorAll(".pj-milestone-item"));
+                const total = items.length;
+                const done = items.filter(i => i.classList.contains("is-done")).length;
+                const pct = total > 0 ? Math.round((done * 100) / total) : 0;
+
+                const label = card.querySelector(".pj-progress-label");
+                const fill = card.querySelector(".pj-progress-fill");
+                if (label) label.textContent = `${done} / ${total} (${pct}%)`;
+                if (fill) fill.style.width = `${pct}%`;
+            }
+
+            function refreshState() {
+                const cards = Array.from(grid.querySelectorAll(".cr-card"));
+                const query = searchInput.value.trim().toLowerCase();
+
+                let active = 0, completed = 0, msDone = 0, msTotal = 0, visible = 0;
+
+                cards.forEach(card => {
+                    const isDone = card.classList.contains("is-completed");
+                    const isPinned = card.dataset.pinned === "true";
+                    const text = card.textContent.toLowerCase();
+
+                    if (isDone) completed++;
+                    else active++;
+
+                    const items = card.querySelectorAll(".pj-milestone-item");
+                    msTotal += items.length;
+                    msDone += card.querySelectorAll(".pj-milestone-item.is-done").length;
+
+                    const matchesTab =
+                        activeFilter === "all" ||
+                        (activeFilter === "active" && !isDone) ||
+                        (activeFilter === "pinned" && isPinned) ||
+                        (activeFilter === "completed" && isDone);
+
+                    const matchesSearch = !query || text.includes(query);
+                    const show = matchesTab && matchesSearch;
+
+                    card.hidden = !show;
+                    if (show) visible++;
+                });
+
+                activeCountEl.textContent = active;
+                milestoneCountEl.textContent = `${msDone}/${msTotal}`;
+                completedCountEl.textContent = completed;
+                emptyState.hidden = visible > 0;
+            }
+
+            function buildMilestoneElement(ms) {
+                const li = document.createElement("li");
+                li.className = `pj-milestone-item${ms.isCompleted ? " is-done" : ""}`;
+                li.dataset.msId = ms.id;
+
+                const label = document.createElement("label");
+                label.className = "as-check";
+                label.innerHTML = `<input type="checkbox" class="pj-ms-checkbox" ${ms.isCompleted ? "checked" : ""} /><span class="as-check__box"><i class="fa-solid fa-check"></i></span>`;
+
+                const titleSpan = document.createElement("span");
+                titleSpan.className = "pj-milestone-title";
+                titleSpan.textContent = ms.title;
+
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "pj-ms-del-btn";
+                delBtn.title = i18n.removeMsTitle;
+                delBtn.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+
+                li.append(label, titleSpan, delBtn);
+                return li;
+            }
+
+            function setPinnedBadge(card, isPinned) {
+                card.dataset.pinned = isPinned ? "true" : "false";
+                const pinBtn = card.querySelector(".pj-pin-btn");
+                if (pinBtn) pinBtn.classList.toggle("is-pinned", isPinned);
+
+                const codeEl = card.querySelector(".cr-card__code");
+                const existingPill = codeEl?.querySelector(".as-cat-pill");
+                if (isPinned && !existingPill && codeEl) {
+                    const pill = document.createElement("span");
+                    pill.className = "as-cat-pill";
+                    pill.textContent = i18n.pinnedLabel;
+                    codeEl.appendChild(pill);
+                } else if (!isPinned && existingPill) {
+                    existingPill.remove();
+                }
+            }
+
+            function buildProjectCard(data) {
+                const accent = data.colorToken.startsWith("#") ? data.colorToken : `var(${data.colorToken})`;
+                const total = data.milestones.length;
+                const done = data.milestones.filter(m => m.isCompleted).length;
+                const pct = total > 0 ? Math.round((done * 100) / total) : 0;
+
+                const article = document.createElement("article");
+                article.className = "cr-card";
+                article.dataset.id = data.id;
+                article.dataset.status = "active";
+                article.dataset.pinned = data.isPinned ? "true" : "false";
+                article.style.setProperty("--course-accent", accent);
+
+                article.innerHTML = `
+                    <div class="cr-card__spine"></div>
+                    <div class="cr-card__body">
+                        <div class="cr-card__top">
+                            <span class="cr-card__code">
+                                <i class="cr-dot"></i>
+                                <span class="pj-code-text"></span>
+                            </span>
+                            <div class="pj-card__actions">
+                                <button type="button" class="pj-icon-btn pj-pin-btn ${data.isPinned ? "is-pinned" : ""}" title="${i18n.pinTitle}">
+                                    <i class="fa-solid fa-thumbtack"></i>
+                                </button>
+                                <button type="button" class="pj-icon-btn pj-complete-btn" title="${i18n.completeTitle}">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </button>
+                                <button type="button" class="cr-del-btn pj-del-btn" title="${i18n.deleteTitle}">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <h2 class="cr-card__name"></h2>
+                        ${data.description ? `<p class="pj-card__desc"></p>` : ""}
+                        <div class="pj-meta-row">
+                            <div class="cr-card__meta">
+                                <i class="fa-regular fa-calendar"></i>
+                                <span class="pj-due-text"></span>
+                            </div>
+                            <div class="cr-card__meta">
+                                <i class="fa-solid fa-users"></i>
+                                <span class="pj-team-text"></span>
+                            </div>
+                        </div>
+                        <div class="pj-progress-block">
+                            <div class="pj-progress-head">
+                                <span>${i18n.milestonesLabel}</span>
+                                <span class="pj-progress-label">${done} / ${total} (${pct}%)</span>
+                            </div>
+                            <div class="db-mini-progress">
+                                <span class="pj-progress-fill" style="width: ${pct}%; background-color: ${accent};"></span>
+                            </div>
+                        </div>
+                        <ul class="pj-milestones"></ul>
+                        <form class="pj-milestone-add" autocomplete="off">
+                            <input type="text" class="cr-input pj-milestone-input" placeholder="${i18n.addMilestonePlaceholder}" maxlength="180" />
+                            <button type="submit" class="sn-btn pj-milestone-add-btn"><i class="fa-solid fa-plus"></i></button>
+                        </form>
+                        <div class="cr-card__footer">
+                            <span class="cr-hex-tag pj-footer-status">${i18n.inProgressLabel}</span>
+                            <span class="cr-binder-label">${i18n.projectBoardLabel}</span>
+                        </div>
+                    </div>
+                `;
+
+                article.querySelector(".pj-code-text").textContent = data.courseCode;
+                if (data.isPinned) {
+                    const pill = document.createElement("span");
+                    pill.className = "as-cat-pill";
+                    pill.textContent = i18n.pinnedLabel;
+                    article.querySelector(".cr-card__code").appendChild(pill);
+                }
+                article.querySelector(".cr-card__name").textContent = data.title;
+                if (data.description) article.querySelector(".pj-card__desc").textContent = data.description;
+                article.querySelector(".pj-due-text").textContent = data.dueLabel;
+                article.querySelector(".pj-team-text").textContent = data.teamLabel;
+
+                const msList = article.querySelector(".pj-milestones");
+                data.milestones.forEach(ms => msList.appendChild(buildMilestoneElement(ms)));
+
+                return article;
+            }
+
+            // Create Project Submit
+            modalForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                modalError.hidden = true;
+
+                const title = titleInput.value.trim();
+                if (!title) {
+                    modalError.textContent = i18n.titleRequired;
+                    modalError.hidden = false;
+                    return;
+                }
+
+                const milestones = milestonesInput.value
+                    .split(",")
+                    .map(s => s.trim())
+                    .filter(Boolean);
+
+                saveBtn.disabled = true;
+
+                try {
+                    const res = await fetch(CREATE_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "RequestVerificationToken": token
+                        },
+                        body: JSON.stringify({
+                            title,
+                            courseCode: selectedCourse.code,
+                            colorToken: selectedCourse.color,
+                            dueDate: dueDateInput.value || null,
+                            teamLabel: teamInput.value.trim(),
+                            description: descInput.value.trim(),
+                            isPinned: pinInput.checked,
+                            milestones
+                        })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        modalError.textContent = data.message || i18n.saveFailed;
+                        modalError.hidden = false;
+                        saveBtn.disabled = false;
+                        return;
+                    }
+
+                    if (data.isPinned) {
+                        grid.querySelectorAll(".cr-card").forEach(c => setPinnedBadge(c, false));
+                    }
+
+                    grid.prepend(buildProjectCard(data));
+
+                    titleInput.value = "";
+                    teamInput.value = "";
+                    descInput.value = "";
+                    milestonesInput.value = "";
+                    saveBtn.disabled = false;
+                    refreshState();
+                    closeModal();
+                } catch {
+                    modalError.textContent = i18n.networkError;
+                    modalError.hidden = false;
+                    saveBtn.disabled = false;
+                }
+            });
+
+            // Toggle Milestone Checkbox
+            grid.addEventListener("change", async function (e) {
+                if (!e.target.classList.contains("pj-ms-checkbox")) return;
+                const msItem = e.target.closest(".pj-milestone-item");
+                const card = e.target.closest(".cr-card");
+                const msId = msItem?.dataset.msId;
+                if (!msItem || !card || !msId) return;
+
+                msItem.classList.toggle("is-done", e.target.checked);
+                updateCardProgress(card);
+                refreshState();
+
+                await fetch(`${TOGGLE_MS_URL}?id=${msId}`, {
+                    method: "POST",
+                    headers: { "RequestVerificationToken": token }
+                });
+            });
+
+            // Card Button Clicks (Pin, Complete, Delete Project, Delete Milestone)
+            grid.addEventListener("click", async function (e) {
+                const msDelBtn = e.target.closest(".pj-ms-del-btn");
+                if (msDelBtn) {
+                    const msItem = msDelBtn.closest(".pj-milestone-item");
+                    const card = msDelBtn.closest(".cr-card");
+                    const msId = msItem?.dataset.msId;
+                    if (!msItem || !card || !msId) return;
+
+                    const res = await fetch(`${DELETE_MS_URL}?id=${msId}`, {
+                        method: "POST",
+                        headers: { "RequestVerificationToken": token }
+                    });
+                    if (res.ok) {
+                        msItem.remove();
+                        updateCardProgress(card);
+                        refreshState();
+                    }
+                    return;
+                }
+
+                const pinBtn = e.target.closest(".pj-pin-btn");
+                if (pinBtn) {
+                    const card = pinBtn.closest(".cr-card");
+                    const id = card?.dataset.id;
+                    if (!card || !id) return;
+
+                    const res = await fetch(`${TOGGLE_PIN_URL}?id=${id}`, {
+                        method: "POST",
+                        headers: { "RequestVerificationToken": token }
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data.isPinned) {
+                            grid.querySelectorAll(".cr-card").forEach(c => setPinnedBadge(c, false));
+                        }
+                        setPinnedBadge(card, data.isPinned);
+                        refreshState();
+                    }
+                    return;
+                }
+
+                const completeBtn = e.target.closest(".pj-complete-btn");
+                if (completeBtn) {
+                    const card = completeBtn.closest(".cr-card");
+                    const id = card?.dataset.id;
+                    if (!card || !id) return;
+
+                    const res = await fetch(`${TOGGLE_COMPLETE_URL}?id=${id}`, {
+                        method: "POST",
+                        headers: { "RequestVerificationToken": token }
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        card.classList.toggle("is-completed", data.isCompleted);
+                        card.dataset.status = data.isCompleted ? "completed" : "active";
+                        completeBtn.classList.toggle("is-complete", data.isCompleted);
+                        const statusEl = card.querySelector(".pj-footer-status");
+                        if (statusEl) statusEl.textContent = data.isCompleted ? i18n.completedLabel : i18n.inProgressLabel;
+                        refreshState();
+                    }
+                    return;
+                }
+
+                const delBtn = e.target.closest(".pj-del-btn");
+                if (delBtn) {
+                    const card = delBtn.closest(".cr-card");
+                    const id = card?.dataset.id;
+                    if (!card || !id) return;
+
+                    const res = await fetch(`${DELETE_PROJECT_URL}?id=${id}`, {
+                        method: "POST",
+                        headers: { "RequestVerificationToken": token }
+                    });
+                    if (res.ok) {
+                        card.remove();
+                        refreshState();
+                    }
+                }
+            });
+
+            // Quick Add Milestone Submit inside Card
+            grid.addEventListener("submit", async function (e) {
+                if (!e.target.classList.contains("pj-milestone-add")) return;
+                e.preventDefault();
+
+                const card = e.target.closest(".cr-card");
+                const input = e.target.querySelector(".pj-milestone-input");
+                const projectId = parseInt(card?.dataset.id || "0", 10);
+                const title = input?.value.trim() || "";
+                if (!card || !projectId || !title) return;
+
+                input.disabled = true;
+                try {
+                    const res = await fetch(ADD_MS_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "RequestVerificationToken": token
+                        },
+                        body: JSON.stringify({ projectId, title })
+                    });
+                    const data = await res.json();
+                    if (res.ok && data.success) {
+                        card.querySelector(".pj-milestones").appendChild(buildMilestoneElement(data));
+                        input.value = "";
+                        updateCardProgress(card);
+                        refreshState();
+                    }
+                } finally {
+                    input.disabled = false;
+                    input.focus();
+                }
+            });
+
+            // Filter tabs & search
+            document.querySelectorAll(".as-filter-btn").forEach(btn => {
+                btn.addEventListener("click", function () {
+                    document.querySelectorAll(".as-filter-btn").forEach(b => b.classList.remove("is-active"));
+                    this.classList.add("is-active");
+                    activeFilter = this.dataset.filter;
+                    refreshState();
+                });
+            });
+
+            searchInput.addEventListener("input", refreshState);
+            refreshState();
+        })();
+    </script>
+}

@@ -774,4 +774,454 @@
   <data name="Track team milestones and deliverables here once Projects is active." xml:space="preserve">
     <value>Track team milestones and deliverables here once Projects is active.</value>
   </data>
+  <data name="Milestones" xml:space="preserve">
+    <value>Milestones</value>
+  </data>
+  <data name="New Project" xml:space="preserve">
+    <value>New Project</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Pinned</value>
+  </data>
+  <data name="Search projects or courses..." xml:space="preserve">
+    <value>Search projects or courses...</value>
+  </data>
+  <data name="No projects in this view" xml:space="preserve">
+    <value>No projects in this view</value>
+  </data>
+  <data name="Click &quot;New Project&quot; above to organize a course project and its milestones." xml:space="preserve">
+    <value>Click "New Project" above to organize a course project and its milestones.</value>
+  </data>
+  <data name="No deadline" xml:space="preserve">
+    <value>No deadline</value>
+  </data>
+  <data name="Pin to Dashboard" xml:space="preserve">
+    <value>Pin to Dashboard</value>
+  </data>
+  <data name="Mark as Completed" xml:space="preserve">
+    <value>Mark as Completed</value>
+  </data>
+  <data name="Delete project" xml:space="preserve">
+    <value>Delete project</value>
+  </data>
+  <data name="Solo Project" xml:space="preserve">
+    <value>Solo Project</value>
+  </data>
+  <data name="Remove milestone" xml:space="preserve">
+    <value>Remove milestone</value>
+  </data>
+  <data name="Add milestone..." xml:space="preserve">
+    <value>Add milestone...</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Project Board" xml:space="preserve">
+    <value>Project Board</value>
+  </data>
+  <data name="Create Project" xml:space="preserve">
+    <value>Create Project</value>
+  </data>
+  <data name="Project Title" xml:space="preserve">
+    <value>Project Title</value>
+  </data>
+  <data name="e.g. Distributed Key-Value Store or Senior Capstone" xml:space="preserve">
+    <value>e.g. Distributed Key-Value Store or Senior Capstone</value>
+  </data>
+  <data name="Target Deadline" xml:space="preserve">
+    <value>Target Deadline</value>
+  </data>
+  <data name="Team / Role" xml:space="preserve">
+    <value>Team / Role</value>
+  </data>
+  <data name="e.g. Solo or Team of 3" xml:space="preserve">
+    <value>e.g. Solo or Team of 3</value>
+  </data>
+  <data name="Summary / Deliverables" xml:space="preserve">
+    <value>Summary / Deliverables</value>
+  </data>
+  <data name="e.g. Backend API, documentation, and final demo slides" xml:space="preserve">
+    <value>e.g. Backend API, documentation, and final demo slides</value>
+  </data>
+  <data name="Initial Milestones" xml:space="preserve">
+    <value>Initial Milestones</value>
+  </data>
+  <data name="Comma-separated, Optional" xml:space="preserve">
+    <value>Comma-separated, Optional</value>
+  </data>
+  <data name="e.g. Proposal, Core Implementation, Testing, Presentation" xml:space="preserve">
+    <value>e.g. Proposal, Core Implementation, Testing, Presentation</value>
+  </data>
+  <data name="Pin this project to Dashboard snapshot" xml:space="preserve">
+    <value>Pin this project to Dashboard snapshot</value>
+  </data>
+  <data name="Please enter a project title." xml:space="preserve">
+    <value>Please enter a project title.</value>
+  </data>
+  <data name="Could not create project. Please try again." xml:space="preserve">
+    <value>Could not create project. Please try again.</value>
+  </data>
+  <data name="Network error while saving project." xml:space="preserve">
+    <value>Network error while saving project.</value>
+  </data>
+  <data name="Sunday" xml:space="preserve">
+    <value>Sunday</value>
+  </data>
+  <data name="Monday" xml:space="preserve">
+    <value>Monday</value>
+  </data>
+  <data name="Tuesday" xml:space="preserve">
+    <value>Tuesday</value>
+  </data>
+  <data name="Wednesday" xml:space="preserve">
+    <value>Wednesday</value>
+  </data>
+  <data name="Thursday" xml:space="preserve">
+    <value>Thursday</value>
+  </data>
+  <data name="Friday" xml:space="preserve">
+    <value>Friday</value>
+  </data>
+  <data name="Saturday" xml:space="preserve">
+    <value>Saturday</value>
+  </data>
+  <data name="Sun" xml:space="preserve">
+    <value>Sun</value>
+  </data>
+  <data name="Mon" xml:space="preserve">
+    <value>Mon</value>
+  </data>
+  <data name="Tue" xml:space="preserve">
+    <value>Tue</value>
+  </data>
+  <data name="Wed" xml:space="preserve">
+    <value>Wed</value>
+  </data>
+  <data name="Thu" xml:space="preserve">
+    <value>Thu</value>
+  </data>
+  <data name="Fri" xml:space="preserve">
+    <value>Fri</value>
+  </data>
+  <data name="Sat" xml:space="preserve">
+    <value>Sat</value>
+  </data>
+  <data name="Weekly Blocks" xml:space="preserve">
+    <value>Weekly Blocks</value>
+  </data>
+  <data name="Planned Hours" xml:space="preserve">
+    <value>Planned Hours</value>
+  </data>
+  <data name="New Study Block" xml:space="preserve">
+    <value>New Study Block</value>
+  </data>
+  <data name="All Week" xml:space="preserve">
+    <value>All Week</value>
+  </data>
+  <data name="Search study blocks or courses..." xml:space="preserve">
+    <value>Search study blocks or courses...</value>
+  </data>
+  <data name="Blocks" xml:space="preserve">
+    <value>Blocks</value>
+  </data>
+  <data name="Add block to this day" xml:space="preserve">
+    <value>Add block to this day</value>
+  </data>
+  <data name="No study blocks scheduled" xml:space="preserve">
+    <value>No study blocks scheduled</value>
+  </data>
+  <data name="Delete study block" xml:space="preserve">
+    <value>Delete study block</value>
+  </data>
+  <data name="Add Study Block" xml:space="preserve">
+    <value>Add Study Block</value>
+  </data>
+  <data name="Session Title" xml:space="preserve">
+    <value>Session Title</value>
+  </data>
+  <data name="e.g. Algorithms Problem Solving or OS Lecture" xml:space="preserve">
+    <value>e.g. Algorithms Problem Solving or OS Lecture</value>
+  </data>
+  <data name="Session Type" xml:space="preserve">
+    <value>Session Type</value>
+  </data>
+  <data name="Study" xml:space="preserve">
+    <value>Study</value>
+  </data>
+  <data name="Lecture" xml:space="preserve">
+    <value>Lecture</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>Review</value>
+  </data>
+  <data name="Day of Week" xml:space="preserve">
+    <value>Day of Week</value>
+  </data>
+  <data name="Start Time" xml:space="preserve">
+    <value>Start Time</value>
+  </data>
+  <data name="End Time" xml:space="preserve">
+    <value>End Time</value>
+  </data>
+  <data name="Room / Notes" xml:space="preserve">
+    <value>Room / Notes</value>
+  </data>
+  <data name="e.g. Library Quiet Zone or Hall B-12" xml:space="preserve">
+    <value>e.g. Library Quiet Zone or Hall B-12</value>
+  </data>
+  <data name="Create Block" xml:space="preserve">
+    <value>Create Block</value>
+  </data>
+  <data name="Please enter a session title." xml:space="preserve">
+    <value>Please enter a session title.</value>
+  </data>
+  <data name="End time must be after start time." xml:space="preserve">
+    <value>End time must be after start time.</value>
+  </data>
+  <data name="Could not create study block. Please try again." xml:space="preserve">
+    <value>Could not create study block. Please try again.</value>
+  </data>
+  <data name="Network error while saving study block." xml:space="preserve">
+    <value>Network error while saving study block.</value>
+  </data>
+  <data name="NOW" xml:space="preserve">
+    <value>NOW</value>
+  </data>
+  <data name="Projected GPA" xml:space="preserve">
+    <value>Projected GPA</value>
+  </data>
+  <data name="Credits" xml:space="preserve">
+    <value>Credits</value>
+  </data>
+  <data name="Scale" xml:space="preserve">
+    <value>Scale</value>
+  </data>
+  <data name="Add Course Grade" xml:space="preserve">
+    <value>Add Course Grade</value>
+  </data>
+  <data name="On Track" xml:space="preserve">
+    <value>On Track</value>
+  </data>
+  <data name="Needs Boost" xml:space="preserve">
+    <value>Needs Boost</value>
+  </data>
+  <data name="Finalized" xml:space="preserve">
+    <value>Finalized</value>
+  </data>
+  <data name="GPA Scale" xml:space="preserve">
+    <value>GPA Scale</value>
+  </data>
+  <data name="Search courses or grades..." xml:space="preserve">
+    <value>Search courses or grades...</value>
+  </data>
+  <data name="No grades tracked yet" xml:space="preserve">
+    <value>No grades tracked yet</value>
+  </data>
+  <data name="Click &quot;Add Course Grade&quot; to calculate your GPA and target final exam scores." xml:space="preserve">
+    <value>Click "Add Course Grade" to calculate your GPA and target final exam scores.</value>
+  </data>
+  <data name="Edit grade" xml:space="preserve">
+    <value>Edit Grade</value>
+  </data>
+  <data name="Delete grade" xml:space="preserve">
+    <value>Delete grade</value>
+  </data>
+  <data name="graded" xml:space="preserve">
+    <value>graded</value>
+  </data>
+  <data name="left" xml:space="preserve">
+    <value>left</value>
+  </data>
+  <data name="Target" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="Course grade finalized" xml:space="preserve">
+    <value>Course grade finalized</value>
+  </data>
+  <data name="Target already secured!" xml:space="preserve">
+    <value>Target already secured!</value>
+  </data>
+  <data name="Above 100% needed on remaining" xml:space="preserve">
+    <value>Above 100% needed on remaining</value>
+  </data>
+  <data name="Needed on remaining weight" xml:space="preserve">
+    <value>Needed on remaining weight</value>
+  </data>
+  <data name="Letter Grade Reference" xml:space="preserve">
+    <value>Letter Grade Reference</value>
+  </data>
+  <data name="Used for projected GPA calculations across your selected scale" xml:space="preserve">
+    <value>Used for projected GPA calculations across your selected scale</value>
+  </data>
+  <data name="Quick Fill from Courses" xml:space="preserve">
+    <value>Quick Fill from Courses</value>
+  </data>
+  <data name="Current Score (%)" xml:space="preserve">
+    <value>Current Score (%)</value>
+  </data>
+  <data name="Graded Weight (%)" xml:space="preserve">
+    <value>Graded Weight (%)</value>
+  </data>
+  <data name="Target Grade (%)" xml:space="preserve">
+    <value>Target Grade (%)</value>
+  </data>
+  <data name="Live Final Score Preview" xml:space="preserve">
+    <value>Live Final Score Preview</value>
+  </data>
+  <data name="Save Grade" xml:space="preserve">
+    <value>Save Grade</value>
+  </data>
+  <data name="Please enter both the course code and name." xml:space="preserve">
+    <value>Please enter both the course code and name.</value>
+  </data>
+  <data name="Could not save grade. Please try again." xml:space="preserve">
+    <value>Could not save grade. Please try again.</value>
+  </data>
+  <data name="Network error while saving grade." xml:space="preserve">
+    <value>Network error while saving grade.</value>
+  </data>
+  <data name="Tasks Done" xml:space="preserve">
+    <value>Tasks Done</value>
+  </data>
+  <data name="Study Hours" xml:space="preserve">
+    <value>Study Hours</value>
+  </data>
+  <data name="Keep your academic details up to date" xml:space="preserve">
+    <value>Keep your academic details up to date</value>
+  </data>
+  <data name="General Track" xml:space="preserve">
+    <value>General Track</value>
+  </data>
+  <data name="e.g. Computer Science" xml:space="preserve">
+    <value>e.g. Computer Science</value>
+  </data>
+  <data name="University / Institution" xml:space="preserve">
+    <value>University / Institution</value>
+  </data>
+  <data name="e.g. Cairo University" xml:space="preserve">
+    <value>e.g. Cairo University</value>
+  </data>
+  <data name="Academic Year" xml:space="preserve">
+    <value>Academic Year</value>
+  </data>
+  <data name="e.g. Junior · Year 3" xml:space="preserve">
+    <value>e.g. Junior · Year 3</value>
+  </data>
+  <data name="Bio / Academic Goals" xml:space="preserve">
+    <value>Bio / Academic Goals</value>
+  </data>
+  <data name="Write a short note about your semester focus or goals..." xml:space="preserve">
+    <value>Write a short note about your semester focus or goals...</value>
+  </data>
+  <data name="Save Profile" xml:space="preserve">
+    <value>Save Profile</value>
+  </data>
+  <data name="Academic Snapshot" xml:space="preserve">
+    <value>Academic Snapshot</value>
+  </data>
+  <data name="Live summary from your workspace" xml:space="preserve">
+    <value>Live summary from your workspace</value>
+  </data>
+  <data name="Pending Assignments" xml:space="preserve">
+    <value>Pending Assignments</value>
+  </data>
+  <data name="Active Projects" xml:space="preserve">
+    <value>Active Projects</value>
+  </data>
+  <data name="Quick Links" xml:space="preserve">
+    <value>Quick Links</value>
+  </data>
+  <data name="Full name is required." xml:space="preserve">
+    <value>Full name is required.</value>
+  </data>
+  <data name="Profile updated successfully." xml:space="preserve">
+    <value>Profile updated successfully.</value>
+  </data>
+  <data name="Could not update profile. Please try again." xml:space="preserve">
+    <value>Could not update profile. Please try again.</value>
+  </data>
+  <data name="Network error while updating profile." xml:space="preserve">
+    <value>Network error while updating profile.</value>
+  </data>
+  <data name="Appearance &amp; Language" xml:space="preserve">
+    <value>Appearance &amp; Language</value>
+  </data>
+  <data name="Customize how Rattibly looks and reads" xml:space="preserve">
+    <value>Customize how Rattibly looks and reads</value>
+  </data>
+  <data name="Color Theme" xml:space="preserve">
+    <value>Color Theme</value>
+  </data>
+  <data name="Light Mode" xml:space="preserve">
+    <value>Light Mode</value>
+  </data>
+  <data name="Dark Mode" xml:space="preserve">
+    <value>Dark Mode</value>
+  </data>
+  <data name="Interface Language" xml:space="preserve">
+    <value>Interface Language</value>
+  </data>
+  <data name="Study Preferences" xml:space="preserve">
+    <value>Study Preferences</value>
+  </data>
+  <data name="Synced with your Dashboard, Study Log, and Grades" xml:space="preserve">
+    <value>Synced with your Dashboard, Study Log, and Grades</value>
+  </data>
+  <data name="Weekly Study Goal (hours)" xml:space="preserve">
+    <value>Weekly Study Goal (hours)</value>
+  </data>
+  <data name="Default Focus Timer (min)" xml:space="preserve">
+    <value>Default Focus Timer (min)</value>
+  </data>
+  <data name="Preferred GPA Scale" xml:space="preserve">
+    <value>Preferred GPA Scale</value>
+  </data>
+  <data name="Enable deadline and study reminders" xml:space="preserve">
+    <value>Enable deadline and study reminders</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>Save Preferences</value>
+  </data>
+  <data name="Security &amp; Password" xml:space="preserve">
+    <value>Security &amp; Password</value>
+  </data>
+  <data name="Minimum 8 characters with upper, lower, and number" xml:space="preserve">
+    <value>Minimum 8 characters with upper, lower, and number</value>
+  </data>
+  <data name="Current Password" xml:space="preserve">
+    <value>Current Password</value>
+  </data>
+  <data name="New Password" xml:space="preserve">
+    <value>New Password</value>
+  </data>
+  <data name="Confirm New Password" xml:space="preserve">
+    <value>Confirm New Password</value>
+  </data>
+  <data name="Update Password" xml:space="preserve">
+    <value>Update Password</value>
+  </data>
+  <data name="Account Session" xml:space="preserve">
+    <value>Account Session</value>
+  </data>
+  <data name="Sign Out" xml:space="preserve">
+    <value>Sign Out</value>
+  </data>
+  <data name="Preferences saved successfully." xml:space="preserve">
+    <value>Preferences saved successfully.</value>
+  </data>
+  <data name="Could not save preferences." xml:space="preserve">
+    <value>Could not save preferences.</value>
+  </data>
+  <data name="Password updated successfully." xml:space="preserve">
+    <value>Password updated successfully.</value>
+  </data>
+  <data name="New passwords do not match." xml:space="preserve">
+    <value>New passwords do not match.</value>
+  </data>
+  <data name="Could not change password." xml:space="preserve">
+    <value>Could not change password.</value>
+  </data>
+  <data name="Network error. Please try again." xml:space="preserve">
+    <value>Network error. Please try again.</value>
+  </data>
 </root>

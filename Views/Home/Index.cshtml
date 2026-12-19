@@ -6,9 +6,10 @@
 @{
     ViewData["Title"] = SharedLocalizer["Dashboard"];
     var todayLabel = DateTime.Now.ToString("dddd, MMM dd");
+    var goalHours = Model.WeeklyStudyGoalHours > 0 ? Model.WeeklyStudyGoalHours : 20;
     var completionRate = Model.WeeklyStudyHours <= 0
         ? 0
-        : Math.Min(100, (int)Math.Round((Model.WeeklyStudyHours / 20.0) * 100));
+        : Math.Min(100, (int)Math.Round((Model.WeeklyStudyHours / (double)goalHours) * 100));
 }
 
 <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
@@ -69,7 +70,7 @@
             <span class="db-ledger-cell__label">@SharedLocalizer["Weekly Study Log"]</span>
             <div class="db-ledger-cell__val-row">
                 <strong class="db-ledger-cell__val">@($"{Model.WeeklyStudyHours:0.#}h")</strong>
-                <span class="db-badge db-badge--neutral">/ 20h @SharedLocalizer["Goal"]</span>
+                <span class="db-badge db-badge--neutral">/ @(Model.WeeklyStudyGoalHours > 0 ? Model.WeeklyStudyGoalHours : 20)h @SharedLocalizer["Goal"]</span>
             </div>
             <small class="db-ledger-cell__sub">@Model.StudyStreakDays @SharedLocalizer["Day Active Streak"]</small>
         </div>
@@ -196,36 +197,97 @@
                         <h2 class="db-panel__title">@SharedLocalizer["Today's Schedule"]</h2>
                         <span class="db-panel__sub">@todayLabel</span>
                     </div>
-                    <a asp-controller="Study" asp-action="StudyPlan" class="db-link-all">@SharedLocalizer["Planner"]</a>
+                    <a asp-controller="StudyPlan" asp-action="Index" class="db-link-all">@SharedLocalizer["Planner"]</a>
                 </div>
 
-                <div class="db-timeline">
-                    <div class="db-slot">
-                        <span class="db-slot__time">--:--</span>
-                        <div class="db-slot__card">
-                            <strong>@SharedLocalizer["No sessions scheduled today"]</strong>
-                            <small>@SharedLocalizer["Your Study Plan blocks will appear here once configured."]</small>
+                @if (!Model.TodaySchedule.Any())
+                {
+                    <div class="db-timeline">
+                        <div class="db-slot">
+                            <span class="db-slot__time">--:--</span>
+                            <div class="db-slot__card">
+                                <strong>@SharedLocalizer["No sessions scheduled today"]</strong>
+                                <small>@SharedLocalizer["Your Study Plan blocks will appear here once configured."]</small>
+                            </div>
                         </div>
                     </div>
-                </div>
+                }
+                else
+                {
+                    var nowTod = DateTime.Now.TimeOfDay;
+                    <div class="db-timeline">
+                        @foreach (var slot in Model.TodaySchedule.Take(5))
+                        {
+                            var hasStart = TimeSpan.TryParse(slot.StartTime, out var sTime);
+                            var hasEnd = TimeSpan.TryParse(slot.EndTime, out var eTime);
+                            var isNow = hasStart && hasEnd && nowTod >= sTime && nowTod <= eTime;
+                            var isDone = hasEnd && nowTod > eTime;
+                            var slotColor = slot.ColorToken.StartsWith("#") ? slot.ColorToken : $"var({slot.ColorToken})";
+
+                            <div class="db-slot @(isNow ? "is-now" : (isDone ? "is-done" : ""))">
+                                <span class="db-slot__time">@slot.StartTime</span>
+                                <div class="db-slot__card" style="border-inline-start: 3px solid @slotColor;">
+                                    @if (isNow)
+                                    {
+                                        <span class="db-now-tag">@SharedLocalizer["NOW"]</span>
+                                    }
+                                    <strong>@slot.Title</strong>
+                                    <small>
+                                        @slot.CourseCode · @slot.StartTime – @slot.EndTime
+                                        @if (!string.IsNullOrWhiteSpace(slot.LocationOrNotes))
+                                        {
+                                            @($" · {slot.LocationOrNotes}")
+                                        }
+                                    </small>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
             </div>
 
-            <!-- Active Project Snapshot (Ready for Projects Module) -->
+            <!-- Active Project Snapshot -->
             <div class="db-panel">
                 <div class="db-panel__head">
                     <h2 class="db-panel__title">@SharedLocalizer["Project Milestone"]</h2>
                     <a asp-controller="Projects" asp-action="Index" class="db-link-all">@SharedLocalizer["Board"]</a>
                 </div>
-                <div class="db-project-box">
-                    <span class="db-course-tag">
-                        <i style="background-color: var(--sn-primary);"></i> @SharedLocalizer["Projects"]
-                    </span>
-                    <strong class="db-project-box__title">@SharedLocalizer["No active project pinned"]</strong>
-                    <p class="db-project-box__desc">@SharedLocalizer["Track team milestones and deliverables here once Projects is active."]</p>
-                    <div class="db-mini-progress">
-                        <span style="width: 0%;"></span>
+                @if (Model.PinnedProject == null)
+                {
+                    <div class="db-project-box">
+                        <span class="db-course-tag">
+                            <i style="background-color: var(--sn-primary);"></i> @SharedLocalizer["Projects"]
+                        </span>
+                        <strong class="db-project-box__title">@SharedLocalizer["No active project pinned"]</strong>
+                        <p class="db-project-box__desc">@SharedLocalizer["Track team milestones and deliverables here once Projects is active."]</p>
+                        <div class="db-mini-progress">
+                            <span style="width: 0%;"></span>
+                        </div>
                     </div>
-                </div>
+                }
+                else
+                {
+                    var proj = Model.PinnedProject;
+                    var projColor = proj.ColorToken.StartsWith("#") ? proj.ColorToken : $"var({proj.ColorToken})";
+                    var totalMs = proj.Milestones.Count;
+                    var doneMs = proj.Milestones.Count(m => m.IsCompleted);
+                    var pctMs = totalMs > 0 ? (int)Math.Round((doneMs * 100.0) / totalMs) : 0;
+
+                    <div class="db-project-box">
+                        <span class="db-course-tag">
+                            <i style="background-color: @projColor;"></i> @proj.CourseCode
+                        </span>
+                        <strong class="db-project-box__title">@proj.Title</strong>
+                        <p class="db-project-box__desc">
+                            @(!string.IsNullOrWhiteSpace(proj.Description)
+                                ? proj.Description
+                                : $"{doneMs}/{totalMs} {SharedLocalizer["Milestones"].Value}")
+                        </p>
+                        <div class="db-mini-progress">
+                            <span style="width: @pctMs%; background-color: @projColor;"></span>
+                        </div>
+                    </div>
+                }
             </div>
         </aside>
     </div>

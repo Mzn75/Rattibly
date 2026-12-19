@@ -1,0 +1,597 @@
+@using Rattibly
+@using Rattibly.Models
+@using Microsoft.Extensions.Localization
+@model List<StudyBlock>
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewData["Title"] = SharedLocalizer["Study Plan"];
+    var courses = (IEnumerable<Course>)(ViewBag.Courses ?? Enumerable.Empty<Course>());
+    var todayIdx = (int)DateTime.Today.DayOfWeek;
+
+    var dayNames = new[]
+    {
+        SharedLocalizer["Sunday"].Value,
+        SharedLocalizer["Monday"].Value,
+        SharedLocalizer["Tuesday"].Value,
+        SharedLocalizer["Wednesday"].Value,
+        SharedLocalizer["Thursday"].Value,
+        SharedLocalizer["Friday"].Value,
+        SharedLocalizer["Saturday"].Value
+    };
+
+    var shortDayNames = new[]
+    {
+        SharedLocalizer["Sun"].Value,
+        SharedLocalizer["Mon"].Value,
+        SharedLocalizer["Tue"].Value,
+        SharedLocalizer["Wed"].Value,
+        SharedLocalizer["Thu"].Value,
+        SharedLocalizer["Fri"].Value,
+        SharedLocalizer["Sat"].Value
+    };
+
+    int totalMinutes = 0;
+    foreach (var b in Model)
+    {
+        if (TimeSpan.TryParse(b.StartTime, out var s) && TimeSpan.TryParse(b.EndTime, out var e) && e > s)
+        {
+            totalMinutes += (int)Math.Round((e - s).TotalMinutes);
+        }
+    }
+    var weeklyHours = Math.Round(totalMinutes / 60.0, 1);
+    var todayBlocksCount = Model.Count(b => b.DayOfWeekIndex == todayIdx);
+}
+
+<link rel="stylesheet" href="~/css/courses.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/assignments.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/studyplan.css" asp-append-version="true" />
+
+<section class="cr-shell">
+    @Html.AntiForgeryToken()
+
+    <!-- Header -->
+    <header class="cr-header">
+        <div>
+            <span class="cr-eyebrow">WEEKLY PLANNER // @DateTime.Now.Year</span>
+            <h1 class="cr-title">@SharedLocalizer["Study Plan"]</h1>
+        </div>
+
+        <div class="cr-header__right">
+            <div class="cr-telemetry">
+                <div class="cr-stat-cell">
+                    <span>@SharedLocalizer["Weekly Blocks"]</span>
+                    <strong id="spTotalBlocks">@Model.Count</strong>
+                </div>
+                <div class="cr-stat-cell">
+                    <span>@SharedLocalizer["Planned Hours"]</span>
+                    <strong id="spWeeklyHours">@($"{weeklyHours:0.#}h")</strong>
+                </div>
+                <div class="cr-stat-cell">
+                    <span>@SharedLocalizer["Today"]</span>
+                    <strong id="spTodayBlocks">@todayBlocksCount</strong>
+                </div>
+            </div>
+
+            <button type="button" class="sn-btn cr-open-modal-btn" id="spOpenModalBtn">
+                <i class="fa-solid fa-plus"></i>
+                <span>@SharedLocalizer["New Study Block"]</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Filter & Search Toolbar -->
+    <div class="as-toolbar">
+        <div class="as-filter-tabs" role="tablist">
+            <button type="button" class="as-filter-btn is-active" data-day="all">
+                @SharedLocalizer["All Week"]
+            </button>
+            <button type="button" class="as-filter-btn" data-day="today">
+                @SharedLocalizer["Today"]
+            </button>
+            @for (int d = 0; d < 7; d++)
+            {
+                <button type="button" class="as-filter-btn" data-day="@d">
+                    @shortDayNames[d]
+                </button>
+            }
+        </div>
+
+        <div class="as-search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="spSearchInput" placeholder="@SharedLocalizer["Search study blocks or courses..."]" />
+        </div>
+    </div>
+
+    <!-- Weekly Day Panels Grid -->
+    <div class="sp-week-grid" id="spWeekGrid" data-today="@todayIdx">
+        @for (int d = 0; d < 7; d++)
+        {
+            var isToday = d == todayIdx;
+            var dayBlocks = Model.Where(b => b.DayOfWeekIndex == d).OrderBy(b => b.StartTime).ToList();
+
+            <div class="db-panel sp-day-panel @(isToday ? "db-panel--tinted is-today" : "")" data-day-panel="@d">
+                <div class="db-panel__head">
+                    <div>
+                        <div class="sp-day-title-row">
+                            <h2 class="db-panel__title">@dayNames[d]</h2>
+                            @if (isToday)
+                            {
+                                <span class="db-badge db-badge--good">@SharedLocalizer["Today"]</span>
+                            }
+                        </div>
+                        <span class="db-panel__sub sp-day-count" data-count="@dayBlocks.Count">
+                            @dayBlocks.Count @SharedLocalizer["Blocks"]
+                        </span>
+                    </div>
+
+                    <button type="button"
+                            class="sn-btn sp-day-add-btn"
+                            data-add-day="@d"
+                            title="@SharedLocalizer["Add block to this day"]">
+                        <i class="fa-solid fa-plus"></i>
+                        <span>@SharedLocalizer["Add"]</span>
+                    </button>
+                </div>
+
+                <div class="sp-day-empty" @(dayBlocks.Any() ? "hidden" : "")>
+                    @SharedLocalizer["No study blocks scheduled"]
+                </div>
+
+                <ul class="sp-block-list">
+                    @foreach (var block in dayBlocks)
+                    {
+                        var accent = block.ColorToken.StartsWith("#") ? block.ColorToken : $"var({block.ColorToken})";
+                        var mins = 0;
+                        if (TimeSpan.TryParse(block.StartTime, out var st) && TimeSpan.TryParse(block.EndTime, out var en) && en > st)
+                        {
+                            mins = (int)Math.Round((en - st).TotalMinutes);
+                        }
+
+                        <li class="as-item sp-block-item"
+                            data-id="@block.Id"
+                            data-day="@block.DayOfWeekIndex"
+                            data-start="@block.StartTime"
+                            data-minutes="@mins"
+                            style="--item-accent: @accent;">
+                            <div class="as-item__spine"></div>
+
+                            <div class="as-item__body">
+                                <div class="as-item__top-row">
+                                    <span class="sp-time-pill" dir="ltr">@block.StartTime – @block.EndTime</span>
+                                    <span class="as-course-pill">
+                                        <i style="background-color: @accent;"></i> @block.CourseCode
+                                    </span>
+                                    <span class="as-cat-pill">@SharedLocalizer[block.BlockType]</span>
+                                </div>
+
+                                <div class="as-item__title">@block.Title</div>
+
+                                @if (!string.IsNullOrWhiteSpace(block.LocationOrNotes))
+                                {
+                                    <div class="as-item__meta">
+                                        <span><i class="fa-solid fa-location-dot"></i> @block.LocationOrNotes</span>
+                                    </div>
+                                }
+                            </div>
+
+                            <button type="button" class="as-del-btn sp-del-btn" title="@SharedLocalizer["Delete study block"]">
+                                <i class="fa-regular fa-trash-can"></i>
+                            </button>
+                        </li>
+                    }
+                </ul>
+            </div>
+        }
+    </div>
+</section>
+
+<!-- ======================================================================
+     STUDY BLOCK COMPOSER MODAL POPUP
+     ====================================================================== -->
+<div class="as-modal-overlay" id="spModalOverlay" hidden aria-hidden="true">
+    <div class="as-modal" role="dialog" aria-modal="true" aria-labelledby="spModalTitle">
+        <div class="as-modal__head">
+            <div>
+                <span class="as-eyebrow mb-1">WEEKLY BLOCK // PLANNER</span>
+                <h2 class="as-modal__title" id="spModalTitle">@SharedLocalizer["Add Study Block"]</h2>
+            </div>
+            <button type="button" class="as-modal__close" id="spCloseModalBtn" aria-label="@SharedLocalizer["Close"]">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <form id="spModalForm" class="as-modal__body" autocomplete="off">
+            <!-- Block Title -->
+            <div class="as-field">
+                <label class="as-label" for="spTitleInput">@SharedLocalizer["Session Title"]</label>
+                <input type="text"
+                       id="spTitleInput"
+                       class="as-input as-input--lg"
+                       placeholder="@SharedLocalizer["e.g. Algorithms Problem Solving or OS Lecture"]"
+                       maxlength="160"
+                       required />
+            </div>
+
+            <!-- Course Log Picker -->
+            <div class="as-field">
+                <span class="as-label">@SharedLocalizer["Course Log"]</span>
+                <div class="as-course-chips" id="spCourseChips">
+                    <button type="button" class="as-chip is-selected" data-code="General" data-color="--sn-primary">
+                        <i style="background-color: var(--sn-primary);"></i> General
+                    </button>
+                    @foreach (var c in courses)
+                    {
+                        <button type="button" class="as-chip" data-code="@c.Code" data-color="@c.ColorHex">
+                            <i style="background-color: @c.ColorHex;"></i> @c.Code
+                        </button>
+                    }
+                </div>
+            </div>
+
+            <!-- Block Type Segmented Selector -->
+            <div class="as-field">
+                <span class="as-label">@SharedLocalizer["Session Type"]</span>
+                <div class="as-type-grid" id="spTypeGrid">
+                    <button type="button" class="as-type-opt is-selected" data-type="Study">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>@SharedLocalizer["Study"]</span>
+                    </button>
+                    <button type="button" class="as-type-opt" data-type="Lecture">
+                        <i class="fa-solid fa-chalkboard-user"></i>
+                        <span>@SharedLocalizer["Lecture"]</span>
+                    </button>
+                    <button type="button" class="as-type-opt" data-type="Lab">
+                        <i class="fa-solid fa-flask"></i>
+                        <span>@SharedLocalizer["Lab"]</span>
+                    </button>
+                    <button type="button" class="as-type-opt" data-type="Review">
+                        <i class="fa-solid fa-rotate"></i>
+                        <span>@SharedLocalizer["Review"]</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Day & Time Range -->
+            <div class="as-field">
+                <label class="as-label" for="spDaySelect">@SharedLocalizer["Day of Week"]</label>
+                <select id="spDaySelect" class="as-input">
+                    @for (int d = 0; d < 7; d++)
+                    {
+                        if (d == todayIdx)
+                        {
+                            <option value="@d" selected>@dayNames[d]</option>
+                        }
+                        else
+                        {
+                            <option value="@d">@dayNames[d]</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div class="sp-time-row">
+                <div class="as-field">
+                    <label class="as-label" for="spStartInput">@SharedLocalizer["Start Time"]</label>
+                    <input type="time" id="spStartInput" class="as-input" value="09:00" required />
+                </div>
+
+                <div class="as-field">
+                    <label class="as-label" for="spEndInput">@SharedLocalizer["End Time"]</label>
+                    <input type="time" id="spEndInput" class="as-input" value="10:30" required />
+                </div>
+            </div>
+
+            <!-- Optional Location / Notes -->
+            <div class="as-field">
+                <label class="as-label" for="spLocationInput">
+                    @SharedLocalizer["Room / Notes"] <span>(@SharedLocalizer["Optional"])</span>
+                </label>
+                <input type="text"
+                       id="spLocationInput"
+                       class="as-input"
+                       placeholder="@SharedLocalizer["e.g. Library Quiet Zone or Hall B-12"]"
+                       maxlength="160" />
+            </div>
+
+            <div class="as-modal__error" id="spModalError" hidden></div>
+
+            <div class="as-modal__foot">
+                <button type="button" class="sn-btn as-btn-cancel" id="spCancelModalBtn">
+                    @SharedLocalizer["Cancel"]
+                </button>
+                <button type="submit" class="sn-btn cr-open-modal-btn" id="spSaveBtn">
+                    <i class="fa-regular fa-calendar-plus"></i>
+                    <span>@SharedLocalizer["Create Block"]</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        (function () {
+            "use strict";
+
+            const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("CreateBlock", "StudyPlan")));
+            const DELETE_URL = @Html.Raw(Json.Serialize(Url.Action("DeleteBlock", "StudyPlan")));
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+            const todayIdx = parseInt(document.getElementById("spWeekGrid")?.dataset.today || "0", 10);
+
+            const i18n = {
+                titleRequired: @Html.Raw(Json.Serialize(SharedLocalizer["Please enter a session title."].Value)),
+                invalidTime: @Html.Raw(Json.Serialize(SharedLocalizer["End time must be after start time."].Value)),
+                saveFailed: @Html.Raw(Json.Serialize(SharedLocalizer["Could not create study block. Please try again."].Value)),
+                networkError: @Html.Raw(Json.Serialize(SharedLocalizer["Network error while saving study block."].Value)),
+                blocksLabel: @Html.Raw(Json.Serialize(SharedLocalizer["Blocks"].Value)),
+                deleteTitle: @Html.Raw(Json.Serialize(SharedLocalizer["Delete study block"].Value))
+            };
+
+            const overlay = document.getElementById("spModalOverlay");
+            const openModalBtn = document.getElementById("spOpenModalBtn");
+            const closeModalBtn = document.getElementById("spCloseModalBtn");
+            const cancelModalBtn = document.getElementById("spCancelModalBtn");
+            const modalForm = document.getElementById("spModalForm");
+            const modalError = document.getElementById("spModalError");
+            const saveBtn = document.getElementById("spSaveBtn");
+
+            const titleInput = document.getElementById("spTitleInput");
+            const daySelect = document.getElementById("spDaySelect");
+            const startInput = document.getElementById("spStartInput");
+            const endInput = document.getElementById("spEndInput");
+            const locationInput = document.getElementById("spLocationInput");
+
+            const weekGrid = document.getElementById("spWeekGrid");
+            const searchInput = document.getElementById("spSearchInput");
+            const totalBlocksEl = document.getElementById("spTotalBlocks");
+            const weeklyHoursEl = document.getElementById("spWeeklyHours");
+            const todayBlocksEl = document.getElementById("spTodayBlocks");
+
+            let activeDayFilter = "all";
+            let selectedCourse = { code: "General", color: "--sn-primary" };
+            let selectedType = "Study";
+
+            function openModal(presetDay) {
+                if (typeof presetDay === "number" && presetDay >= 0 && presetDay <= 6) {
+                    daySelect.value = String(presetDay);
+                }
+                modalError.hidden = true;
+                overlay.hidden = false;
+                overlay.setAttribute("aria-hidden", "false");
+                requestAnimationFrame(() => overlay.classList.add("is-visible"));
+                setTimeout(() => titleInput.focus(), 60);
+            }
+
+            function closeModal() {
+                overlay.classList.remove("is-visible");
+                overlay.setAttribute("aria-hidden", "true");
+                setTimeout(() => { overlay.hidden = true; }, 180);
+            }
+
+            openModalBtn.addEventListener("click", () => openModal(todayIdx));
+            closeModalBtn.addEventListener("click", closeModal);
+            cancelModalBtn.addEventListener("click", closeModal);
+            overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
+            document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !overlay.hidden) closeModal(); });
+
+            // Per-day quick Add buttons
+            weekGrid.addEventListener("click", function (e) {
+                const addBtn = e.target.closest(".sp-day-add-btn");
+                if (addBtn) {
+                    openModal(parseInt(addBtn.dataset.addDay, 10));
+                }
+            });
+
+            // Course chip picker
+            document.getElementById("spCourseChips").addEventListener("click", function (e) {
+                const chip = e.target.closest(".as-chip");
+                if (!chip) return;
+                this.querySelectorAll(".as-chip").forEach(c => c.classList.remove("is-selected"));
+                chip.classList.add("is-selected");
+                selectedCourse = { code: chip.dataset.code, color: chip.dataset.color };
+            });
+
+            // Block type picker
+            document.getElementById("spTypeGrid").addEventListener("click", function (e) {
+                const opt = e.target.closest(".as-type-opt");
+                if (!opt) return;
+                this.querySelectorAll(".as-type-opt").forEach(o => o.classList.remove("is-selected"));
+                opt.classList.add("is-selected");
+                selectedType = opt.dataset.type;
+            });
+
+            function refreshState() {
+                const query = searchInput.value.trim().toLowerCase();
+                const dayPanels = Array.from(weekGrid.querySelectorAll(".sp-day-panel"));
+
+                let totalBlocks = 0;
+                let totalMinutes = 0;
+                let todayCount = 0;
+
+                dayPanels.forEach(panel => {
+                    const day = parseInt(panel.dataset.dayPanel, 10);
+                    const blocks = Array.from(panel.querySelectorAll(".sp-block-item"));
+                    const emptyBox = panel.querySelector(".sp-day-empty");
+                    const countSub = panel.querySelector(".sp-day-count");
+
+                    let dayVisible = 0;
+
+                    blocks.forEach(item => {
+                        const mins = parseInt(item.dataset.minutes || "0", 10);
+                        totalBlocks++;
+                        totalMinutes += mins;
+                        if (day === todayIdx) todayCount++;
+
+                        const matchesSearch = !query || item.textContent.toLowerCase().includes(query);
+                        item.hidden = !matchesSearch;
+                        if (matchesSearch) dayVisible++;
+                    });
+
+                    const matchesDayFilter =
+                        activeDayFilter === "all" ||
+                        (activeDayFilter === "today" && day === todayIdx) ||
+                        (String(day) === activeDayFilter);
+
+                    panel.hidden = !matchesDayFilter;
+                    if (emptyBox) emptyBox.hidden = dayVisible > 0;
+                    if (countSub) countSub.textContent = `${blocks.length} ${i18n.blocksLabel}`;
+                });
+
+                totalBlocksEl.textContent = totalBlocks;
+                const hrs = Math.round((totalMinutes / 60) * 10) / 10;
+                weeklyHoursEl.textContent = `${hrs}h`;
+                todayBlocksEl.textContent = todayCount;
+            }
+
+            function buildBlockElement(data) {
+                const accent = data.colorToken.startsWith("#") ? data.colorToken : `var(${data.colorToken})`;
+                const li = document.createElement("li");
+                li.className = "as-item sp-block-item";
+                li.dataset.id = data.id;
+                li.dataset.day = data.dayOfWeekIndex;
+                li.dataset.start = data.startTime;
+                li.dataset.minutes = data.durationMinutes || 0;
+                li.style.setProperty("--item-accent", accent);
+
+                li.innerHTML = `
+                    <div class="as-item__spine"></div>
+                    <div class="as-item__body">
+                        <div class="as-item__top-row">
+                            <span class="sp-time-pill" dir="ltr">${data.startTime} – ${data.endTime}</span>
+                            <span class="as-course-pill">
+                                <i style="background-color: ${accent};"></i> <span class="sp-code-text"></span>
+                            </span>
+                            <span class="as-cat-pill sp-type-text"></span>
+                        </div>
+                        <div class="as-item__title"></div>
+                        ${data.locationOrNotes ? `<div class="as-item__meta"><span><i class="fa-solid fa-location-dot"></i> <span class="sp-loc-text"></span></span></div>` : ""}
+                    </div>
+                    <button type="button" class="as-del-btn sp-del-btn" title="${i18n.deleteTitle}">
+                        <i class="fa-regular fa-trash-can"></i>
+                    </button>
+                `;
+
+                li.querySelector(".sp-code-text").textContent = data.courseCode;
+                li.querySelector(".sp-type-text").textContent = data.blockType;
+                li.querySelector(".as-item__title").textContent = data.title;
+                if (data.locationOrNotes) {
+                    li.querySelector(".sp-loc-text").textContent = data.locationOrNotes;
+                }
+
+                return li;
+            }
+
+            function insertSortedBlock(dayIndex, li) {
+                const panel = weekGrid.querySelector(`.sp-day-panel[data-day-panel="${dayIndex}"]`);
+                const list = panel?.querySelector(".sp-block-list");
+                if (!list) return;
+
+                const newStart = li.dataset.start || "";
+                const existing = Array.from(list.querySelectorAll(".sp-block-item"));
+                const next = existing.find(el => (el.dataset.start || "") > newStart);
+                if (next) list.insertBefore(li, next);
+                else list.appendChild(li);
+            }
+
+            // Create Block Submit
+            modalForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                modalError.hidden = true;
+
+                const title = titleInput.value.trim();
+                const startTime = startInput.value;
+                const endTime = endInput.value;
+
+                if (!title) {
+                    modalError.textContent = i18n.titleRequired;
+                    modalError.hidden = false;
+                    return;
+                }
+
+                if (!startTime || !endTime || endTime <= startTime) {
+                    modalError.textContent = i18n.invalidTime;
+                    modalError.hidden = false;
+                    return;
+                }
+
+                saveBtn.disabled = true;
+
+                try {
+                    const res = await fetch(CREATE_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "RequestVerificationToken": token
+                        },
+                        body: JSON.stringify({
+                            title,
+                            courseCode: selectedCourse.code,
+                            colorToken: selectedCourse.color,
+                            dayOfWeekIndex: parseInt(daySelect.value, 10),
+                            startTime,
+                            endTime,
+                            blockType: selectedType,
+                            locationOrNotes: locationInput.value.trim()
+                        })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        modalError.textContent = data.message || i18n.saveFailed;
+                        modalError.hidden = false;
+                        saveBtn.disabled = false;
+                        return;
+                    }
+
+                    const li = buildBlockElement(data);
+                    insertSortedBlock(data.dayOfWeekIndex, li);
+
+                    titleInput.value = "";
+                    locationInput.value = "";
+                    saveBtn.disabled = false;
+                    refreshState();
+                    closeModal();
+                } catch {
+                    modalError.textContent = i18n.networkError;
+                    modalError.hidden = false;
+                    saveBtn.disabled = false;
+                }
+            });
+
+            // Delete Study Block
+            weekGrid.addEventListener("click", async function (e) {
+                const delBtn = e.target.closest(".sp-del-btn");
+                if (!delBtn) return;
+
+                const item = delBtn.closest(".sp-block-item");
+                const id = item?.dataset.id;
+                if (!item || !id) return;
+
+                const res = await fetch(`${DELETE_URL}?id=${id}`, {
+                    method: "POST",
+                    headers: { "RequestVerificationToken": token }
+                });
+
+                if (res.ok) {
+                    item.remove();
+                    refreshState();
+                }
+            });
+
+            // Filter tabs & search
+            document.querySelectorAll(".as-filter-btn").forEach(btn => {
+                btn.addEventListener("click", function () {
+                    document.querySelectorAll(".as-filter-btn").forEach(b => b.classList.remove("is-active"));
+                    this.classList.add("is-active");
+                    activeDayFilter = this.dataset.day;
+                    refreshState();
+                });
+            });
+
+            searchInput.addEventListener("input", refreshState);
+            refreshState();
+        })();
+    </script>
+}

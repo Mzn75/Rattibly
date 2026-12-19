@@ -1,0 +1,295 @@
+@using Rattibly
+@using Rattibly.Models
+@using Microsoft.Extensions.Localization
+@model ProfileViewModel
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewData["Title"] = SharedLocalizer["Profile"];
+    var goalPct = Model.WeeklyStudyGoalHours > 0
+        ? Math.Min(100, (int)Math.Round((Model.WeeklyStudyHours / Model.WeeklyStudyGoalHours) * 100))
+        : 0;
+}
+
+<link rel="stylesheet" href="~/css/courses.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/assignments.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+
+<section class="cr-shell">
+    @Html.AntiForgeryToken()
+
+    <!-- Header -->
+    <header class="cr-header">
+        <div>
+            <span class="cr-eyebrow">STUDENT DOSSIER // @DateTime.Now.Year</span>
+            <h1 class="cr-title">@SharedLocalizer["Profile"]</h1>
+        </div>
+
+        <div class="cr-header__right">
+            <div class="cr-telemetry">
+                <div class="cr-stat-cell">
+                    <span>@SharedLocalizer["Courses"]</span>
+                    <strong>@Model.EnrolledCoursesCount</strong>
+                </div>
+                <div class="cr-stat-cell">
+                    <span>@SharedLocalizer["Tasks Done"]</span>
+                    <strong>@Model.CompletedTasksCount</strong>
+                </div>
+                <div class="cr-stat-cell">
+                    <span>@SharedLocalizer["Study Hours"]</span>
+                    <strong>@($"{Model.TotalStudyHours:0.#}h")</strong>
+                </div>
+            </div>
+
+            <a href="/Settings" class="sn-btn db-btn-secondary">
+                <i class="fa-solid fa-gear"></i>
+                <span>@SharedLocalizer["Settings"]</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main 2-Column Layout -->
+    <div class="db-grid">
+        <!-- Left: Identity & Edit Form -->
+        <div class="db-main-col">
+            <div class="db-panel">
+                <div class="db-panel__head">
+                    <div>
+                        <h2 class="db-panel__title">@SharedLocalizer["Student Identity"]</h2>
+                        <span class="db-panel__sub">@SharedLocalizer["Keep your academic details up to date"]</span>
+                    </div>
+                </div>
+
+                <!-- Identity Banner -->
+                <div class="pf-identity">
+                    <div class="pf-avatar-lg" id="pfAvatar">@Model.Initials</div>
+                    <div class="pf-identity__info">
+                        <h3 class="pf-identity__name" id="pfDisplayName">@(string.IsNullOrWhiteSpace(Model.FullName) ? Model.Email : Model.FullName)</h3>
+                        <div class="pf-identity__meta">
+                            <span>@Model.Email</span>
+                            <span>·</span>
+                            <span class="db-badge db-badge--good" id="pfTrackBadge">
+                                @(string.IsNullOrWhiteSpace(Model.AcademicTrack) ? SharedLocalizer["General Track"].Value : Model.AcademicTrack)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="pfForm" autocomplete="off">
+                    <div class="as-field-row">
+                        <div class="as-field">
+                            <label class="as-label" for="pfFullName">@SharedLocalizer["Full Name"]</label>
+                            <input type="text"
+                                   id="pfFullName"
+                                   class="as-input"
+                                   value="@Model.FullName"
+                                   maxlength="100"
+                                   required />
+                        </div>
+
+                        <div class="as-field">
+                            <label class="as-label" for="pfTrack">
+                                @SharedLocalizer["Major"] <span>(@SharedLocalizer["Optional"])</span>
+                            </label>
+                            <input type="text"
+                                   id="pfTrack"
+                                   class="as-input"
+                                   value="@Model.AcademicTrack"
+                                   placeholder="@SharedLocalizer["e.g. Computer Science"]"
+                                   maxlength="100" />
+                        </div>
+                    </div>
+
+                    <div class="as-field-row">
+                        <div class="as-field">
+                            <label class="as-label" for="pfUniversity">
+                                @SharedLocalizer["University / Institution"] <span>(@SharedLocalizer["Optional"])</span>
+                            </label>
+                            <input type="text"
+                                   id="pfUniversity"
+                                   class="as-input"
+                                   value="@Model.University"
+                                   placeholder="@SharedLocalizer["e.g. Cairo University"]"
+                                   maxlength="120" />
+                        </div>
+
+                        <div class="as-field">
+                            <label class="as-label" for="pfYear">
+                                @SharedLocalizer["Academic Year"] <span>(@SharedLocalizer["Optional"])</span>
+                            </label>
+                            <input type="text"
+                                   id="pfYear"
+                                   class="as-input"
+                                   value="@Model.AcademicYear"
+                                   placeholder="@SharedLocalizer["e.g. Junior · Year 3"]"
+                                   maxlength="40" />
+                        </div>
+                    </div>
+
+                    <div class="as-field">
+                        <label class="as-label" for="pfEmail">@SharedLocalizer["Email Address"]</label>
+                        <input type="email" id="pfEmail" class="as-input" value="@Model.Email" disabled />
+                    </div>
+
+                    <div class="as-field">
+                        <label class="as-label" for="pfBio">
+                            @SharedLocalizer["Bio / Academic Goals"] <span>(@SharedLocalizer["Optional"])</span>
+                        </label>
+                        <textarea id="pfBio"
+                                  class="as-input pf-textarea"
+                                  placeholder="@SharedLocalizer["Write a short note about your semester focus or goals..."]"
+                                  maxlength="280">@Model.Bio</textarea>
+                    </div>
+
+                    <div class="pf-alert" id="pfAlert" hidden></div>
+
+                    <div class="pf-save-row">
+                        <button type="submit" class="sn-btn cr-open-modal-btn" id="pfSaveBtn">
+                            <i class="fa-solid fa-check"></i>
+                            <span>@SharedLocalizer["Save Profile"]</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right: Academic Snapshot & Quick Links -->
+        <aside class="db-side-col">
+            <div class="db-panel db-panel--tinted">
+                <div class="db-panel__head">
+                    <div>
+                        <h2 class="db-panel__title">@SharedLocalizer["Academic Snapshot"]</h2>
+                        <span class="db-panel__sub">@SharedLocalizer["Live summary from your workspace"]</span>
+                    </div>
+                </div>
+
+                <div class="pf-stat-list">
+                    <div class="pf-stat-row">
+                        <span><i class="fa-solid fa-book fa-fw"></i> @SharedLocalizer["Enrolled Load"]</span>
+                        <strong>@Model.EnrolledCoursesCount (@Model.TotalCredits CR)</strong>
+                    </div>
+                    <div class="pf-stat-row">
+                        <span><i class="fa-regular fa-clipboard fa-fw"></i> @SharedLocalizer["Pending Assignments"]</span>
+                        <strong>@Model.PendingAssignmentsCount</strong>
+                    </div>
+                    <div class="pf-stat-row">
+                        <span><i class="fa-solid fa-folder fa-fw"></i> @SharedLocalizer["Active Projects"]</span>
+                        <strong>@Model.ActiveProjectsCount</strong>
+                    </div>
+                    <div class="pf-stat-row">
+                        <span><i class="fa-regular fa-hourglass-half fa-fw"></i> @SharedLocalizer["Logged Sessions"]</span>
+                        <strong>@Model.TotalStudySessions</strong>
+                    </div>
+                    <div class="pf-stat-row">
+                        <span><i class="fa-solid fa-bullseye fa-fw"></i> @SharedLocalizer["Weekly Goal Progress"]</span>
+                        <strong>@($"{Model.WeeklyStudyHours:0.#}h / {Model.WeeklyStudyGoalHours}h")</strong>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <div class="db-mini-progress">
+                        <span style="width: @goalPct%;"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="db-panel">
+                <div class="db-panel__head">
+                    <h2 class="db-panel__title">@SharedLocalizer["Quick Links"]</h2>
+                </div>
+
+                <div class="pf-quick-links">
+                    <a href="/Study/Courses" class="sn-btn pf-quick-link">
+                        <i class="fa-solid fa-book fa-fw"></i> @SharedLocalizer["Courses"]
+                    </a>
+                    <a href="/Grades" class="sn-btn pf-quick-link">
+                        <i class="fa-solid fa-award fa-fw"></i> @SharedLocalizer["Grades"]
+                    </a>
+                    <a href="/Projects" class="sn-btn pf-quick-link">
+                        <i class="fa-solid fa-folder fa-fw"></i> @SharedLocalizer["Projects"]
+                    </a>
+                    <a href="/StudyPlan" class="sn-btn pf-quick-link">
+                        <i class="fa-solid fa-calendar fa-fw"></i> @SharedLocalizer["Study Plan"]
+                    </a>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            "use strict";
+
+            const UPDATE_URL = @Html.Raw(Json.Serialize(Url.Action("UpdateProfile", "Profile")));
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+            const i18n = {
+                required: @Html.Raw(Json.Serialize(SharedLocalizer["Full name is required."].Value)),
+                saved: @Html.Raw(Json.Serialize(SharedLocalizer["Profile updated successfully."].Value)),
+                failed: @Html.Raw(Json.Serialize(SharedLocalizer["Could not update profile. Please try again."].Value)),
+                network: @Html.Raw(Json.Serialize(SharedLocalizer["Network error while updating profile."].Value))
+            };
+
+            const form = document.getElementById("pfForm");
+            const saveBtn = document.getElementById("pfSaveBtn");
+            const alertBox = document.getElementById("pfAlert");
+            const avatar = document.getElementById("pfAvatar");
+            const displayName = document.getElementById("pfDisplayName");
+            const trackBadge = document.getElementById("pfTrackBadge");
+
+            function showAlert(msg, isSuccess) {
+                alertBox.textContent = msg;
+                alertBox.className = `pf-alert ${isSuccess ? "is-success" : "is-error"}`;
+                alertBox.hidden = false;
+            }
+
+            form.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                alertBox.hidden = true;
+
+                const fullName = document.getElementById("pfFullName").value.trim();
+                if (!fullName) {
+                    showAlert(i18n.required, false);
+                    return;
+                }
+
+                saveBtn.disabled = true;
+                try {
+                    const res = await fetch(UPDATE_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "RequestVerificationToken": token
+                        },
+                        body: JSON.stringify({
+                            fullName,
+                            academicTrack: document.getElementById("pfTrack").value.trim(),
+                            university: document.getElementById("pfUniversity").value.trim(),
+                            academicYear: document.getElementById("pfYear").value.trim(),
+                            bio: document.getElementById("pfBio").value.trim()
+                        })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        showAlert(data.message || i18n.failed, false);
+                        saveBtn.disabled = false;
+                        return;
+                    }
+
+                    avatar.textContent = data.initials;
+                    displayName.textContent = data.fullName;
+                    trackBadge.textContent = data.academicTrack;
+                    showAlert(i18n.saved, true);
+                } catch {
+                    showAlert(i18n.network, false);
+                } finally {
+                    saveBtn.disabled = false;
+                }
+            });
+        })();
+    </script>
+}

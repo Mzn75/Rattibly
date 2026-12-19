@@ -1,0 +1,160 @@
+/* Grades View — Minimal extensions on top of courses.css, assignments.css & dashboard.css */
+
+.gr-grid {
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    margin-bottom: 1.35rem;
+}
+
+.gr-card__actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.gr-edit-btn {
+    border: 0;
+    background: transparent;
+    color: var(--sn-muted);
+    padding: 0.25rem 0.42rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+    .gr-edit-btn:hover {
+        color: var(--sn-primary);
+        background-color: var(--sn-primary-tint);
+    }
+
+.gr-score-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.45rem;
+}
+
+.gr-score-main {
+    font-family: var(--sn-font-heading);
+    font-size: 1.55rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.gr-score-sub {
+    font-size: 0.76rem;
+    color: var(--sn-muted);
+    font-weight: 500;
+}
+
+.gr-progress-wrap {
+    margin-bottom: 0.9rem;
+}
+
+/* Final Score Needed Callout */
+.gr-target-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.65rem 0.8rem;
+    border-radius: 9px;
+    background-color: var(--sn-cream);
+    border: 1px solid var(--sn-border);
+    margin-bottom: 0.9rem;
+    font-size: 0.8rem;
+}
+
+    .gr-target-box small {
+        display: block;
+        color: var(--sn-muted);
+        font-size: 0.72rem;
+    }
+
+    .gr-target-box strong {
+        font-family: var(--sn-font-heading);
+        font-size: 1.02rem;
+        font-weight: 700;
+    }
+
+    .gr-target-box.is-danger {
+        border-color: var(--sn-danger);
+        background-color: var(--sn-danger-tint);
+        color: var(--sn-danger-text);
+    }
+
+        .gr-target-box.is-danger small {
+            color: var(--sn-danger-text);
+            opacity: 0.85;
+        }
+
+    .gr-target-box.is-secured {
+        border-color: var(--sn-success);
+        background-color: var(--sn-success-tint);
+        color: var(--sn-success-text);
+    }
+
+        .gr-target-box.is-secured small {
+            color: var(--sn-success-text);
+            opacity: 0.85;
+        }
+
+.gr-toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.gr-scale-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sn-muted);
+}
+
+/* Reference Scale Grid */
+.gr-ref-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+    gap: 0.55rem;
+}
+
+.gr-ref-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.48rem 0.7rem;
+    border-radius: 8px;
+    background-color: var(--sn-cream);
+    border: 1px solid var(--sn-border);
+    font-size: 0.78rem;
+}
+
+    .gr-ref-cell strong {
+        font-family: var(--sn-font-heading);
+        color: var(--sn-primary);
+    }
+
+    .gr-ref-cell span {
+        color: var(--sn-muted);
+        font-size: 0.74rem;
+    }
+
+.gr-three-col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+}
+
+@media (max-width: 575.98px) {
+    .gr-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gr-three-col {
+        grid-template-columns: 1fr;
+    }
+}

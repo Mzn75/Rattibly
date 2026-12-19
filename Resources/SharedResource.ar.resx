@@ -774,4 +774,454 @@
   <data name="Track team milestones and deliverables here once Projects is active." xml:space="preserve">
     <value>تابع إنجازات الفريق ونتائجه بمجرد إضافة مشروع نشط</value>
   </data>
+  <data name="Milestones" xml:space="preserve">
+    <value>المراحل</value>
+  </data>
+  <data name="New Project" xml:space="preserve">
+    <value>مشروع جديد</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>مثبت</value>
+  </data>
+  <data name="Search projects or courses..." xml:space="preserve">
+    <value>ابحث في المشاريع أو المواد...</value>
+  </data>
+  <data name="No projects in this view" xml:space="preserve">
+    <value>لا توجد مشاريع في هذا العرض</value>
+  </data>
+  <data name="Click &quot;New Project&quot; above to organize a course project and its milestones." xml:space="preserve">
+    <value>اضغط على "مشروع جديد" أعلاه لتنظيم مشروع مادة ومراحله.</value>
+  </data>
+  <data name="No deadline" xml:space="preserve">
+    <value>بدون موعد نهائي</value>
+  </data>
+  <data name="Pin to Dashboard" xml:space="preserve">
+    <value>تثبيت في لوحة التحكم</value>
+  </data>
+  <data name="Mark as Completed" xml:space="preserve">
+    <value>تحديد كمكتمل</value>
+  </data>
+  <data name="Delete project" xml:space="preserve">
+    <value>حذف المشروع</value>
+  </data>
+  <data name="Solo Project" xml:space="preserve">
+    <value>مشروع فردي</value>
+  </data>
+  <data name="Remove milestone" xml:space="preserve">
+    <value>إزالة المرحلة</value>
+  </data>
+  <data name="Add milestone..." xml:space="preserve">
+    <value>إضافة مرحلة...</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="Project Board" xml:space="preserve">
+    <value>لوحة المشاريع</value>
+  </data>
+  <data name="Create Project" xml:space="preserve">
+    <value>إنشاء مشروع</value>
+  </data>
+  <data name="Project Title" xml:space="preserve">
+    <value>عنوان المشروع</value>
+  </data>
+  <data name="e.g. Distributed Key-Value Store or Senior Capstone" xml:space="preserve">
+    <value>مثال: نظام تخزين موزع أو مشروع التخرج</value>
+  </data>
+  <data name="Target Deadline" xml:space="preserve">
+    <value>الموعد النهائي المستهدف</value>
+  </data>
+  <data name="Team / Role" xml:space="preserve">
+    <value>الفريق / الدور</value>
+  </data>
+  <data name="e.g. Solo or Team of 3" xml:space="preserve">
+    <value>مثال: فردي أو فريق من ٣</value>
+  </data>
+  <data name="Summary / Deliverables" xml:space="preserve">
+    <value>الملخص / المخرجات</value>
+  </data>
+  <data name="e.g. Backend API, documentation, and final demo slides" xml:space="preserve">
+    <value>مثال: واجهة برمجة، التوثيق، وعرض التقديم النهائي</value>
+  </data>
+  <data name="Initial Milestones" xml:space="preserve">
+    <value>المراحل الأولية</value>
+  </data>
+  <data name="Comma-separated, Optional" xml:space="preserve">
+    <value>مفصولة بفاصلة، اختياري</value>
+  </data>
+  <data name="e.g. Proposal, Core Implementation, Testing, Presentation" xml:space="preserve">
+    <value>مثال: المقترح، التنفيذ الأساسي، الاختبار، العرض</value>
+  </data>
+  <data name="Pin this project to Dashboard snapshot" xml:space="preserve">
+    <value>تثبيت هذا المشروع في ملخص لوحة التحكم</value>
+  </data>
+  <data name="Please enter a project title." xml:space="preserve">
+    <value>يرجى إدخال عنوان المشروع.</value>
+  </data>
+  <data name="Could not create project. Please try again." xml:space="preserve">
+    <value>تعذر إنشاء المشروع. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Network error while saving project." xml:space="preserve">
+    <value>حدث خطأ في الشبكة أثناء حفظ المشروع.</value>
+  </data>
+  <data name="Sunday" xml:space="preserve">
+    <value>الأحد</value>
+  </data>
+  <data name="Monday" xml:space="preserve">
+    <value>الإثنين</value>
+  </data>
+  <data name="Tuesday" xml:space="preserve">
+    <value>الثلاثاء</value>
+  </data>
+  <data name="Wednesday" xml:space="preserve">
+    <value>الأربعاء</value>
+  </data>
+  <data name="Thursday" xml:space="preserve">
+    <value>الخميس</value>
+  </data>
+  <data name="Friday" xml:space="preserve">
+    <value>الجمعة</value>
+  </data>
+  <data name="Saturday" xml:space="preserve">
+    <value>السبت</value>
+  </data>
+  <data name="Sun" xml:space="preserve">
+    <value>أحد</value>
+  </data>
+  <data name="Mon" xml:space="preserve">
+    <value>إثنين</value>
+  </data>
+  <data name="Tue" xml:space="preserve">
+    <value>ثلاثاء</value>
+  </data>
+  <data name="Wed" xml:space="preserve">
+    <value>أربعاء</value>
+  </data>
+  <data name="Thu" xml:space="preserve">
+    <value>خميس</value>
+  </data>
+  <data name="Fri" xml:space="preserve">
+    <value>جمعة</value>
+  </data>
+  <data name="Sat" xml:space="preserve">
+    <value>سبت</value>
+  </data>
+  <data name="Weekly Blocks" xml:space="preserve">
+    <value>حصص الأسبوع</value>
+  </data>
+  <data name="Planned Hours" xml:space="preserve">
+    <value>الساعات المخططة</value>
+  </data>
+  <data name="New Study Block" xml:space="preserve">
+    <value>حصة دراسة جديدة</value>
+  </data>
+  <data name="All Week" xml:space="preserve">
+    <value>كل الأسبوع</value>
+  </data>
+  <data name="Search study blocks or courses..." xml:space="preserve">
+    <value>ابحث في الحصص أو المواد...</value>
+  </data>
+  <data name="Blocks" xml:space="preserve">
+    <value>حصص</value>
+  </data>
+  <data name="Add block to this day" xml:space="preserve">
+    <value>إضافة حصة لهذا اليوم</value>
+  </data>
+  <data name="No study blocks scheduled" xml:space="preserve">
+    <value>لا توجد حصص مجدولة</value>
+  </data>
+  <data name="Delete study block" xml:space="preserve">
+    <value>حذف الحصة الدراسية</value>
+  </data>
+  <data name="Add Study Block" xml:space="preserve">
+    <value>إضافة حصة دراسية</value>
+  </data>
+  <data name="Session Title" xml:space="preserve">
+    <value>عنوان الحصة</value>
+  </data>
+  <data name="e.g. Algorithms Problem Solving or OS Lecture" xml:space="preserve">
+    <value>مثال: حل مسائل الخوارزميات أو محاضرة نظم التشغيل</value>
+  </data>
+  <data name="Session Type" xml:space="preserve">
+    <value>نوع الحصة</value>
+  </data>
+  <data name="Study" xml:space="preserve">
+    <value>مذاكرة</value>
+  </data>
+  <data name="Lecture" xml:space="preserve">
+    <value>محاضرة</value>
+  </data>
+  <data name="Review" xml:space="preserve">
+    <value>مراجعة</value>
+  </data>
+  <data name="Day of Week" xml:space="preserve">
+    <value>اليوم</value>
+  </data>
+  <data name="Start Time" xml:space="preserve">
+    <value>وقت البدء</value>
+  </data>
+  <data name="End Time" xml:space="preserve">
+    <value>وقت الانتهاء</value>
+  </data>
+  <data name="Room / Notes" xml:space="preserve">
+    <value>القاعة / الملاحظات</value>
+  </data>
+  <data name="e.g. Library Quiet Zone or Hall B-12" xml:space="preserve">
+    <value>مثال: المكتبة أو قاعة B-12</value>
+  </data>
+  <data name="Create Block" xml:space="preserve">
+    <value>إنشاء حصة</value>
+  </data>
+  <data name="Please enter a session title." xml:space="preserve">
+    <value>يرجى إدخال عنوان الحصة.</value>
+  </data>
+  <data name="End time must be after start time." xml:space="preserve">
+    <value>يجب أن يكون وقت الانتهاء بعد وقت البدء.</value>
+  </data>
+  <data name="Could not create study block. Please try again." xml:space="preserve">
+    <value>تعذر إنشاء الحصة الدراسية. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Network error while saving study block." xml:space="preserve">
+    <value>حدث خطأ في الشبكة أثناء حفظ الحصة.</value>
+  </data>
+  <data name="NOW" xml:space="preserve">
+    <value>الآن</value>
+  </data>
+  <data name="Projected GPA" xml:space="preserve">
+    <value>المعدل المتوقع</value>
+  </data>
+  <data name="Credits" xml:space="preserve">
+    <value>الساعات</value>
+  </data>
+  <data name="Scale" xml:space="preserve">
+    <value>النظام</value>
+  </data>
+  <data name="Add Course Grade" xml:space="preserve">
+    <value>إضافة درجة مادة</value>
+  </data>
+  <data name="On Track" xml:space="preserve">
+    <value>على المسار</value>
+  </data>
+  <data name="Needs Boost" xml:space="preserve">
+    <value>يحتاج تحسين</value>
+  </data>
+  <data name="Finalized" xml:space="preserve">
+    <value>مكتملة</value>
+  </data>
+  <data name="GPA Scale" xml:space="preserve">
+    <value>نظام المعدل</value>
+  </data>
+  <data name="Search courses or grades..." xml:space="preserve">
+    <value>ابحث في المواد أو الدرجات...</value>
+  </data>
+  <data name="No grades tracked yet" xml:space="preserve">
+    <value>لا توجد درجات مسجلة بعد</value>
+  </data>
+  <data name="Click &quot;Add Course Grade&quot; to calculate your GPA and target final exam scores." xml:space="preserve">
+    <value>اضغط على "إضافة درجة مادة" لحساب المعدل ودرجة النهائي المطلوبة.</value>
+  </data>
+  <data name="Edit grade" xml:space="preserve">
+    <value>تعديل الدرجة</value>
+  </data>
+  <data name="Delete grade" xml:space="preserve">
+    <value>حذف الدرجة</value>
+  </data>
+  <data name="graded" xml:space="preserve">
+    <value>مُقيّم</value>
+  </data>
+  <data name="left" xml:space="preserve">
+    <value>متبقي</value>
+  </data>
+  <data name="Target" xml:space="preserve">
+    <value>الهدف</value>
+  </data>
+  <data name="Course grade finalized" xml:space="preserve">
+    <value>تم اعتماد درجة المادة</value>
+  </data>
+  <data name="Target already secured!" xml:space="preserve">
+    <value>تم تحقيق الهدف بالفعل!</value>
+  </data>
+  <data name="Above 100% needed on remaining" xml:space="preserve">
+    <value>يتطلب أكثر من 100% في المتبقي</value>
+  </data>
+  <data name="Needed on remaining weight" xml:space="preserve">
+    <value>المطلوب في الوزن المتبقي</value>
+  </data>
+  <data name="Letter Grade Reference" xml:space="preserve">
+    <value>مرجع التقديرات</value>
+  </data>
+  <data name="Used for projected GPA calculations across your selected scale" xml:space="preserve">
+    <value>يُستخدم لحساب المعدل التراكمي المتوقع حسب النظام المختار</value>
+  </data>
+  <data name="Quick Fill from Courses" xml:space="preserve">
+    <value>تعبئة سريعة من المواد</value>
+  </data>
+  <data name="Current Score (%)" xml:space="preserve">
+    <value>الدرجة الحالية (%)</value>
+  </data>
+  <data name="Graded Weight (%)" xml:space="preserve">
+    <value>الوزن المُقيّم (%)</value>
+  </data>
+  <data name="Target Grade (%)" xml:space="preserve">
+    <value>الدرجة المستهدفة (%)</value>
+  </data>
+  <data name="Live Final Score Preview" xml:space="preserve">
+    <value>معاينة درجة النهائي المطلوبة</value>
+  </data>
+  <data name="Save Grade" xml:space="preserve">
+    <value>حفظ الدرجة</value>
+  </data>
+  <data name="Please enter both the course code and name." xml:space="preserve">
+    <value>يرجى إدخال رمز المادة واسمها.</value>
+  </data>
+  <data name="Could not save grade. Please try again." xml:space="preserve">
+    <value>تعذر حفظ الدرجة. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Network error while saving grade." xml:space="preserve">
+    <value>حدث خطأ في الشبكة أثناء حفظ الدرجة.</value>
+  </data>
+  <data name="Tasks Done" xml:space="preserve">
+    <value>مهام منجزة</value>
+  </data>
+  <data name="Study Hours" xml:space="preserve">
+    <value>ساعات الدراسة</value>
+  </data>
+  <data name="Keep your academic details up to date" xml:space="preserve">
+    <value>حافظ على تحديث بياناتك الأكاديمية</value>
+  </data>
+  <data name="General Track" xml:space="preserve">
+    <value>المسار العام</value>
+  </data>
+  <data name="e.g. Computer Science" xml:space="preserve">
+    <value>مثال: علوم الحاسب</value>
+  </data>
+  <data name="University / Institution" xml:space="preserve">
+    <value>الجامعة / المؤسسة</value>
+  </data>
+  <data name="e.g. Cairo University" xml:space="preserve">
+    <value>مثال: جامعة القاهرة</value>
+  </data>
+  <data name="Academic Year" xml:space="preserve">
+    <value>السنة الدراسية</value>
+  </data>
+  <data name="e.g. Junior · Year 3" xml:space="preserve">
+    <value>مثال: الفرقة الثالثة</value>
+  </data>
+  <data name="Bio / Academic Goals" xml:space="preserve">
+    <value>نبذة / أهداف الفصل</value>
+  </data>
+  <data name="Write a short note about your semester focus or goals..." xml:space="preserve">
+    <value>اكتب ملاحظة قصيرة عن أهدافك لهذا الفصل...</value>
+  </data>
+  <data name="Save Profile" xml:space="preserve">
+    <value>حفظ الملف الشخصي</value>
+  </data>
+  <data name="Academic Snapshot" xml:space="preserve">
+    <value>ملخص أكاديمي</value>
+  </data>
+  <data name="Live summary from your workspace" xml:space="preserve">
+    <value>ملخص مباشر من مساحة عملك</value>
+  </data>
+  <data name="Pending Assignments" xml:space="preserve">
+    <value>الواجبات المعلقة</value>
+  </data>
+  <data name="Active Projects" xml:space="preserve">
+    <value>المشاريع النشطة</value>
+  </data>
+  <data name="Quick Links" xml:space="preserve">
+    <value>روابط سريعة</value>
+  </data>
+  <data name="Full name is required." xml:space="preserve">
+    <value>الاسم الكامل مطلوب.</value>
+  </data>
+  <data name="Profile updated successfully." xml:space="preserve">
+    <value>تم تحديث الملف الشخصي بنجاح.</value>
+  </data>
+  <data name="Could not update profile. Please try again." xml:space="preserve">
+    <value>تعذر تحديث الملف الشخصي. يرجى المحاولة مرة أخرى.</value>
+  </data>
+  <data name="Network error while updating profile." xml:space="preserve">
+    <value>حدث خطأ في الشبكة أثناء تحديث الملف الشخصي.</value>
+  </data>
+  <data name="Appearance &amp; Language" xml:space="preserve">
+    <value>المظهر واللغة</value>
+  </data>
+  <data name="Customize how Rattibly looks and reads" xml:space="preserve">
+    <value>خصّص شكل ولغة التطبيق</value>
+  </data>
+  <data name="Color Theme" xml:space="preserve">
+    <value>سمة الألوان</value>
+  </data>
+  <data name="Light Mode" xml:space="preserve">
+    <value>الوضع الفاتح</value>
+  </data>
+  <data name="Dark Mode" xml:space="preserve">
+    <value>الوضع الداكن</value>
+  </data>
+  <data name="Interface Language" xml:space="preserve">
+    <value>لغة الواجهة</value>
+  </data>
+  <data name="Study Preferences" xml:space="preserve">
+    <value>تفضيلات الدراسة</value>
+  </data>
+  <data name="Synced with your Dashboard, Study Log, and Grades" xml:space="preserve">
+    <value>متزامنة مع لوحة التحكم وسجل الدراسة والدرجات</value>
+  </data>
+  <data name="Weekly Study Goal (hours)" xml:space="preserve">
+    <value>هدف الدراسة الأسبوعي (ساعات)</value>
+  </data>
+  <data name="Default Focus Timer (min)" xml:space="preserve">
+    <value>مؤقت التركيز الافتراضي (دقيقة)</value>
+  </data>
+  <data name="Preferred GPA Scale" xml:space="preserve">
+    <value>نظام المعدل المفضل</value>
+  </data>
+  <data name="Enable deadline and study reminders" xml:space="preserve">
+    <value>تفعيل تذكيرات المواعيد والدراسة</value>
+  </data>
+  <data name="Save Preferences" xml:space="preserve">
+    <value>حفظ التفضيلات</value>
+  </data>
+  <data name="Security &amp; Password" xml:space="preserve">
+    <value>الأمان وكلمة المرور</value>
+  </data>
+  <data name="Minimum 8 characters with upper, lower, and number" xml:space="preserve">
+    <value>8 أحرف على الأقل تتضمن حرفاً كبيراً وصغيراً ورقماً</value>
+  </data>
+  <data name="Current Password" xml:space="preserve">
+    <value>كلمة المرور الحالية</value>
+  </data>
+  <data name="New Password" xml:space="preserve">
+    <value>كلمة المرور الجديدة</value>
+  </data>
+  <data name="Confirm New Password" xml:space="preserve">
+    <value>تأكيد كلمة المرور الجديدة</value>
+  </data>
+  <data name="Update Password" xml:space="preserve">
+    <value>تحديث كلمة المرور</value>
+  </data>
+  <data name="Account Session" xml:space="preserve">
+    <value>جلسة الحساب</value>
+  </data>
+  <data name="Sign Out" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+  <data name="Preferences saved successfully." xml:space="preserve">
+    <value>تم حفظ التفضيلات بنجاح.</value>
+  </data>
+  <data name="Could not save preferences." xml:space="preserve">
+    <value>تعذر حفظ التفضيلات.</value>
+  </data>
+  <data name="Password updated successfully." xml:space="preserve">
+    <value>تم تحديث كلمة المرور بنجاح.</value>
+  </data>
+  <data name="New passwords do not match." xml:space="preserve">
+    <value>كلمتا المرور الجديدتان غير متطابقتين.</value>
+  </data>
+  <data name="Could not change password." xml:space="preserve">
+    <value>تعذر تغيير كلمة المرور.</value>
+  </data>
+  <data name="Network error. Please try again." xml:space="preserve">
+    <value>حدث خطأ في الشبكة. يرجى المحاولة مرة أخرى.</value>
+  </data>
 </root>

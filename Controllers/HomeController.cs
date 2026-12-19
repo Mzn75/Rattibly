@@ -49,11 +49,28 @@ namespace Rattibly.Controllers
                 .Where(s => s.UserId == userId && s.CompletedAt >= weekStart)
                 .ToListAsync();
 
+            var pinnedProject = await _context.Projects
+                .Where(p => p.UserId == userId && !p.IsCompleted)
+                .Include(p => p.Milestones)
+                .OrderByDescending(p => p.IsPinned)
+                .ThenBy(p => p.DueDate ?? DateTime.MaxValue)
+                .ThenByDescending(p => p.CreatedAt)
+                .FirstOrDefaultAsync();
+
+            var todayDayIndex = (int)DateTime.Today.DayOfWeek;
+            var todaySchedule = await _context.StudyBlocks
+                .Where(b => b.UserId == userId && b.DayOfWeekIndex == todayDayIndex)
+                .OrderBy(b => b.StartTime)
+                .ToListAsync();
+
             var weeklyMinutes = recentSessions.Sum(s => s.DurationMinutes);
             var activeDays = recentSessions
                 .Select(s => s.CompletedAt.Date)
                 .Distinct()
                 .Count();
+
+            var currentUser = await _userManager.GetUserAsync(User);
+            var weeklyGoal = currentUser?.WeeklyStudyGoalHours > 0 ? currentUser.WeeklyStudyGoalHours : 20;
 
             var vm = new DashboardViewModel
             {
@@ -61,9 +78,12 @@ namespace Rattibly.Controllers
                 PendingTasksCount = pendingTasks.Count,
                 UrgentTasksCount = pendingTasks.Count(t => t.IsUrgent),
                 WeeklyStudyHours = Math.Round(weeklyMinutes / 60.0, 1),
+                WeeklyStudyGoalHours = weeklyGoal,
                 StudyStreakDays = activeDays,
                 PriorityTasks = pendingTasks.Take(5).ToList(),
-                EnrolledCourses = courses.Take(6).ToList()
+                EnrolledCourses = courses.Take(6).ToList(),
+                PinnedProject = pinnedProject,
+                TodaySchedule = todaySchedule
             };
 
             return View(vm);

@@ -1,0 +1,86 @@
+/* Study Plan View — Minimal extensions on top of courses.css, assignments.css & dashboard.css */
+
+.sp-week-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.sp-day-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+    .sp-day-panel.is-today {
+        border-color: var(--sn-primary);
+    }
+
+    .sp-day-panel .db-panel__head {
+        margin-bottom: 0;
+    }
+
+.sp-day-title-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sp-day-add-btn {
+    min-height: 2rem;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.76rem;
+    border-radius: 8px;
+    background-color: var(--sn-cream);
+}
+
+.sp-block-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.sp-block-item {
+    padding: 0.72rem 0.85rem 0.72rem 0;
+}
+
+.sp-time-pill {
+    font-family: monospace;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.14rem 0.45rem;
+    border-radius: 6px;
+    background-color: var(--sn-field);
+    border: 1px solid var(--sn-border);
+    color: var(--sn-text);
+}
+
+.sp-day-empty {
+    text-align: center;
+    padding: 1.15rem 0.75rem;
+    border: 1px dashed var(--sn-border);
+    border-radius: 9px;
+    font-size: 0.78rem;
+    color: var(--sn-muted);
+    background-color: var(--sn-cream);
+}
+
+.sp-time-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.9rem;
+}
+
+@media (max-width: 575.98px) {
+    .sp-week-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-time-row {
+        grid-template-columns: 1fr;
+    }
+}

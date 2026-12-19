@@ -1,0 +1,178 @@
+/* Projects View — Minimal extensions on top of courses.css, assignments.css & dashboard.css */
+
+.pj-grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+}
+
+.pj-card.is-completed {
+    opacity: 0.65;
+}
+
+    .pj-card.is-completed .cr-card__name {
+        text-decoration: line-through;
+    }
+
+.pj-card__actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.pj-icon-btn {
+    border: 0;
+    background: transparent;
+    color: var(--sn-muted);
+    padding: 0.25rem 0.42rem;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+    .pj-icon-btn:hover {
+        color: var(--sn-primary);
+        background-color: var(--sn-primary-tint);
+    }
+
+    .pj-icon-btn.is-pinned {
+        color: var(--sn-primary);
+        background-color: var(--sn-primary-tint);
+    }
+
+    .pj-icon-btn.is-complete {
+        color: var(--sn-success-text);
+        background-color: var(--sn-success-tint);
+    }
+
+.pj-card__desc {
+    font-size: 0.82rem;
+    color: var(--sn-muted);
+    margin: 0 0 0.75rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.pj-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem 0.85rem;
+    margin-bottom: 0.85rem;
+}
+
+    .pj-meta-row .cr-card__meta {
+        margin-bottom: 0;
+    }
+
+.pj-progress-block {
+    margin-bottom: 0.85rem;
+}
+
+.pj-progress-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--sn-muted);
+    margin-bottom: 0.35rem;
+}
+
+/* Milestones Checklist inside Binder Card */
+.pj-milestones {
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.pj-milestone-item {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.4rem 0.55rem;
+    border-radius: 8px;
+    background-color: var(--sn-cream);
+    border: 1px solid var(--sn-border);
+    font-size: 0.8rem;
+}
+
+    .pj-milestone-item.is-done .pj-milestone-title {
+        text-decoration: line-through;
+        color: var(--sn-muted);
+    }
+
+.pj-milestone-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pj-ms-del-btn {
+    border: 0;
+    background: transparent;
+    color: var(--sn-muted);
+    padding: 0.1rem 0.25rem;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    cursor: pointer;
+    opacity: 0.7;
+}
+
+    .pj-ms-del-btn:hover {
+        opacity: 1;
+        color: var(--sn-danger);
+    }
+
+/* Inline Quick-Add Milestone Row */
+.pj-milestone-add {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.85rem;
+}
+
+.pj-milestone-input {
+    height: 2.1rem;
+    font-size: 0.8rem;
+    border-radius: 8px;
+}
+
+.pj-milestone-add-btn {
+    min-height: 2.1rem;
+    padding: 0.25rem 0.65rem;
+    font-size: 0.78rem;
+    border-radius: 8px;
+}
+
+/* Modal Pin Switch Row */
+.pj-pin-row {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.65rem 0.85rem;
+    border-radius: 10px;
+    background-color: var(--sn-cream);
+    border: 1px solid var(--sn-border);
+    margin-bottom: 1.05rem;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 500;
+}
+
+.pj-pin-row span {
+    flex: 1 1 auto;
+}
+
+@media (max-width: 575.98px) {
+    .pj-grid {
+        grid-template-columns: 1fr;
+    }
+}

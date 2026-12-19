@@ -1,0 +1,368 @@
+@using System.Globalization
+@using Rattibly
+@using Rattibly.Models
+@using Microsoft.Extensions.Localization
+@model SettingsViewModel
+@inject IStringLocalizer<SharedResource> SharedLocalizer
+
+@{
+    ViewData["Title"] = SharedLocalizer["Settings"];
+    var currentLang = CultureInfo.CurrentCulture.TwoLetterISOLanguageName;
+}
+
+<link rel="stylesheet" href="~/css/courses.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/assignments.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/projects.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
+
+<section class="cr-shell">
+    @Html.AntiForgeryToken()
+
+    <!-- Header -->
+    <header class="cr-header">
+        <div>
+            <span class="cr-eyebrow">WORKSPACE // PREFERENCES</span>
+            <h1 class="cr-title">@SharedLocalizer["Settings"]</h1>
+        </div>
+
+        <div class="cr-header__right">
+            <a href="/Profile" class="sn-btn db-btn-secondary">
+                <i class="fa-regular fa-user"></i>
+                <span>@SharedLocalizer["Profile"]</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main 2-Column Layout -->
+    <div class="db-grid">
+        <!-- Left: Study Preferences & Appearance -->
+        <div class="db-main-col">
+            <!-- Appearance & Language -->
+            <div class="db-panel">
+                <div class="db-panel__head">
+                    <div>
+                        <h2 class="db-panel__title">@SharedLocalizer["Appearance & Language"]</h2>
+                        <span class="db-panel__sub">@SharedLocalizer["Customize how Rattibly looks and reads"]</span>
+                    </div>
+                </div>
+
+                <div class="as-field">
+                    <span class="as-label">@SharedLocalizer["Color Theme"]</span>
+                    <div class="as-type-grid" style="grid-template-columns: repeat(2, 1fr);" id="stThemeGrid">
+                        <button type="button" class="as-type-opt" data-theme-opt="light">
+                            <i class="fa-solid fa-sun"></i>
+                            <span>@SharedLocalizer["Light Mode"]</span>
+                        </button>
+                        <button type="button" class="as-type-opt" data-theme-opt="dark">
+                            <i class="fa-solid fa-moon"></i>
+                            <span>@SharedLocalizer["Dark Mode"]</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="as-field mb-0">
+                    <span class="as-label">@SharedLocalizer["Interface Language"]</span>
+                    <div class="as-type-grid" style="grid-template-columns: repeat(2, 1fr);">
+                        <form asp-controller="Home" asp-action="SetLanguage" method="post" class="m-0">
+                            <input type="hidden" name="culture" value="en" />
+                            <input type="hidden" name="returnUrl" value="/Settings" />
+                            <button type="submit" class="as-type-opt w-100 @(currentLang != "ar" ? "is-selected" : "")">
+                                <i class="fa-solid fa-earth-americas"></i>
+                                <span>English (LTR)</span>
+                            </button>
+                        </form>
+                        <form asp-controller="Home" asp-action="SetLanguage" method="post" class="m-0">
+                            <input type="hidden" name="culture" value="ar" />
+                            <input type="hidden" name="returnUrl" value="/Settings" />
+                            <button type="submit" class="as-type-opt w-100 @(currentLang == "ar" ? "is-selected" : "")">
+                                <i class="fa-solid fa-earth-americas"></i>
+                                <span>العربية (RTL)</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Study Preferences -->
+            <div class="db-panel">
+                <div class="db-panel__head">
+                    <div>
+                        <h2 class="db-panel__title">@SharedLocalizer["Study Preferences"]</h2>
+                        <span class="db-panel__sub">@SharedLocalizer["Synced with your Dashboard, Study Log, and Grades"]</span>
+                    </div>
+                </div>
+
+                <form id="stPrefsForm" autocomplete="off">
+                    <div class="as-field-row">
+                        <div class="as-field">
+                            <label class="as-label" for="stGoalInput">@SharedLocalizer["Weekly Study Goal (hours)"]</label>
+                            <input type="number"
+                                   id="stGoalInput"
+                                   class="as-input"
+                                   value="@Model.WeeklyStudyGoalHours"
+                                   min="1"
+                                   max="120"
+                                   required />
+                        </div>
+
+                        <div class="as-field">
+                            <label class="as-label" for="stTimerInput">@SharedLocalizer["Default Focus Timer (min)"]</label>
+                            <select id="stTimerInput" class="as-input">
+                                @foreach (var mins in new[] { 25, 45, 50, 60 })
+                                {
+                                    if (Model.DefaultTimerMinutes == mins)
+                                    {
+                                        <option value="@mins" selected>@mins min</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@mins">@mins min</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="as-field">
+                        <span class="as-label">@SharedLocalizer["Preferred GPA Scale"]</span>
+                        <div class="as-type-grid" style="grid-template-columns: repeat(3, 1fr);" id="stScaleGrid">
+                            <button type="button" class="as-type-opt @(Model.GpaScale == "4.0" ? "is-selected" : "")" data-scale="4.0">
+                                <span>4.0 Scale</span>
+                            </button>
+                            <button type="button" class="as-type-opt @(Model.GpaScale == "5.0" ? "is-selected" : "")" data-scale="5.0">
+                                <span>5.0 Scale</span>
+                            </button>
+                            <button type="button" class="as-type-opt @(Model.GpaScale == "100" ? "is-selected" : "")" data-scale="100">
+                                <span>100%</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <label class="pj-pin-row">
+                        <span class="as-check">
+                            <input type="checkbox" id="stRemindersInput" @(Model.EmailRemindersEnabled ? "checked" : "") />
+                            <span class="as-check__box"><i class="fa-solid fa-check"></i></span>
+                        </span>
+                        <span>@SharedLocalizer["Enable deadline and study reminders"]</span>
+                    </label>
+
+                    <div class="pf-alert" id="stPrefsAlert" hidden></div>
+
+                    <div class="pf-save-row">
+                        <button type="submit" class="sn-btn cr-open-modal-btn" id="stPrefsSaveBtn">
+                            <i class="fa-solid fa-check"></i>
+                            <span>@SharedLocalizer["Save Preferences"]</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Right: Security & Session -->
+        <aside class="db-side-col">
+            <!-- Password Change -->
+            <div class="db-panel db-panel--tinted">
+                <div class="db-panel__head">
+                    <div>
+                        <h2 class="db-panel__title">@SharedLocalizer["Security & Password"]</h2>
+                        <span class="db-panel__sub">@SharedLocalizer["Minimum 8 characters with upper, lower, and number"]</span>
+                    </div>
+                </div>
+
+                <form id="stPwdForm" autocomplete="off">
+                    <div class="as-field">
+                        <label class="as-label" for="stCurrentPwd">@SharedLocalizer["Current Password"]</label>
+                        <input type="password" id="stCurrentPwd" class="as-input" required />
+                    </div>
+
+                    <div class="as-field">
+                        <label class="as-label" for="stNewPwd">@SharedLocalizer["New Password"]</label>
+                        <input type="password" id="stNewPwd" class="as-input" minlength="8" required />
+                    </div>
+
+                    <div class="as-field">
+                        <label class="as-label" for="stConfirmPwd">@SharedLocalizer["Confirm New Password"]</label>
+                        <input type="password" id="stConfirmPwd" class="as-input" minlength="8" required />
+                    </div>
+
+                    <div class="pf-alert" id="stPwdAlert" hidden></div>
+
+                    <button type="submit" class="sn-btn cr-open-modal-btn w-100" id="stPwdSaveBtn">
+                        <i class="fa-solid fa-lock"></i>
+                        <span>@SharedLocalizer["Update Password"]</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Account Session -->
+            <div class="db-panel">
+                <div class="db-panel__head">
+                    <div>
+                        <h2 class="db-panel__title">@SharedLocalizer["Account Session"]</h2>
+                        <span class="db-panel__sub">@Model.Email</span>
+                    </div>
+                </div>
+
+                <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="sn-btn w-100" style="color: var(--sn-danger-text); border-color: var(--sn-danger); background-color: var(--sn-danger-tint);">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        <span>@SharedLocalizer["Sign Out"]</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            "use strict";
+
+            const PREFS_URL = @Html.Raw(Json.Serialize(Url.Action("UpdatePreferences", "Settings")));
+            const PWD_URL = @Html.Raw(Json.Serialize(Url.Action("ChangePassword", "Settings")));
+            const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+            const i18n = {
+                prefsSaved: @Html.Raw(Json.Serialize(SharedLocalizer["Preferences saved successfully."].Value)),
+                prefsFailed: @Html.Raw(Json.Serialize(SharedLocalizer["Could not save preferences."].Value)),
+                pwdSaved: @Html.Raw(Json.Serialize(SharedLocalizer["Password updated successfully."].Value)),
+                pwdMismatch: @Html.Raw(Json.Serialize(SharedLocalizer["New passwords do not match."].Value)),
+                pwdFailed: @Html.Raw(Json.Serialize(SharedLocalizer["Could not change password."].Value)),
+                network: @Html.Raw(Json.Serialize(SharedLocalizer["Network error. Please try again."].Value))
+            };
+
+            function showAlert(el, msg, ok) {
+                el.textContent = msg;
+                el.className = `pf-alert ${ok ? "is-success" : "is-error"}`;
+                el.hidden = false;
+            }
+
+            // Theme selector synced with _Layout.cshtml #themeSwitch and localStorage
+            const themeGrid = document.getElementById("stThemeGrid");
+            const topThemeSwitch = document.getElementById("themeSwitch");
+
+            function syncThemeUI(isDark) {
+                themeGrid.querySelectorAll("[data-theme-opt]").forEach(btn => {
+                    const active = (btn.dataset.themeOpt === "dark") === isDark;
+                    btn.classList.toggle("is-selected", active);
+                });
+            }
+
+            syncThemeUI(localStorage.getItem("theme") === "dark");
+
+            themeGrid.addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-theme-opt]");
+                if (!btn) return;
+                const isDark = btn.dataset.themeOpt === "dark";
+                if (isDark) {
+                    document.documentElement.setAttribute("data-theme", "dark");
+                    localStorage.setItem("theme", "dark");
+                } else {
+                    document.documentElement.removeAttribute("data-theme");
+                    localStorage.setItem("theme", "light");
+                }
+                if (topThemeSwitch) topThemeSwitch.checked = isDark;
+                syncThemeUI(isDark);
+            });
+
+            if (topThemeSwitch) {
+                topThemeSwitch.addEventListener("change", () => syncThemeUI(topThemeSwitch.checked));
+            }
+
+            // GPA Scale selector
+            let selectedScale = @Html.Raw(Json.Serialize(Model.GpaScale));
+            const scaleGrid = document.getElementById("stScaleGrid");
+            scaleGrid.addEventListener("click", function (e) {
+                const btn = e.target.closest("[data-scale]");
+                if (!btn) return;
+                scaleGrid.querySelectorAll("[data-scale]").forEach(b => b.classList.remove("is-selected"));
+                btn.classList.add("is-selected");
+                selectedScale = btn.dataset.scale;
+            });
+
+            // Save Preferences
+            const prefsForm = document.getElementById("stPrefsForm");
+            const prefsAlert = document.getElementById("stPrefsAlert");
+            const prefsSaveBtn = document.getElementById("stPrefsSaveBtn");
+
+            prefsForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                prefsAlert.hidden = true;
+                prefsSaveBtn.disabled = true;
+
+                try {
+                    const res = await fetch(PREFS_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "RequestVerificationToken": token
+                        },
+                        body: JSON.stringify({
+                            weeklyStudyGoalHours: parseInt(document.getElementById("stGoalInput").value || "20", 10) || 20,
+                            gpaScale: selectedScale,
+                            defaultTimerMinutes: parseInt(document.getElementById("stTimerInput").value || "25", 10) || 25,
+                            emailRemindersEnabled: document.getElementById("stRemindersInput").checked
+                        })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        showAlert(prefsAlert, data.message || i18n.prefsFailed, false);
+                    } else {
+                        showAlert(prefsAlert, i18n.prefsSaved, true);
+                    }
+                } catch {
+                    showAlert(prefsAlert, i18n.network, false);
+                } finally {
+                    prefsSaveBtn.disabled = false;
+                }
+            });
+
+            // Change Password
+            const pwdForm = document.getElementById("stPwdForm");
+            const pwdAlert = document.getElementById("stPwdAlert");
+            const pwdSaveBtn = document.getElementById("stPwdSaveBtn");
+
+            pwdForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                pwdAlert.hidden = true;
+
+                const currentPassword = document.getElementById("stCurrentPwd").value;
+                const newPassword = document.getElementById("stNewPwd").value;
+                const confirmPassword = document.getElementById("stConfirmPwd").value;
+
+                if (newPassword !== confirmPassword) {
+                    showAlert(pwdAlert, i18n.pwdMismatch, false);
+                    return;
+                }
+
+                pwdSaveBtn.disabled = true;
+                try {
+                    const res = await fetch(PWD_URL, {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "RequestVerificationToken": token
+                        },
+                        body: JSON.stringify({ currentPassword, newPassword, confirmPassword })
+                    });
+
+                    const data = await res.json();
+                    if (!res.ok || !data.success) {
+                        showAlert(pwdAlert, data.message || i18n.pwdFailed, false);
+                    } else {
+                        pwdForm.reset();
+                        showAlert(pwdAlert, i18n.pwdSaved, true);
+                    }
+                } catch {
+                    showAlert(pwdAlert, i18n.network, false);
+                } finally {
+                    pwdSaveBtn.disabled = false;
+                }
+            });
+        })();
+    </script>
+}
