@@ -27,7 +27,7 @@ namespace Rattibly.Models
 
         [Required]
         [MaxLength(30)]
-        public string Category { get; set; } = "Assignment"; // Assignment | Lab | Quiz | Project
+        public string Category { get; set; } = "Assignment";
 
         [Range(0, 100)]
         public int WeightPercent { get; set; } = 5;
