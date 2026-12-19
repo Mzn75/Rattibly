@@ -84,3 +84,105 @@
         grid-template-columns: 1fr;
     }
 }
+
+.sp-toolbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.sp-view-switch {
+    display: inline-flex;
+    padding: 0.2rem;
+    gap: 0.2rem;
+    background-color: var(--sn-beige);
+    border: 1px solid var(--sn-border);
+    border-radius: 9px;
+}
+
+.sp-view-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 0;
+    background: transparent;
+    color: var(--sn-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.34rem 0.72rem;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+    .sp-view-btn.is-active {
+        background-color: var(--sn-field);
+        color: var(--sn-text);
+        box-shadow: var(--sn-shadow-sm);
+    }
+
+/* 3-Column Kanban Board */
+.sp-board-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+}
+
+.sp-kanban-col {
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+    .sp-kanban-col.is-drag-over {
+        border-color: var(--sn-primary);
+        background-color: var(--sn-primary-tint);
+    }
+
+.sp-col-icon {
+    color: var(--sn-primary);
+    font-size: 0.9rem;
+}
+
+.sp-kanban-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    min-height: 60px;
+}
+
+.sp-kanban-card {
+    cursor: grab;
+    transition: transform 0.14s ease, opacity 0.14s ease, border-color 0.14s ease;
+}
+
+    .sp-kanban-card:active {
+        cursor: grabbing;
+    }
+
+    .sp-kanban-card.is-dragging {
+        opacity: 0.45;
+        transform: scale(0.98);
+    }
+
+.sp-kanban-col[data-status="Done"] .as-item__title {
+    text-decoration: line-through;
+    opacity: 0.65;
+}
+
+@media (max-width: 900px) {
+    .sp-board-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-kanban-col {
+        min-height: auto;
+    }
+}
