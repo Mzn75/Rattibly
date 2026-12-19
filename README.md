@@ -96,6 +96,6 @@ Rattibly helps university students manage their semester in one clean, stationer
 
 ## Author
 
-**Mazen Thobian** 
--[GitHub (@Mzn75)](https://github.com/Mzn75)
+**Mazen Thobian** \
+-[GitHub (@Mzn75)](https://github.com/Mzn75) \
 -[Portfolio](https://mazen-thobian.tech)
