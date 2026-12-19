@@ -10,9 +10,10 @@
 
 <link rel="stylesheet" href="~/css/signin.css" />
 
+<!-- Main page content -->
 <section class="login-shell">
 
-    <!-- Sign In Area -->
+    <!-- Left Side: Sign In -->
     <main class="login-form-pane">
         <div class="login-form-wrap">
             <span class="login-eyebrow">@SharedLocalizer["Welcome Back"]</span>
@@ -31,6 +32,7 @@
             <form asp-controller="Account" asp-action="SignIn" method="post" id="loginForm" novalidate>
                 @Html.AntiForgeryToken()
 
+                <!-- Model validation summary got from the server -->
                 <div asp-validation-summary="ModelOnly" class="auth-field-error" role="alert"></div>
 
                 <!-- Email Field-->
@@ -49,10 +51,8 @@
                 <div class="login-field-group">
                     <label class="login-label" for="Password">
                         <span>@SharedLocalizer["Password"]</span>
-
-                        <!-- Forgot Password Link -->
-                        <a href="/Account/ForgotPassword" class="login-forgot-link">@SharedLocalizer["Forgot password?"]</a>
                     </label>
+
                     <div class="login-input-wrap">
                         <input type="password"
                                id="Password"
@@ -95,7 +95,7 @@
         </div>
     </main>
 
-    <!-- Interactive Scanner -->
+    <!-- Right Side: Interactive Scanner -->
     <aside class="login-scanner-pane" aria-hidden="true">
         <div class="scanner-meta">
             <span>GATE // RATTIBLY-AUTH</span>
@@ -107,7 +107,7 @@
 
         <!-- Interactive Scanner Stage -->
         <div class="scanner-stage" id="scannerStage" data-state="idle">
-            <!-- Reader Dock Frame -->
+            <!-- Reader Frame -->
             <div class="scanner-dock">
                 <span class="scanner-corner scanner-corner--tl"></span>
                 <span class="scanner-corner scanner-corner--tr"></span>
@@ -117,7 +117,7 @@
                 <!-- Animated Laser -->
                 <div class="scanner-beam"></div>
 
-                <!-- Physical Pass Card -->
+                <!-- Physical Card -->
                 <div class="access-pass" id="accessPass">
                     <div class="access-pass__top">
                         <span class="access-pass__brand">
@@ -129,7 +129,7 @@
                         </span>
                     </div>
 
-                    <!-- Contactless Chip -->
+                    <!-- Chip -->
                     <div class="access-pass__middle">
                         <div class="access-pass__chip">
                             <span></span><span></span><span></span><span></span>
@@ -166,7 +166,8 @@
                 </div>
             </div>
         </div>
-
+        
+        <!-- Small paragraph -->
         <p class="scanner-foot mb-0">
             <i class="fa-solid fa-shield-halved me-2" style="color: var(--sn-primary);"></i>
             @SharedLocalizer["Encrypted sign in. Your courses, deadlines, and GPA records load immediately after verification."]
@@ -174,7 +175,6 @@
     </aside>
 </section>
 
-<!-- Internal Scripts of the page -->
 @section Scripts {
     @await Html.PartialAsync("_ValidationScriptsPartial")
     <script>
@@ -330,7 +330,7 @@
                     const data = await response.json();
 
                     if (response.ok && data.success) {
-                        // Beat 2A: Real auth succeeded -> Green unlock + redirect
+                        // Beat 2.1: Real auth succeeded = Green unlock + redirect after a short delay to let the scan animation finish
                         stage.dataset.state = "granted";
                         pillText.textContent = "Access Granted";
                         stepUnlock.classList.add("is-active");
@@ -340,7 +340,7 @@
                             window.location.href = data.redirectUrl || "/Dashboard";
                         }, 450);
                     } else {
-                        // Beat 2B: Real auth failed -> Red shake + show error banner
+                        // Beat 2.2: Real auth failed = Red shake + show error banner
                         triggerErrorState("Access Denied");
                         showServerErrors(data.message || "Invalid email or password.", data.fieldErrors);
                         if (submitBtn) submitBtn.disabled = false;

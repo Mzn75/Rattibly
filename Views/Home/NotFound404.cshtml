@@ -4,15 +4,15 @@
 
 @{
     ViewData["Title"] = "404 — " + SharedLocalizer["Page Not Found"];
+
+    // Set the requsted route to put in the error message
     var requestedPath = Context.Request.Path.HasValue ? Context.Request.Path.Value : "/unknown-route";
 }
 <link rel="stylesheet" href="~/css/error404.css" />
 
 <section class="nf-shell" aria-labelledby="nfHeading">
 
-    <!-- ====================================================================
-         START PANE: EDITORIAL ERROR STATEMENT & RECOVERY ACTIONS
-         ==================================================================== -->
+    <!-- Left Side: Main error texts -->
     <div class="nf-main-pane">
         <div class="nf-content-wrap">
             <div class="nf-code-row">
@@ -27,24 +27,28 @@
                 <span>4</span><span class="nf-giant-num__zero">0</span><span>4</span>
             </div>
 
+            <!-- Error message -->
             <h1 class="nf-heading" id="nfHeading">@SharedLocalizer["This Page Was Removed From the Binder"]</h1>
             <p class="nf-sub">
                 @SharedLocalizer["The link you followed may have been moved, renamed, or never existed in this semester’s archive."]
             </p>
 
-            <!-- Requested Path Ledger Bar -->
+            <!-- Requested Path Bar -->
             <div class="nf-path-box" role="status">
                 <span class="nf-path-box__label">@SharedLocalizer["Requested Path"]</span>
                 <code class="nf-path-box__val" dir="ltr">@requestedPath</code>
             </div>
 
-            <!-- Primary & Secondary Recovery Controls -->
+            <!-- Navigation buttons -->
             <div class="nf-actions">
+                
+                <!-- Go to dashboard -->
                 <a href="/Home/Index" class="sn-btn nf-primary-btn">
                     <i class="fa-solid fa-compass"></i>
                     <span>@SharedLocalizer["Back to Rattibly Home"]</span>
                 </a>
 
+                <!-- Go back to the previous page -->
                 <button type="button" class="sn-btn nf-secondary-btn" onclick="if (window.history.length > 1) { window.history.back(); } else { window.location.href = '/'; }">
                     <i class="fa-solid fa-arrow-left"></i>
                     <span>@SharedLocalizer["Previous Page"]</span>
@@ -53,16 +57,14 @@
         </div>
     </div>
 
-    <!-- ====================================================================
-         END RAIL: INTERACTIVE ARCHIVE BINDER SLIP
-         ==================================================================== -->
+    <!-- Right Side: Quick links -->
     <aside class="nf-rail-pane" aria-label="@SharedLocalizer["Archive Index Directory"]">
         <div class="nf-rail-meta">
             <span>@SharedLocalizer["Rattibly Index"]</span>
             <span>REF // ERR-404</span>
         </div>
 
-        <!-- Physical Binder Slip Card -->
+        <!-- links card -->
         <div class="nf-slip-card">
             <div class="nf-slip-card__tabs" aria-hidden="true">
                 <span style="background-color: var(--sn-course-teal);"></span>
@@ -80,6 +82,7 @@
                     @SharedLocalizer["Where would you like to go next?"]
                 </p>
 
+                <!-- Set quick links based on whether user is authenticated or not -->
                 <nav class="nf-directory" aria-label="@SharedLocalizer["Quick Destinations"]">
                     @if (User.Identity?.IsAuthenticated == true)
                     {
@@ -143,6 +146,7 @@
             </div>
         </div>
 
+        <!-- Small paragraph -->
         <p class="nf-rail-foot mb-0">
             <i class="fa-solid fa-bookmark me-2" style="color: var(--sn-primary);"></i>
             @SharedLocalizer["If you typed the URL manually, check the spelling or jump directly using the directory above."]

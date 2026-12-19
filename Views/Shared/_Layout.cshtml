@@ -21,18 +21,12 @@
         currentUser = await UserManager.GetUserAsync(User);
         if (currentUser != null)
         {
-            fullName = !string.IsNullOrWhiteSpace(currentUser.FullName)
-                ? currentUser.FullName
-                : (currentUser.Email ?? "Student");
+            fullName = !string.IsNullOrWhiteSpace(currentUser.FullName) ? currentUser.FullName : (currentUser.Email ?? "Student");
 
-            academicTrack = !string.IsNullOrWhiteSpace(currentUser.AcademicTrack)
-                ? currentUser.AcademicTrack
-                : "General Track";
+            academicTrack = !string.IsNullOrWhiteSpace(currentUser.AcademicTrack) ? currentUser.AcademicTrack : "General Track";
 
             var parts = fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            initials = parts.Length > 1
-                ? $"{char.ToUpperInvariant(parts[0][0])}{char.ToUpperInvariant(parts[^1][0])}"
-                : fullName[..Math.Min(2, fullName.Length)].ToUpperInvariant();
+            initials = parts.Length > 1 ? $"{char.ToUpperInvariant(parts[0][0])}{char.ToUpperInvariant(parts[^1][0])}" : fullName[..Math.Min(2, fullName.Length)].ToUpperInvariant();
         }
     }
 }
@@ -72,12 +66,12 @@
 </head>
 <body class="d-flex min-vh-100 app-body">
 
-    <!-- Mobile Floating Speed-Dial Navigation (Visible only below 768px) -->
+    <!-- Mobile navigation floating button (Visible only on screens under 768px) -->
     <div class="sn-fab-nav d-md-none" id="snFabNav">
         <!-- Backdrop dim when expanded -->
         <div class="sn-fab-backdrop" id="snFabBackdrop" aria-hidden="true"></div>
 
-        <!-- Vertical Column of Circle Buttons -->
+        <!-- Vertical column of circle buttons -->
         <nav class="sn-fab-stack" id="snFabStack" aria-label="@SharedLocalizer["Mobile Navigation"]" aria-hidden="true">
             <a href="/Home/Index" class="sn-fab-item @(Context.Request.Path == "/Home/Index" || Context.Request.Path == "/" ? "active" : "")">
                 <span class="sn-fab-item__label">@SharedLocalizer["Dashboard"]</span>
@@ -130,7 +124,7 @@
             </a>
         </nav>
 
-        <!-- Primary Floating Menu Trigger Button -->
+        <!-- Primary menu trigger button -->
         <button type="button"
                 class="sn-fab-trigger"
                 id="snFabTrigger"
@@ -142,7 +136,7 @@
         </button>
     </div>
 
-    <!-- Sidebar -->
+    <!-- Sidebar (Visible on medium and larger screens) -->
     <nav class="d-none d-md-flex flex-column p-3 border-end sidebar">
         <a href="/" class="d-flex align-items-center mb-4 text-decoration-none brand-link">
             <img src="~/favicon-32x32.png" alt="Rattibly Logo" class="me-2" />
@@ -208,6 +202,7 @@
         <!-- Top Navigation Bar -->
         <header class="top-navbar d-flex justify-content-end align-items-center px-2 py-1 border-bottom">
             <div class="d-flex align-items-center gap-3">
+
                 <!-- Language Switch -->
                 <form asp-controller="Home" asp-action="SetLanguage" method="post" class="m-0">
                     <input type="hidden" name="culture" value="@targetCulture" />
@@ -226,55 +221,61 @@
                 </label>
 
                 <!-- Profile Avatar -->
-            <div class="dropdown sn-profile-dropdown">
-                <div class="profile-avatar d-flex justify-content-center align-items-center"
-                     role="button"
-                     tabindex="0"
-                     data-bs-toggle="dropdown"
-                     aria-expanded="false"
-                     title="@fullName">
-                    <span class="fw-bold">@initials</span>
-                </div>
+                <div class="dropdown sn-profile-dropdown">
+                    <div class="profile-avatar d-flex justify-content-center align-items-center"
+                         role="button"
+                         tabindex="0"
+                         data-bs-toggle="dropdown"
+                         aria-expanded="false"
+                         title="@fullName">
+                        <span class="fw-bold">@initials</span>
+                    </div>
 
-                <ul class="dropdown-menu dropdown-menu-end sn-profile-menu">
-                    <li class="sn-profile-menu__header">
-                        <div class="sn-profile-menu__name">@fullName</div>
-                        <div class="sn-profile-menu__track">@academicTrack</div>
-                    </li>
-                    <li>
-                        <a class="dropdown-item sn-profile-menu__item" href="/Profile">
-                            <i class="fa-regular fa-user"></i>
-                            <span>Profile</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item sn-profile-menu__item" href="/Settings">
-                            <i class="fa-solid fa-gear"></i>
-                            <span>Settings</span>
-                        </a>
-                    </li>
-                    <li><hr class="dropdown-divider sn-profile-menu__divider" /></li>
-                    <li>
-                        <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
-                            @Html.AntiForgeryToken()
-                            <button type="submit" class="dropdown-item sn-profile-menu__item sn-profile-menu__item--danger">
-                                <i class="fa-solid fa-arrow-right-from-bracket"></i>
-                                <span>Sign Out</span>
-                            </button>
-                        </form>
-                    </li>
-                </ul>
-            </div>
+                    <!-- Avatar options list -->
+                    <ul class="dropdown-menu dropdown-menu-end sn-profile-menu">
+                        <!-- Fullname + major -->
+                        <li class="sn-profile-menu__header">
+                            <div class="sn-profile-menu__name">@fullName</div>
+                            <div class="sn-profile-menu__track">@academicTrack</div>
+                        </li>
+                        <!-- Profile page link -->
+                        <li>
+                            <a class="dropdown-item sn-profile-menu__item" href="/Profile">
+                                <i class="fa-regular fa-user"></i>
+                                <span>Profile</span>
+                            </a>
+                        </li>
+                        <!-- Settings page link -->
+                        <li>
+                            <a class="dropdown-item sn-profile-menu__item" href="/Settings">
+                                <i class="fa-solid fa-gear"></i>
+                                <span>Settings</span>
+                            </a>
+                        </li>
+
+                        <li><hr class="dropdown-divider sn-profile-menu__divider" /></li>
+                    <!-- Sign out button -->
+                        <li>
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="dropdown-item sn-profile-menu__item sn-profile-menu__item--danger">
+                                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                    <span>Sign Out</span>
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
             </div>
         </header>
 
-        <!-- Main Content -->
+        <!-- Main Content renders here -->
         <main role="main" class="bodyBg flex-grow-1 d-flex flex-column">
             @RenderBody()
         </main>
     </div>
     
-    <!-- Scripts    -->
+    <!-- Scripts -->
     <script>
         (function () {
             const fabNav = document.getElementById("snFabNav");
@@ -303,6 +304,7 @@
             });
         })();
     </script>
+
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

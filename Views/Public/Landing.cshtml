@@ -9,6 +9,7 @@
     ViewData["Title"] = SharedLocalizer["Welcome"];
 }
 
+<!-- Main page content -->
 <div class="lp" style="background-color: var(--sn-cream); color: var(--sn-text); font-family: var(--sn-font-body);">
 
     <!-- Hero -->
@@ -17,16 +18,19 @@
         <div class="lp-container lp-hero__inner d-flex flex-column align-items-center text-center">
 
             <div class="lp-hero__copy d-flex flex-column align-items-center mb-5" style="max-width: 700px;">
+                <!-- Text pill -->
                 <span class="lp-pill border shadow-sm mb-4 px-3 py-2 rounded-pill fw-medium" style="background-color: var(--sn-field); border-color: var(--sn-border) !important; color: var(--sn-text);">
                     <i class="fa-solid fa-graduation-cap me-2" style="color: var(--sn-primary);"></i>
                     @SharedLocalizer["Built exclusively for university students"]
                 </span>
 
+                <!-- Main heading -->
                 <h1 class="lp-title display-4 fw-bold mb-3" style="color: var(--sn-text); letter-spacing: -1px; font-family: var(--sn-font-heading);">
                     @SharedLocalizer["Stop Guessing Your GPA."]
                     <span class="lp-title__accent" style="color: var(--sn-primary);">@SharedLocalizer["Start Owning Your Semester."]</span>
                 </h1>
 
+                <!-- Paragraph -->
                 <p class="lp-lead fs-5 mb-4" style="color: var(--sn-muted);">
                     @SharedLocalizer["The only student planner that actually understands how messy university life gets. Track assignments, balance overlapping courses, and hit your target grades without the 11:59 PM panic."]
                 </p>

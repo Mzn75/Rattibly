@@ -12,19 +12,21 @@
 
 <link rel="stylesheet" href="~/css/register.css" asp-append-version="true" />
 
+<!-- Main page content -->
 <section class="reg-shell">
 
-    <!-- Student ID Side -->
+    <!-- Left Side: Student ID -->
     <aside class="reg-dossier-pane" aria-label="@SharedLocalizer["Student Workspace Preview"]">
         <div class="reg-dossier-meta">
             <span>@SharedLocalizer["Academic Workspace"]</span>
             <!-- Semester Code -->
             <span class="reg-dossier-code">
                 <i class="reg-dossier-code__dot" aria-hidden="true"></i>
-                @SharedLocalizer["Fall"] - 2026
+                @SharedLocalizer["Fall"] - @DateTime.Now.Year 
             </span>
         </div>
 
+        <!-- Student id card -->
         <div class="reg-id-card">
             <div class="reg-id-card__strip">
                 <span><i class="fa-solid fa-id-card-clip me-1"></i> @SharedLocalizer["Student Dossier"]</span>
@@ -76,13 +78,14 @@
             </div>
         </div>
 
+        <!-- Small paragraph -->
         <p class="reg-dossier-foot mb-0">
             <i class="fa-solid fa-compass-drafting me-2" style="color: var(--sn-primary);"></i>
             @SharedLocalizer["One workspace for your syllabi, Deadlines, and target GPA calculations."]
         </p>
     </aside>
 
-    <!-- Registration Form -->
+    <!-- Right Side: Registration -->
     <main class="reg-form-pane">
         <div class="reg-form-wrap">
             <span class="reg-eyebrow">@SharedLocalizer["Create Your Workspace"]</span>
@@ -101,6 +104,7 @@
             <form asp-controller="Account" asp-action="Register" method="post" novalidate>
                 @Html.AntiForgeryToken()
 
+                @* Model validation summary got from server *@
                 <div asp-validation-summary="ModelOnly" class="auth-summary-error" role="alert"></div>
 
                 <div class="row g-3">

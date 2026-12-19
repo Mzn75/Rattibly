@@ -1,4 +1,6 @@
 ﻿/* Courses view's css */
+
+/* Main page content */
 .cr-shell {
     width: 100%;
     max-width: 1180px;
@@ -8,6 +10,7 @@
     font-family: var(--sn-font-body);
 }
 
+/* page content header */
 .cr-header {
     display: flex;
     flex-wrap: wrap;
@@ -247,9 +250,7 @@
         background-color: rgba(220, 38, 38, 0.08);
     }
 
-/* ==========================================================================
-   COURSE MODAL & LIVE COLOR PICKER
-   ========================================================================== */
+/* Add course modal popup */
 .cr-modal-overlay {
     position: fixed;
     inset: 0;

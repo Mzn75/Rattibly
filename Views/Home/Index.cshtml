@@ -7,23 +7,24 @@
     ViewData["Title"] = SharedLocalizer["Dashboard"];
     var todayLabel = DateTime.Now.ToString("dddd, MMM dd");
     var goalHours = Model.WeeklyStudyGoalHours > 0 ? Model.WeeklyStudyGoalHours : 20;
-    var completionRate = Model.WeeklyStudyHours <= 0
-        ? 0
-        : Math.Min(100, (int)Math.Round((Model.WeeklyStudyHours / (double)goalHours) * 100));
+    var completionRate = Model.WeeklyStudyHours <= 0 ? 0 : Math.Min(100, (int)Math.Round((Model.WeeklyStudyHours / (double)goalHours) * 100));
 }
 
 <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
 
+<!-- Main page content-->
 <section class="db-shell">
     @Html.AntiForgeryToken()
 
     <!-- Header -->
     <header class="db-header">
+        <!-- Left side: title -->
         <div>
             <span class="db-eyebrow">@SharedLocalizer["SEMESTER LEDGER"] // @todayLabel.ToUpperInvariant()</span>
             <h1 class="db-title">@SharedLocalizer["Academic Workspace"]</h1>
         </div>
 
+        <!-- Right side:Quick access buttons -->
         <div class="db-header-actions">
             <a asp-controller="Study" asp-action="StudyLog" class="sn-btn db-btn-secondary">
                 <i class="fa-regular fa-clock"></i>
@@ -38,6 +39,8 @@
 
     <!-- Summary Bar -->
     <div class="db-ledger-strip" role="region" aria-label="@SharedLocalizer["Semester Summary"]">
+
+        <!-- Enrolled courses cell -->
         <div class="db-ledger-cell">
             <span class="db-ledger-cell__label">@SharedLocalizer["Enrolled Load"]</span>
             <div class="db-ledger-cell__val-row">
@@ -47,6 +50,7 @@
             <small class="db-ledger-cell__sub">@Model.TotalCredits @SharedLocalizer["Credit Hours Active"]</small>
         </div>
 
+        <!-- Tasks due next 7 days cell -->
         <div class="db-ledger-cell">
             <span class="db-ledger-cell__label">@SharedLocalizer["Due Next 7 Days"]</span>
             <div class="db-ledger-cell__val-row">
@@ -56,6 +60,7 @@
             <small class="db-ledger-cell__sub">@Model.PendingTasksCount @SharedLocalizer["Pending Tasks"]</small>
         </div>
 
+        <!-- Weekly goal progress percentage cell -->
         <div class="db-ledger-cell">
             <span class="db-ledger-cell__label">@SharedLocalizer["Weekly Goal Progress"]</span>
             <div class="db-ledger-cell__val-row">
@@ -66,6 +71,7 @@
             </div>
         </div>
 
+        <!-- Weekly studied hours cell -->
         <div class="db-ledger-cell">
             <span class="db-ledger-cell__label">@SharedLocalizer["Weekly Study Log"]</span>
             <div class="db-ledger-cell__val-row">

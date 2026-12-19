@@ -1,6 +1,6 @@
 ﻿/* CSS for Register view */
 
-/* Make the layout wrapper stretch flush from header to viewport bottom */
+/* Make the layout wrapper stretches from header to viewport bottom */
 .app-body:has(.reg-shell) {
     display: flex !important;
     flex-direction: column !important;
@@ -22,7 +22,7 @@
 .reg-shell {
     width: 100%;
     flex: 1 1 auto;
-    min-height: calc(100vh - 70px); /* Ensures full-screen fit below the header */
+    min-height: calc(100vh - 70px);
     display: grid;
     grid-template-columns: minmax(360px, 44%) minmax(0, 1fr);
     background-color: var(--sn-cream);
@@ -78,7 +78,7 @@
     box-shadow: 0 0 0 3px var(--sn-success-tint);
 }
 
-/* The Live Student Dossier Card */
+/* The Live Student Card */
 .reg-id-card {
     position: relative;
     margin: 2.25rem 0;

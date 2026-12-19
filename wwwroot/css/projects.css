@@ -1,4 +1,4 @@
-/* Projects View — Minimal extensions on top of courses.css, assignments.css & dashboard.css */
+/* Projects View's css */
 
 .pj-grid {
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));

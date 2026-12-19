@@ -15,16 +15,20 @@
 
 <link rel="stylesheet" href="~/css/assignments.css" asp-append-version="true" />
 
+<!-- Main Content -->
 <section class="as-shell">
+    <!-- Anti-Forgery Token to prevent CSRF attacks -->
     @Html.AntiForgeryToken()
 
     <!-- Header -->
     <header class="as-header">
+        <!-- Left Part: small text & the title -->
         <div>
             <span class="as-eyebrow">SUBMISSION DOCKET // @DateTime.Now.Year</span>
             <h1 class="as-title">@SharedLocalizer["Assignments"]</h1>
         </div>
 
+        <!-- Right Part: stats & new assignment button -->
         <div class="as-header__right">
             <div class="as-telemetry">
                 <div class="as-stat-cell">
@@ -50,6 +54,8 @@
 
     <!-- Filter & Search Toolbar -->
     <div class="as-toolbar">
+
+        <!-- Filter Tabs & buttons -->
         <div class="as-filter-tabs" role="tablist">
             <button type="button" class="as-filter-btn is-active" data-filter="all">
                 @SharedLocalizer["All"]
@@ -65,20 +71,24 @@
             </button>
         </div>
 
+        <!-- Search Box -->
         <div class="as-search-box">
             <i class="fa-solid fa-magnifying-glass"></i>
             <input type="search" id="asSearchInput" placeholder="@SharedLocalizer["Search assignments or courses..."]" />
         </div>
     </div>
 
-    <!-- Assignments Ledger -->
+    <!-- Assignments page main panel -->
     <div class="as-ledger-panel">
+
+        <!-- No assignments case "Empty panel" -->
         <div class="as-empty-state" id="asEmptyState" @(Model.Any() ? "hidden" : "")>
             <i class="fa-regular fa-clipboard"></i>
             <strong>@SharedLocalizer["No assignments in this view"]</strong>
             <p>@SharedLocalizer["Click \"New Assignment\" above to log your next deliverable or lab."]</p>
         </div>
-
+        
+        <!-- Assignments List -->
         <ul class="as-list" id="asList">
             @foreach (var item in Model)
             {
@@ -90,20 +100,24 @@
                 var dueLabel = item.DueAt.Date == DateTime.Today
                     ? $"{SharedLocalizer["Today"].Value} · {item.DueAt:hh:mm tt}"
                     : item.DueAt.ToString("ddd, MMM dd · hh:mm tt");
-
+                
+                <!-- Assignment Item -->
                 <li class="as-item @(item.IsSubmitted ? "is-submitted" : "")"
                     data-id="@item.Id"
                     data-status="@(item.IsSubmitted ? "submitted" : "upcoming")"
                     data-urgent="@(isUrgent ? "true" : "false")"
                     style="--item-accent: @dotColor;">
 
+                    <!-- Item spine used to indicate item status -->
                     <div class="as-item__spine"></div>
-
+                    
+                    <!-- Checkbox to mark assignments as done -->
                     <label class="as-check">
                         <input type="checkbox" class="as-checkbox" @(item.IsSubmitted ? "checked" : "") />
                         <span class="as-check__box"><i class="fa-solid fa-check"></i></span>
                     </label>
 
+                    <!-- Assignment body "data" -->
                     <div class="as-item__body">
                         <div class="as-item__top-row">
                             <span class="as-course-pill">
@@ -126,6 +140,7 @@
                         </div>
                     </div>
 
+                    <!-- Right side: grades weight & delete button -->
                     <div class="as-item__right">
                         <span class="as-weight-badge" title="@SharedLocalizer["Grade Weight"]">
                             @item.WeightPercent%
@@ -141,9 +156,7 @@
     </div>
 </section>
 
-<!-- ======================================================================
-     BIG ASSIGNMENT COMPOSER MODAL POPUP
-     ====================================================================== -->
+<!-- Add assignment modal "popup" -->
 <div class="as-modal-overlay" id="asModalOverlay" hidden aria-hidden="true">
     <div class="as-modal" role="dialog" aria-modal="true" aria-labelledby="asModalTitle">
         <div class="as-modal__head">
@@ -262,11 +275,15 @@
         (function () {
             "use strict";
 
+            // Make razor generate the URLs for the AJAX calls & serialize them as JSON strings
             const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("CreateAssignment")));
             const TOGGLE_URL = @Html.Raw(Json.Serialize(Url.Action("ToggleSubmittedAssignment")));
             const DELETE_URL = @Html.Raw(Json.Serialize(Url.Action("DeleteAssignment")));
+
+            // Grabs the hidden anti-forgery "CSRF" token that Html.AntiForgeryToken() puts on the page
             const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
 
+            // Holds the localized strings for error messages
             const i18n = {
                 titleRequired: @Html.Raw(Json.Serialize(SharedLocalizer["Please enter the assignment title."].Value)),
                 saveFailed: @Html.Raw(Json.Serialize(SharedLocalizer["Could not save assignment. Please try again."].Value)),

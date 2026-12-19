@@ -11,16 +11,19 @@
 
 <link rel="stylesheet" href="~/css/courses.css" asp-append-version="true" />
 
+<!-- Main page content -->
 <section class="cr-shell">
     @Html.AntiForgeryToken()
 
     <!-- Header -->
     <header class="cr-header">
+        <!-- Small test with the year & title -->
         <div>
             <span class="cr-eyebrow">CURRICULUM ARCHIVE // @DateTime.Now.Year</span>
             <h1 class="cr-title">@SharedLocalizer["Courses"]</h1>
         </div>
 
+        <!-- Right part: stats & add course button -->
         <div class="cr-header__right">
             <div class="cr-telemetry">
                 <div class="cr-stat-cell">
@@ -33,6 +36,7 @@
                 </div>
             </div>
 
+            <!-- Open modal button -->
             <button type="button" class="sn-btn cr-open-modal-btn" id="crOpenModalBtn">
                 <i class="fa-solid fa-plus"></i>
                 <span>@SharedLocalizer["New Course"]</span>
@@ -48,14 +52,14 @@
         </div>
     </div>
 
-    <!-- Empty State -->
+    <!-- No courses case -->
     <div class="cr-empty-state" id="crEmptyState" @(Model.Any() ? "hidden" : "")>
         <i class="fa-solid fa-book-open"></i>
         <strong>@SharedLocalizer["No course logs yet"]</strong>
         <p>@SharedLocalizer["Click \"New Course\" to create your first color-coded subject log."]</p>
     </div>
 
-    <!-- Course Binders Grid -->
+    <!-- Courses Grid -->
     <div class="cr-grid" id="crCourseGrid">
         @foreach (var course in Model)
         {
@@ -94,9 +98,7 @@
     </div>
 </section>
 
-<!-- ======================================================================
-     BIG COURSE COMPOSER MODAL POPUP (WITH CUSTOM COLOR PICKER)
-     ====================================================================== -->
+<!-- Add course modal "popup" -->
 <div class="cr-modal-overlay" id="crModalOverlay" hidden aria-hidden="true">
     <div class="cr-modal" role="dialog" aria-modal="true" aria-labelledby="crModalTitle">
         <div class="cr-modal__head">
@@ -110,7 +112,7 @@
         </div>
 
         <form id="crModalForm" class="cr-modal__body" autocomplete="off">
-            <!-- Live Binder Preview Banner -->
+            <!-- Live Course Preview Banner -->
             <div class="cr-preview-card" id="crLivePreview" style="--preview-color: #2A7B76;">
                 <div class="cr-preview-card__spine"></div>
                 <div class="cr-preview-card__content">
@@ -212,10 +214,12 @@
         (function () {
             "use strict";
 
+            // Grabs the URLs for creating and deleting courses from the server-side routing
             const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("CreateCourse")));
             const DELETE_URL = @Html.Raw(Json.Serialize(Url.Action("DeleteCourse")));
             const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
 
+            // Holds the localized strings for error messages
             const i18n = {
                 previewName: @Html.Raw(Json.Serialize(SharedLocalizer["Course Title Preview"].Value)),
                 activeBinder: @Html.Raw(Json.Serialize(SharedLocalizer["Active Binder"].Value)),

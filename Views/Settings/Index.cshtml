@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="~/css/projects.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/profile.css" asp-append-version="true" />
 
+<!-- Main page content -->
 <section class="cr-shell">
     @Html.AntiForgeryToken()
 
@@ -26,6 +27,7 @@
             <h1 class="cr-title">@SharedLocalizer["Settings"]</h1>
         </div>
 
+        <!-- Profile page link -->
         <div class="cr-header__right">
             <a href="/Profile" class="sn-btn db-btn-secondary">
                 <i class="fa-regular fa-user"></i>
@@ -34,12 +36,14 @@
         </div>
     </header>
 
-    <!-- Main 2-Column Layout -->
+    <!-- Main Columns Layout -->
     <div class="db-grid">
-        <!-- Left: Study Preferences & Appearance -->
+
+        <!-- Left column: Preferences & Appearance -->
         <div class="db-main-col">
             <!-- Appearance & Language -->
             <div class="db-panel">
+                <!-- Panel header -->
                 <div class="db-panel__head">
                     <div>
                         <h2 class="db-panel__title">@SharedLocalizer["Appearance & Language"]</h2>
@@ -47,6 +51,7 @@
                     </div>
                 </div>
 
+                <!-- Theme selection -->
                 <div class="as-field">
                     <span class="as-label">@SharedLocalizer["Color Theme"]</span>
                     <div class="as-type-grid" style="grid-template-columns: repeat(2, 1fr);" id="stThemeGrid">
@@ -61,6 +66,7 @@
                     </div>
                 </div>
 
+                <!-- Display language selection -->
                 <div class="as-field mb-0">
                     <span class="as-label">@SharedLocalizer["Interface Language"]</span>
                     <div class="as-type-grid" style="grid-template-columns: repeat(2, 1fr);">
@@ -94,6 +100,7 @@
                 </div>
 
                 <form id="stPrefsForm" autocomplete="off">
+                    <!-- Weekly study hours goal -->
                     <div class="as-field-row">
                         <div class="as-field">
                             <label class="as-label" for="stGoalInput">@SharedLocalizer["Weekly Study Goal (hours)"]</label>
@@ -106,6 +113,7 @@
                                    required />
                         </div>
 
+                        <!-- Default focus timer duration -->
                         <div class="as-field">
                             <label class="as-label" for="stTimerInput">@SharedLocalizer["Default Focus Timer (min)"]</label>
                             <select id="stTimerInput" class="as-input">
@@ -124,6 +132,7 @@
                         </div>
                     </div>
 
+                    <!-- GPA scale selection -->
                     <div class="as-field">
                         <span class="as-label">@SharedLocalizer["Preferred GPA Scale"]</span>
                         <div class="as-type-grid" style="grid-template-columns: repeat(3, 1fr);" id="stScaleGrid">
@@ -139,6 +148,7 @@
                         </div>
                     </div>
 
+                    <!-- Email reminders option -->
                     <label class="pj-pin-row">
                         <span class="as-check">
                             <input type="checkbox" id="stRemindersInput" @(Model.EmailRemindersEnabled ? "checked" : "") />
@@ -149,6 +159,7 @@
 
                     <div class="pf-alert" id="stPrefsAlert" hidden></div>
 
+                    <!-- Save settings button -->
                     <div class="pf-save-row">
                         <button type="submit" class="sn-btn cr-open-modal-btn" id="stPrefsSaveBtn">
                             <i class="fa-solid fa-check"></i>
@@ -159,9 +170,9 @@
             </div>
         </div>
 
-        <!-- Right: Security & Session -->
+        <!-- Right column: Security & Session -->
         <aside class="db-side-col">
-            <!-- Password Change -->
+            <!-- Change account password -->
             <div class="db-panel db-panel--tinted">
                 <div class="db-panel__head">
                     <div>
@@ -203,7 +214,8 @@
                         <span class="db-panel__sub">@Model.Email</span>
                     </div>
                 </div>
-
+                
+                <!-- Sign out button -->
                 <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
                     @Html.AntiForgeryToken()
                     <button type="submit" class="sn-btn w-100" style="color: var(--sn-danger-text); border-color: var(--sn-danger); background-color: var(--sn-danger-tint);">
@@ -221,10 +233,12 @@
         (function () {
             "use strict";
 
+            // Make razor generate the URLs for the AJAX calls & serialize them as JSON strings
             const PREFS_URL = @Html.Raw(Json.Serialize(Url.Action("UpdatePreferences", "Settings")));
             const PWD_URL = @Html.Raw(Json.Serialize(Url.Action("ChangePassword", "Settings")));
             const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
 
+            // Get localization strings to use them inside JS
             const i18n = {
                 prefsSaved: @Html.Raw(Json.Serialize(SharedLocalizer["Preferences saved successfully."].Value)),
                 prefsFailed: @Html.Raw(Json.Serialize(SharedLocalizer["Could not save preferences."].Value)),

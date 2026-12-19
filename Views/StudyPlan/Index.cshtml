@@ -55,6 +55,7 @@
 <link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/studyplan.css" asp-append-version="true" />
 
+<!-- Main page content -->
 <section class="cr-shell">
     @Html.AntiForgeryToken()
 
@@ -65,6 +66,7 @@
             <h1 class="cr-title">@SharedLocalizer["Study Plan"]</h1>
         </div>
 
+        <!-- Stats cells -->
         <div class="cr-header__right">
             <div class="cr-telemetry">
                 <div class="cr-stat-cell">
@@ -81,6 +83,7 @@
                 </div>
             </div>
 
+            <!-- Add new block button -->
             <button type="button" class="sn-btn cr-open-modal-btn" id="spOpenModalBtn">
                 <i class="fa-solid fa-plus"></i>
                 <span>@SharedLocalizer["New Study Block"]</span>
@@ -88,8 +91,9 @@
         </div>
     </header>
 
-    <!-- Filter, View Switcher & Search Toolbar -->
+    <!-- Filter & View Switcher & Search Toolbar -->
     <div class="as-toolbar">
+        <!-- Filter tabs week/by day -->
         <div class="as-filter-tabs" role="tablist">
             <button type="button" class="as-filter-btn is-active" data-day="all">
                 @SharedLocalizer["All Week"]
@@ -104,7 +108,7 @@
                 </button>
             }
         </div>
-
+        <!-- View switcher week/board -->
         <div class="sp-toolbar-right">
             <div class="sp-view-switch" role="group" aria-label="@SharedLocalizer["View mode"]">
                 <button type="button" class="sp-view-btn is-active" data-view="week">
@@ -117,6 +121,7 @@
                 </button>
             </div>
 
+            <!-- Search bar -->
             <div class="as-search-box">
                 <i class="fa-solid fa-magnifying-glass"></i>
                 <input type="search" id="spSearchInput" placeholder="@SharedLocalizer["Search study blocks or courses..."]" />
@@ -124,14 +129,16 @@
         </div>
     </div>
 
-    <!-- Weekly Day Panels Grid -->
+    <!-- Weekly grid (card for each day) -->
     <div class="sp-week-grid" id="spWeekGrid" data-today="@todayIdx">
         @for (int d = 0; d < 7; d++)
         {
             var isToday = d == todayIdx;
             var dayBlocks = Model.Where(b => b.DayOfWeekIndex == d).OrderBy(b => b.StartTime).ToList();
 
+            <!-- Day panel -->
             <div class="db-panel sp-day-panel @(isToday ? "db-panel--tinted is-today" : "")" data-day-panel="@d">
+                <!-- Day card header -->
                 <div class="db-panel__head">
                     <div>
                         <div class="sp-day-title-row">
@@ -146,6 +153,7 @@
                         </span>
                     </div>
 
+                    <!-- Add block to this day button -->
                     <button type="button"
                             class="sn-btn sp-day-add-btn"
                             data-add-day="@d"
@@ -155,10 +163,12 @@
                     </button>
                 </div>
 
+                <!-- Empty day case -->
                 <div class="sp-day-empty" @(dayBlocks.Any() ? "hidden" : "")>
                     @SharedLocalizer["No study blocks scheduled"]
                 </div>
 
+                <!-- Study blocks for this day -->
                 <ul class="sp-block-list">
                     @foreach (var block in dayBlocks)
                     {
@@ -216,6 +226,7 @@
                 .ThenBy(b => b.StartTime)
                 .ToList();
 
+            <!-- Column panel -->
             <div class="db-panel sp-kanban-col" data-status="@col.Key">
                 <div class="db-panel__head">
                     <div class="sp-day-title-row">
@@ -225,6 +236,7 @@
                     <span class="db-badge db-badge--neutral sp-col-count">@colBlocks.Count</span>
                 </div>
 
+                <!-- Column's block -->
                 <ul class="sp-kanban-list" data-dropzone="@col.Key">
                     @foreach (var block in colBlocks)
                     {
@@ -268,11 +280,10 @@
     </div>
 </section>
 
-<!-- ======================================================================
-     STUDY BLOCK COMPOSER MODAL POPUP
-     ====================================================================== -->
+<!-- Add new study block modal popup -->
 <div class="as-modal-overlay" id="spModalOverlay" hidden aria-hidden="true">
     <div class="as-modal" role="dialog" aria-modal="true" aria-labelledby="spModalTitle">
+        <!-- HEader -->
         <div class="as-modal__head">
             <div>
                 <span class="as-eyebrow mb-1">WEEKLY BLOCK // PLANNER</span>
@@ -295,7 +306,7 @@
                        required />
             </div>
 
-            <!-- Course Log Picker -->
+            <!-- Course Picker -->
             <div class="as-field">
                 <span class="as-label">@SharedLocalizer["Course Log"]</span>
                 <div class="as-course-chips" id="spCourseChips">
@@ -311,22 +322,26 @@
                 </div>
             </div>
 
-            <!-- Block Type Segmented Selector -->
+            <!-- Block Type Selector -->
             <div class="as-field">
                 <span class="as-label">@SharedLocalizer["Session Type"]</span>
                 <div class="as-type-grid" id="spTypeGrid">
+                    <!-- Study -->
                     <button type="button" class="as-type-opt is-selected" data-type="Study">
                         <i class="fa-solid fa-book-open"></i>
                         <span>@SharedLocalizer["Study"]</span>
                     </button>
+                    <!-- Lecture -->
                     <button type="button" class="as-type-opt" data-type="Lecture">
                         <i class="fa-solid fa-chalkboard-user"></i>
                         <span>@SharedLocalizer["Lecture"]</span>
                     </button>
+                    <!-- Lab -->
                     <button type="button" class="as-type-opt" data-type="Lab">
                         <i class="fa-solid fa-flask"></i>
                         <span>@SharedLocalizer["Lab"]</span>
                     </button>
+                    <!-- Review -->
                     <button type="button" class="as-type-opt" data-type="Review">
                         <i class="fa-solid fa-rotate"></i>
                         <span>@SharedLocalizer["Review"]</span>
@@ -376,8 +391,10 @@
                        maxlength="160" />
             </div>
 
+            <!-- Display erroe message -->
             <div class="as-modal__error" id="spModalError" hidden></div>
 
+            <!-- Buttons -->
             <div class="as-modal__foot">
                 <button type="button" class="sn-btn as-btn-cancel" id="spCancelModalBtn">
                     @SharedLocalizer["Cancel"]
@@ -396,13 +413,21 @@
         (function () {
             "use strict";
 
+            // Make razor generate the URLs for the AJAX calls & serialize them as JSON strings
             const CREATE_URL = @Html.Raw(Json.Serialize(Url.Action("CreateBlock", "StudyPlan")));
             const DELETE_URL = @Html.Raw(Json.Serialize(Url.Action("DeleteBlock", "StudyPlan")));
             const STATUS_URL = @Html.Raw(Json.Serialize(Url.Action("UpdateStatus", "StudyPlan")));
+
+            // Inject the shortDayNames array from the server-side & serialize it as a JSON string
             const shortDays = @Html.Raw(Json.Serialize(shortDayNames));
+
+            // Get the anti-forgery token from the hidden input field generated by Html.AntiForgeryToken()
             const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
+
+            // Set the todayIdx variable from the data attribute of the week grid element
             const todayIdx = parseInt(document.getElementById("spWeekGrid")?.dataset.today || "0", 10);
 
+            // Get localization strings to use them inside JS
             const i18n = {
                 titleRequired: @Html.Raw(Json.Serialize(SharedLocalizer["Please enter a session title."].Value)),
                 invalidTime: @Html.Raw(Json.Serialize(SharedLocalizer["End time must be after start time."].Value)),
@@ -461,7 +486,7 @@
             overlay.addEventListener("click", (e) => { if (e.target === overlay) closeModal(); });
             document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !overlay.hidden) closeModal(); });
 
-            // Per-day quick Add buttons
+            // Per day quick Add buttons
             weekGrid.addEventListener("click", function (e) {
                 const addBtn = e.target.closest(".sp-day-add-btn");
                 if (addBtn) {

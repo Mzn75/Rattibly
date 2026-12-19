@@ -1,4 +1,4 @@
-/* Grades View — Minimal extensions on top of courses.css, assignments.css & dashboard.css */
+/* Grades View's css */
 
 .gr-grid {
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
