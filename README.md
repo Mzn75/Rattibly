@@ -94,16 +94,8 @@ Rattibly helps university students manage their semester in one clean, stationer
 
 ---
 
-## Roadmap
-
-- [ ] **Projects Module** — Team milestones, deliverables, and pinned dashboard snapshots.
-- [ ] **Dashboard Schedule Sync** — Pull today's `StudyBlock` items directly into the dashboard timeline.
-- [ ] **AI Study Assistant** — Integrate an LLM via `Microsoft.Extensions.AI` to query deadlines, suggest study plans, and create tasks from natural language.
-
----
-
 ## Author
 
 **Mazen Thobian** 
-[GitHub (@Mzn75)](https://github.com/Mzn75)
-[Portfolio](https://mazen-thobian.tech)
+-[GitHub (@Mzn75)](https://github.com/Mzn75)
+-[Portfolio](https://mazen-thobian.tech)
