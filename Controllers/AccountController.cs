@@ -7,27 +7,31 @@ namespace Rattibly.Controllers
 {
     public class AccountController : Controller
     {
+        // Manages user accounts in the database
         private readonly UserManager<AppUser> _userManager;
+        // handles authentication sessions
         private readonly SignInManager<AppUser> _signInManager;
 
-        public AccountController(
-            UserManager<AppUser> userManager,
-            SignInManager<AppUser> signInManager)
+        // Initializes the controller with ASP.NET Core Identity services
+        public AccountController( UserManager<AppUser> userManager, SignInManager<AppUser> signInManager)
         {
             _userManager = userManager;
             _signInManager = signInManager;
         }
 
+        // Register page: GET Request
         [HttpGet]
         [AllowAnonymous]
         public IActionResult Register()
         {
+            // If user is authenticated redirect them to Home/Index
             if (User.Identity?.IsAuthenticated == true)
                 return RedirectToAction("Index", "Home");
 
             return View();
         }
 
+        // Register page: POST Request
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
@@ -36,6 +40,7 @@ namespace Rattibly.Controllers
             if (!ModelState.IsValid)
                 return View(model);
 
+            // Initialize new user
             var user = new AppUser
             {
                 UserName = model.Email,
@@ -48,6 +53,7 @@ namespace Rattibly.Controllers
 
             var result = await _userManager.CreateAsync(user, model.Password);
 
+            // If registration succeeded redirect user to Home/Index
             if (result.Succeeded)
             {
                 await _signInManager.SignInAsync(user, isPersistent: false);
@@ -79,23 +85,29 @@ namespace Rattibly.Controllers
             return View(model);
         }
 
+        // SignIn page: GET Request
         [HttpGet]
         [AllowAnonymous]
         public IActionResult SignIn(string? returnUrl = null)
         {
+            // If user is authenticated redirect them to Home/Index
             if (User.Identity?.IsAuthenticated == true)
                 return RedirectToAction("Index", "Home");
 
+            // Record ReturnUrl
             ViewData["ReturnUrl"] = returnUrl;
             return View();
         }
 
+        // SignIn: POST Request
         [HttpPost]
         [AllowAnonymous]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> SignIn(LoginViewModel model, string? returnUrl = null)
         {
+            // Record ReturnUrl
             ViewData["ReturnUrl"] = returnUrl;
+            // Check if the header is AJAX to return a JSON instead of a full view
             bool isAjax = Request.Headers["X-Requested-With"] == "XMLHttpRequest";
 
             if (!ModelState.IsValid)
@@ -138,6 +150,7 @@ namespace Rattibly.Controllers
             return View("SignIn", model);
         }
 
+        // LogOut: POST Request
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
