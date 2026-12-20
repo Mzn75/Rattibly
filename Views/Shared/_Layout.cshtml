@@ -194,6 +194,13 @@
                     <i class="fa-solid fa-gear fa-fw"></i><span>@SharedLocalizer["Settings"]</span>
                 </a>
             </li>
+            <a href="https://mazen-thobian.tech"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="dropdown-item sn-profile-menu__item sn-profile-menu__credit">
+                <i class="fa-solid fa-code"></i>
+                <span>by Mazen Thobian</span>
+            </a>
         </ul>
     </nav>  
 
@@ -254,7 +261,8 @@
                         </li>
 
                         <li><hr class="dropdown-divider sn-profile-menu__divider" /></li>
-                    <!-- Sign out button -->
+
+                        <!-- Sign out button -->
                         <li>
                             <form asp-controller="Account" asp-action="Logout" method="post" class="m-0">
                                 @Html.AntiForgeryToken()
@@ -264,6 +272,16 @@
                                 </button>
                             </form>
                         </li>
+
+                        <li><hr class="dropdown-divider sn-profile-menu__divider" /></li>
+
+                        <a href="https://mazen-thobian.tech"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="dropdown-item sn-profile-menu__item sn-profile-menu__credit">
+                            <i class="fa-solid fa-code"></i>
+                            <span>by Mazen Thobian</span>
+                        </a>
                     </ul>
                 </div>
             </div>

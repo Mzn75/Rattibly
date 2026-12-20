@@ -153,3 +153,24 @@ input[type="password"]::-ms-reveal,
 input[type="password"]::-ms-clear {
     display: none;
 }
+
+.sn-public-footer {
+    margin-top: auto;
+    padding: 0.9rem 1.25rem calc(0.9rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--sn-border);
+    background-color: var(--sn-beige);
+    color: var(--sn-muted);
+    font-size: 0.82rem;
+    text-align: center;
+}
+
+    .sn-public-footer a {
+        color: var(--sn-text);
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .sn-public-footer a:hover {
+            color: var(--sn-primary);
+            text-decoration: underline;
+        }
