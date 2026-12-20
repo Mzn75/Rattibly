@@ -6,6 +6,7 @@
 
 @{
     ViewData["Title"] = SharedLocalizer["To Do"];
+    var courses = (IEnumerable<Course>)(ViewBag.Courses ?? Enumerable.Empty<Course>());
     var todayLabel = DateTime.Now.ToString("dddd, MMM dd");
     var pendingCount = Model.Count(t => !t.IsCompleted);
     var urgentCount = Model.Count(t => !t.IsCompleted && t.IsUrgent);
@@ -169,15 +170,16 @@
                     <button type="button" class="td-chip is-selected" data-code="General" data-color="--sn-primary">
                         <i style="background-color: var(--sn-primary);"></i> General
                     </button>
-                    <button type="button" class="td-chip" data-code="CS302" data-color="--sn-course-teal">
-                        <i style="background-color: var(--sn-course-teal);"></i> CS302 · OS
-                    </button>
-                    <button type="button" class="td-chip" data-code="MATH204" data-color="--sn-course-lavender">
-                        <i style="background-color: var(--sn-course-lavender);"></i> MATH204 · Linear Alg
-                    </button>
-                    <button type="button" class="td-chip" data-code="CS310" data-color="--sn-course-tan">
-                        <i style="background-color: var(--sn-course-tan);"></i> CS310 · Databases
-                    </button>
+                    @foreach (var c in courses)
+                    {
+                        var dotColor = !string.IsNullOrWhiteSpace(c.ColorHex) && c.ColorHex.StartsWith("#")
+                            ? c.ColorHex
+                            : $"var({c.ColorHex})";
+
+                        <button type="button" class="td-chip" data-code="@c.Code" data-color="@c.ColorHex">
+                            <i style="background-color: @dotColor;"></i> @c.Code
+                        </button>
+                    }
                 </div>
             </div>
 

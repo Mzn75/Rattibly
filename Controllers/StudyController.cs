@@ -97,6 +97,11 @@ namespace Rattibly.Controllers
         {
             var userId = _userManager.GetUserId(User);
 
+            ViewBag.Courses = await _context.Courses
+                .Where(c => c.UserId == userId)
+                .OrderBy(c => c.Code)
+                .ToListAsync();
+
             var tasks = await _context.TodoItems
                 .Where(t => t.UserId == userId)
                 .OrderBy(t => t.IsCompleted)
