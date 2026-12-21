@@ -302,7 +302,7 @@
 @section Scripts {
     <script>
         document.addEventListener("DOMContentLoaded", function () {
-            const TOGGLE_TODO_URL = @Html.Raw(Json.Serialize(Url.Action("ToggleTask", "ToDo")));
+            const TOGGLE_TODO_URL = @Html.Raw(Json.Serialize(Url.Action("ToggleTask", "Study")));
             const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || "";
             const list = document.getElementById("priorityTaskList");
             const dueCount = document.getElementById("dueCountVal");
